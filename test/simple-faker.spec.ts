@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { SimpleFaker, simpleFaker } from '../src/simple-faker';
 import { generateMersenne32Randomizer } from '../src/utils/mersenne';
 import { buildImportGraph, detectCycles } from './support/import-graph.ts';
+import { RANDOMIZER_MIN_VALUE } from './support/randomizers';
 
 // Ensure that src/faker.ts is not loaded during these tests
 vi.mock('../src/faker', () => {
@@ -44,10 +45,7 @@ describe('simpleFaker', () => {
     describe('randomizer', () => {
       it('should be possible to provide a custom Randomizer', () => {
         const customFaker = new SimpleFaker({
-          randomizer: {
-            next: () => 0,
-            seed: () => void 0,
-          },
+          randomizer: RANDOMIZER_MIN_VALUE,
         });
 
         expect(customFaker.number.int()).toBe(0);
