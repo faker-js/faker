@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Faker } from '../src/faker';
 import { faker } from '../src/locale/en';
 import { generateMersenne32Randomizer } from '../src/utils/mersenne';
+import { RANDOMIZER_MIN_VALUE } from './support/randomizers';
 
 describe('faker', () => {
   describe('getMetadata()', () => {
@@ -52,11 +53,7 @@ describe('faker', () => {
     describe('randomizer', () => {
       it('should be possible to provide a custom Randomizer', () => {
         const customFaker = new Faker({
-          locale: {},
-          randomizer: {
-            next: () => 0,
-            seed: () => void 0,
-          },
+          randomizer: RANDOMIZER_MIN_VALUE,
         });
 
         expect(customFaker.number.int()).toBe(0);
@@ -68,7 +65,6 @@ describe('faker', () => {
     describe('seed', () => {
       it('should be possible to provide an initial seed', () => {
         const customFaker = new Faker({
-          locale: {},
           seed: 12345,
         });
 
@@ -87,7 +83,6 @@ describe('faker', () => {
     describe('randomizer+seed', () => {
       it('should take apply both the randomizer and seed', () => {
         const customFaker = new Faker({
-          locale: {},
           randomizer: generateMersenne32Randomizer(67890),
           seed: 12345,
         });
