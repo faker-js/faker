@@ -1,15 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { CssFunction, CssSpace, Faker, faker } from '../../src';
+import { ColorModule } from '../../src/modules/color/module';
 import {
   RANDOMIZER_MAX_VALUE,
   RANDOMIZER_MIN_VALUE,
 } from '../support/randomizers';
 import { seededTests } from '../support/seeded-runs';
+import { snapshotModuleApi } from '../support/snapshot-module-api';
 import { times } from '../support/times';
 
 const NON_SEEDED_BASED_RUN = 5;
 
 describe('color', () => {
+  snapshotModuleApi({ ColorModule });
+
   seededTests(faker, 'color', (t) => {
     t.itEach(
       'human',

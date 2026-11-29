@@ -128,3 +128,13 @@ exports[`git > 1337 > commitSha > noArgs 1`] = `"536a7b5fa28d2f9bb79ca46ea394bc4
 exports[`git > 1337 > commitSha > with length 7 1`] = `"536a7b5"`;
 
 exports[`git > 1337 > commitSha > with length 8 1`] = `"536a7b5f"`;
+
+exports[`git > GitModule public api 1`] = `
+[
+  "branch",
+  "commitDate",
+  "commitEntry",
+  "commitMessage",
+  "commitSha",
+]
+`;

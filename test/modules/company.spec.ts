@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { faker } from '../../src';
+import { CompanyModule } from '../../src/modules/company/module';
 import { seededTests } from '../support/seeded-runs';
+import { snapshotModuleApi } from '../support/snapshot-module-api';
 import { times } from '../support/times';
 
 const NON_SEEDED_BASED_RUN = 5;
 
 describe('company', () => {
+  snapshotModuleApi({ CompanyModule });
+
   seededTests(faker, 'company', (t) => {
     t.itEach(
       'name',

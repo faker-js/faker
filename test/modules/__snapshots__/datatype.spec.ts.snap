@@ -41,3 +41,9 @@ exports[`datatype > 1337 > boolean > noArgs 5`] = `true`;
 exports[`datatype > 1337 > boolean > with probability 1`] = `true`;
 
 exports[`datatype > 1337 > boolean > with probability option 1`] = `false`;
+
+exports[`datatype > DatatypeModule public api 1`] = `
+[
+  "boolean",
+]
+`;

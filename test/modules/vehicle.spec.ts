@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { faker } from '../../src';
+import { VehicleModule } from '../../src/modules/vehicle/module';
 import { vinCheckDigit } from '../../src/modules/vehicle/vin';
 import { seededTests } from '../support/seeded-runs';
+import { snapshotModuleApi } from '../support/snapshot-module-api';
 import { times } from '../support/times';
 
 const NON_SEEDED_BASED_RUN = 5;
 
 describe('vehicle', () => {
+  snapshotModuleApi({ VehicleModule });
+
   describe('vinCheckDigit()', () => {
     it.each([
       ['1M8GDM9AXKP042788', 'X'],

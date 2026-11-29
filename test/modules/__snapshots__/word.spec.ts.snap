@@ -263,3 +263,17 @@ exports[`word > 1337 > words > with count = 4 1`] = `"how yet smooth councilman"
 exports[`word > 1337 > words > with options.count 1`] = `"how yet smooth councilman"`;
 
 exports[`word > 1337 > words > with options.count range 1`] = `"wallaby drat deserted into aggravating yuck vol busily ouch inasmuch haze scientific everlasting or gee harmful phew now"`;
+
+exports[`word > WordModule public api 1`] = `
+[
+  "adjective",
+  "adverb",
+  "conjunction",
+  "interjection",
+  "noun",
+  "preposition",
+  "sample",
+  "verb",
+  "words",
+]
+`;

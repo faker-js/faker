@@ -377,3 +377,29 @@ exports[`internet > 1337 > username > with all option 1`] = `"Jane.Doe15"`;
 exports[`internet > 1337 > username > with firstName option 1`] = `"Jane.Gorczany"`;
 
 exports[`internet > 1337 > username > with lastName option 1`] = `"Elda.Doe"`;
+
+exports[`internet > InternetModule public api 1`] = `
+[
+  "displayName",
+  "domainName",
+  "domainSuffix",
+  "domainWord",
+  "email",
+  "emoji",
+  "exampleEmail",
+  "httpMethod",
+  "httpStatusCode",
+  "ip",
+  "ipv4",
+  "ipv6",
+  "jwt",
+  "jwtAlgorithm",
+  "mac",
+  "password",
+  "port",
+  "protocol",
+  "url",
+  "userAgent",
+  "username",
+]
+`;

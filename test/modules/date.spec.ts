@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FakerError, SimpleFaker, allLocales, faker, fakerAZ } from '../../src';
+import { DateModule } from '../../src/modules/date/module';
+import { SimpleDateModule } from '../../src/modules/date/simple-module';
 import {
   RANDOMIZER_MAX_VALUE,
   RANDOMIZER_MIN_VALUE,
 } from '../support/randomizers';
 import { seededTests } from '../support/seeded-runs';
+import { snapshotModuleApi } from '../support/snapshot-module-api';
 import { times } from '../support/times';
 
 const converterMap = [
@@ -30,6 +33,8 @@ function calculateAge(birthdate: Date, refDate: Date): number {
 }
 
 describe('date', () => {
+  snapshotModuleApi({ SimpleDateModule, DateModule });
+
   seededTests(faker, 'date', (t) => {
     t.describe('anytime', (t) => {
       t.it('with only string refDate', { refDate })

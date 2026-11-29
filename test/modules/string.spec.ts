@@ -2,7 +2,9 @@ import isULID from 'validator/lib/isULID';
 import isUUID from 'validator/lib/isUUID';
 import { describe, expect, it } from 'vitest';
 import { FakerError, faker } from '../../src';
+import { StringModule } from '../../src/modules/string/module';
 import { seededTests } from '../support/seeded-runs';
+import { snapshotModuleApi } from '../support/snapshot-module-api';
 import { times } from '../support/times';
 
 function isUuidV4(value: string) {
@@ -16,6 +18,8 @@ function isUuidV7(value: string) {
 const NON_SEEDED_BASED_RUN = 5;
 
 describe('string', () => {
+  snapshotModuleApi({ StringModule });
+
   seededTests(faker, 'string', (t) => {
     t.describe('fromCharacters', (t) => {
       t.it('with string characters', 'foobar')

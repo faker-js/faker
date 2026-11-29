@@ -53,3 +53,17 @@ exports[`vehicle > 1337 > vehicle 1`] = `"Fiat Aventador"`;
 exports[`vehicle > 1337 > vin 1`] = `"859FAH8Z23JL19477"`;
 
 exports[`vehicle > 1337 > vrm 1`] = `"GE24ING"`;
+
+exports[`vehicle > VehicleModule public api 1`] = `
+[
+  "bicycle",
+  "color",
+  "fuel",
+  "manufacturer",
+  "model",
+  "type",
+  "vehicle",
+  "vin",
+  "vrm",
+]
+`;

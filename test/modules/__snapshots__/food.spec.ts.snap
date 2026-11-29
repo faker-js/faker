@@ -53,3 +53,17 @@ exports[`food > 1337 > meat 1`] = `"emu"`;
 exports[`food > 1337 > spice 1`] = `"chilli pepper"`;
 
 exports[`food > 1337 > vegetable 1`] = `"carrot"`;
+
+exports[`food > FoodModule public api 1`] = `
+[
+  "adjective",
+  "description",
+  "dish",
+  "ethnicCategory",
+  "fruit",
+  "ingredient",
+  "meat",
+  "spice",
+  "vegetable",
+]
+`;

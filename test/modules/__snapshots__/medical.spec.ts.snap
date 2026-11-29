@@ -47,3 +47,16 @@ exports[`medical > 1337 > procedure 1`] = `"Defibrillator Implantation"`;
 exports[`medical > 1337 > specialty 1`] = `"Gastroenterology"`;
 
 exports[`medical > 1337 > symptom 1`] = `"Discomfort"`;
+
+exports[`medical > MedicalModule public api 1`] = `
+[
+  "allergen",
+  "bloodType",
+  "condition",
+  "department",
+  "drugName",
+  "procedure",
+  "specialty",
+  "symptom",
+]
+`;

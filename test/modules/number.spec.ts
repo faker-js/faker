@@ -1,6 +1,7 @@
 import { isHexadecimal, isOctal } from 'validator';
 import { describe, expect, it } from 'vitest';
 import { FakerError, SimpleFaker, faker } from '../../src';
+import { NumberModule } from '../../src/modules/number/module';
 import { DISTRIBUTOR_MAX_VALUE } from '../support/distributors';
 import { MERSENNE_MAX_VALUE } from '../support/mersenne-values';
 import {
@@ -8,6 +9,7 @@ import {
   RANDOMIZER_MIN_VALUE,
 } from '../support/randomizers';
 import { seededTests } from '../support/seeded-runs';
+import { snapshotModuleApi } from '../support/snapshot-module-api';
 import { times } from '../support/times';
 
 function isFloat(value: number): boolean {
@@ -19,6 +21,8 @@ function isBinary(str: string): boolean {
 }
 
 describe('number', () => {
+  snapshotModuleApi({ NumberModule });
+
   seededTests(faker, 'number', (t) => {
     t.describeEach(
       'int',
