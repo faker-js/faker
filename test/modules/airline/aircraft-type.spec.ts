@@ -1,6 +1,8 @@
 import { expect, it } from 'vitest';
-import { Aircraft } from '../../../src';
-import { fakeAirlineAircraftType } from '../../../src/modules/airline/aircraft-type';
+import {
+  Aircraft,
+  fakeAirlineAircraftType,
+} from '../../../src/modules/airline/aircraft-type';
 import { testsFor } from '../../support/tests-for';
 
 testsFor(fakeAirlineAircraftType, {
@@ -9,8 +11,10 @@ testsFor(fakeAirlineAircraftType, {
   },
   seeded: (fakerCore) => {
     it('should return a random aircraft type from the Aircraft enum', () => {
-      const aircraft = fakeAirlineAircraftType(fakerCore);
-      expect(Object.values(Aircraft)).toContain(aircraft);
+      const actual = fakeAirlineAircraftType(fakerCore);
+
+      expect(actual).toBeTypeOf('string');
+      expect(Object.values(Aircraft)).toContain(actual);
     });
   },
 });

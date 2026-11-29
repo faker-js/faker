@@ -17,30 +17,35 @@ testsFor(fakeAirlineRecordLocator, {
   },
   seeded: (fakerCore) => {
     it('should use the default values when not passing arguments', () => {
-      const recordLocator = fakeAirlineRecordLocator(fakerCore);
-      expect(recordLocator).toMatch(/^[A-HJ-KM-NP-Z]{6}$/);
+      const actual = fakeAirlineRecordLocator(fakerCore);
+
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toMatch(/^[A-HJ-KM-NP-Z]{6}$/);
     });
 
     it('should allow numeric characters', () => {
-      const recordLocator = fakeAirlineRecordLocator(fakerCore, {
+      const actual = fakeAirlineRecordLocator(fakerCore, {
         allowNumerics: true,
       });
-      expect(recordLocator).toMatch(/^[2-9A-HJ-KM-NP-Z]{6}$/);
+
+      expect(actual).toMatch(/^[2-9A-HJ-KM-NP-Z]{6}$/);
     });
 
     it('should allow visually similar characters', () => {
-      const recordLocator = fakeAirlineRecordLocator(fakerCore, {
+      const actual = fakeAirlineRecordLocator(fakerCore, {
         allowVisuallySimilarCharacters: true,
       });
-      expect(recordLocator).toMatch(/^[A-Z]{6}$/);
+
+      expect(actual).toMatch(/^[A-Z]{6}$/);
     });
 
     it('should allow both numeric and visually similar characters', () => {
-      const recordLocator = fakeAirlineRecordLocator(fakerCore, {
+      const actual = fakeAirlineRecordLocator(fakerCore, {
         allowNumerics: true,
         allowVisuallySimilarCharacters: true,
       });
-      expect(recordLocator).toMatch(/^[0-9A-Z]{6}$/);
+
+      expect(actual).toMatch(/^[0-9A-Z]{6}$/);
     });
   },
 });
