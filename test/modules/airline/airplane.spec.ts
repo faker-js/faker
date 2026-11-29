@@ -10,8 +10,10 @@ testsFor(fakeAirlineAirplane, {
   },
   seeded: (fakerCore) => {
     it('should return a random value from airplane array', () => {
-      const airplane = fakeAirlineAirplane(fakerCore);
-      expect(fakerCore.locale.airline.airplane).toContainEqual(airplane);
+      const actual = fakeAirlineAirplane(fakerCore);
+
+      expect(actual).toBeTypeOf('object');
+      expect(fakerCore.locale.airline.airplane).toContainEqual(actual);
     });
   },
 });
