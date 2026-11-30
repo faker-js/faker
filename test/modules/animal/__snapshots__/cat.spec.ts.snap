@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeAnimalCat > snapshots > seed 42 > noArgs 1`] = `"Himalayan"`;
+
+exports[`fakeAnimalCat > snapshots > seed 1211 > noArgs 1`] = `"Tonkinese"`;
+
+exports[`fakeAnimalCat > snapshots > seed 1337 > noArgs 1`] = `"Devon Rex"`;
