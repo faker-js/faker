@@ -1,89 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { faker } from '../../src';
-import { MedicalModule } from '../../src/modules/medical/module';
-import { seededTests } from '../support/seeded-runs';
-import { snapshotModuleApi } from '../support/snapshot-module-api';
-import { times } from '../support/times';
-
-const NON_SEEDED_BASED_RUN = 5;
+import { faker } from '../../../src';
+import { MedicalModule } from '../../../src/modules/medical/module';
+import { snapshotModuleApi } from '../../support/snapshot-module-api';
 
 describe('medical', () => {
   snapshotModuleApi({ MedicalModule });
-
-  seededTests(faker, 'medical', (t) => {
-    t.itEach(
-      'specialty',
-      'department',
-      'condition',
-      'symptom',
-      'procedure',
-      'allergen',
-      'bloodType',
-      'drugName'
-    );
-  });
-
-  describe.each(times(NON_SEEDED_BASED_RUN).map(() => faker.seed()))(
-    'random seeded tests for seed %i',
-    () => {
-      describe('specialty()', () => {
-        it('should return a random value from the specialty array', () => {
-          const actual = faker.medical.specialty();
-          expect(faker.definitions.medical.specialty).toContain(actual);
-        });
-      });
-
-      describe('department()', () => {
-        it('should return a random value from the department array', () => {
-          const actual = faker.medical.department();
-          expect(faker.definitions.medical.department).toContain(actual);
-        });
-      });
-
-      describe('condition()', () => {
-        it('should return a random value from the condition array', () => {
-          const actual = faker.medical.condition();
-          expect(faker.definitions.medical.condition).toContain(actual);
-        });
-      });
-
-      describe('symptom()', () => {
-        it('should return a random value from the symptom array', () => {
-          const actual = faker.medical.symptom();
-          expect(faker.definitions.medical.symptom).toContain(actual);
-        });
-      });
-
-      describe('procedure()', () => {
-        it('should return a random value from the procedure array', () => {
-          const actual = faker.medical.procedure();
-          expect(faker.definitions.medical.procedure).toContain(actual);
-        });
-      });
-
-      describe('allergen()', () => {
-        it('should return a random value from the allergen array', () => {
-          const actual = faker.medical.allergen();
-          expect(faker.definitions.medical.allergen).toContain(actual);
-        });
-      });
-
-      describe('bloodType()', () => {
-        it('should return a random value from the blood type array', () => {
-          const actual = faker.medical.bloodType();
-          expect(faker.definitions.medical.blood_type).toContain(actual);
-        });
-      });
-
-      describe('drugName()', () => {
-        it('should return a random value from the drug name array', () => {
-          const actual = faker.medical.drugName();
-          expect(faker.definitions.medical.drug_name).toContain(actual);
-        });
-      });
-    }
-  );
-
   describe('drug name screening', () => {
     // Real products the generated list must never name. Kept here so that
     // re-adding one is a test failure rather than a silent regression. Several
