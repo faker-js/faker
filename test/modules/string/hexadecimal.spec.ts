@@ -20,18 +20,20 @@ testsFor(fakeStringHexadecimal, {
   },
   seeded: (fakerCore) => {
     it('generates single hex character when no additional argument was provided', () => {
-      const hex = fakeStringHexadecimal(fakerCore);
-      expect(hex).toMatch(/^0x[0-9a-f]*$/i);
-      expect(hex).toHaveLength(3);
+      const actual = fakeStringHexadecimal(fakerCore);
+
+      expect(actual).toMatch(/^0x[0-9a-f]*$/i);
+      expect(actual).toHaveLength(3);
     });
 
     it('generates a random hex string', () => {
-      const hex = fakeStringHexadecimal(fakerCore, {
+      const actual = fakeStringHexadecimal(fakerCore, {
         length: 5,
         prefix: '',
       });
-      expect(hex).toMatch(/^[0-9a-f]*$/i);
-      expect(hex).toHaveLength(5);
+
+      expect(actual).toMatch(/^[0-9a-f]*$/i);
+      expect(actual).toHaveLength(5);
     });
 
     it.each([0, -1, -100])(

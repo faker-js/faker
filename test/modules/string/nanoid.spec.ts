@@ -11,19 +11,21 @@ testsFor(fakeStringNanoid, {
   },
   seeded: (fakerCore) => {
     it('generates a valid Nano ID', () => {
-      const id = fakeStringNanoid(fakerCore);
-      const regex = /^[0-9a-zA-Z_-]+$/;
-      expect(id).toMatch(regex);
+      const actual = fakeStringNanoid(fakerCore);
+
+      expect(actual).toMatch(/^[0-9a-zA-Z_-]+$/);
     });
 
     it('should have a default length of 21', () => {
-      const id = fakeStringNanoid(fakerCore);
-      expect(id).toHaveLength(21);
+      const actual = fakeStringNanoid(fakerCore);
+
+      expect(actual).toHaveLength(21);
     });
 
     it('should return an empty string when length is negative', () => {
-      const id = fakeStringNanoid(fakerCore, -1);
-      expect(id).toBe('');
+      const actual = fakeStringNanoid(fakerCore, -1);
+
+      expect(actual).toBe('');
     });
 
     it('should return string with a length within a given range', () => {

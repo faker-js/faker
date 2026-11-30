@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { faker } from '../../../src';
+import { fakeNumberInt } from '../../../src/modules/number/int';
 import { fakeStringSample } from '../../../src/modules/string/sample';
 import { testsFor } from '../../support/tests-for';
 
@@ -12,22 +12,26 @@ testsFor(fakeStringSample, {
   },
   seeded: (fakerCore) => {
     it('should generate a string value', () => {
-      const generatedString = fakeStringSample(fakerCore);
-      expect(generatedString).toBeTypeOf('string');
-      expect(generatedString).toHaveLength(10);
+      const actual = fakeStringSample(fakerCore);
+
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toHaveLength(10);
     });
 
     it('should return empty string if negative length is passed', () => {
-      const negativeValue = faker.number.int({ min: -1000, max: -1 });
-      const generatedString = fakeStringSample(fakerCore, negativeValue);
-      expect(generatedString).toBe('');
-      expect(generatedString).toHaveLength(0);
+      const negativeValue = fakeNumberInt(fakerCore, { min: -1000, max: -1 });
+      const actual = fakeStringSample(fakerCore, negativeValue);
+
+      expect(actual).toBe('');
+      expect(actual).toHaveLength(0);
     });
 
     it('should return string with a specific length', () => {
       const length = 1337;
-      const generatedString = fakeStringSample(fakerCore, length);
-      expect(generatedString).toHaveLength(length);
+      const actual = fakeStringSample(fakerCore, length);
+
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toHaveLength(length);
     });
 
     it('should return a random amount of characters', () => {
