@@ -8,10 +8,11 @@ testsFor(fakeInternetProtocol, {
   },
   seeded: (fakerCore) => {
     it('should return a valid protocol', () => {
-      const protocol = fakeInternetProtocol(fakerCore);
-      expect(protocol).toBeTruthy();
-      expect(protocol).toBeTypeOf('string');
-      expect(protocol).toMatch(/^https?$/);
+      const actual = fakeInternetProtocol(fakerCore);
+
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toMatch(/^https?$/);
     });
   },
 });

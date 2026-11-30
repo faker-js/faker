@@ -14,13 +14,13 @@ testsFor(fakeInternetIpv4, {
   },
   seeded: (fakerCore) => {
     it('should return a random IPv4 with four parts', () => {
-      const ip = fakeInternetIpv4(fakerCore);
+      const actual = fakeInternetIpv4(fakerCore);
 
-      expect(ip).toBeTruthy();
-      expect(ip).toBeTypeOf('string');
-      expect(ip).toSatisfy((value: string) => isIP(value, 4));
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy((value: string) => isIP(value, 4));
 
-      const parts = ip.split('.');
+      const parts = actual.split('.');
 
       expect(parts).toHaveLength(4);
 
