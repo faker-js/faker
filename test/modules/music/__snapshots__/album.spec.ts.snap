@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeMusicAlbum > snapshots > seed 42 > noArgs 1`] = `"Heard It In A Past Life"`;
+
+exports[`fakeMusicAlbum > snapshots > seed 1211 > noArgs 1`] = `"Tu Veneno Mortal"`;
+
+exports[`fakeMusicAlbum > snapshots > seed 1337 > noArgs 1`] = `"Dulce Beat"`;
