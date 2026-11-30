@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest';
-import en from '../../../src/locales/en';
+import base from '../../../src/locales/base';
 import { fakeHackerAbbreviation } from '../../../src/modules/hacker/abbreviation';
 import { testsFor } from '../../support/tests-for';
 
 testsFor(fakeHackerAbbreviation, {
-  fakerOptions: { locale: en },
+  fakerOptions: { locale: base },
   snapshots: (registry) => {
     registry.capture('noArgs');
   },
