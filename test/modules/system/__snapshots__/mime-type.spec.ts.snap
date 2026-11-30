@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeSystemMimeType > snapshots > seed 42 > noArgs 1`] = `"application/x-bzip"`;
+
+exports[`fakeSystemMimeType > snapshots > seed 1211 > noArgs 1`] = `"video/mp2t"`;
+
+exports[`fakeSystemMimeType > snapshots > seed 1337 > noArgs 1`] = `"application/vnd.oasis.opendocument.text"`;

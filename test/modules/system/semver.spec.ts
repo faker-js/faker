@@ -9,10 +9,10 @@ testsFor(fakeSystemSemver, {
   },
   seeded: (fakerCore) => {
     it('should return semver', () => {
-      expect(
-        fakeSystemSemver(fakerCore),
-        `generated semver, first number should be between 0 and 9.`
-      ).toSatisfy(isSemVer);
+      const actual = fakeSystemSemver(fakerCore);
+
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy(isSemVer);
     });
   },
 });

@@ -3,12 +3,32 @@ import { fakeSystemNetworkInterface } from '../../../src/modules/system/network-
 import { testsFor } from '../../support/tests-for';
 
 testsFor(fakeSystemNetworkInterface, {
+  snapshots: (registry) => {
+    registry.capture('noArgs');
+    for (const interfaceSchema of [
+      undefined,
+      'index',
+      'slot',
+      'mac',
+      'pci',
+    ] as const) {
+      for (const interfaceType of [undefined, 'en', 'wl', 'ww'] as const) {
+        registry.capture(
+          `with ${JSON.stringify({ interfaceType, interfaceSchema })}`,
+          {
+            interfaceType,
+            interfaceSchema,
+          }
+        );
+      }
+    }
+  },
   seeded: (fakerCore) => {
     it('should return network interface', () => {
-      const networkInterface = fakeSystemNetworkInterface(fakerCore);
+      const actual = fakeSystemNetworkInterface(fakerCore);
 
       expect(
-        networkInterface,
+        actual,
         `generated network interface should be valid network interface.`
       ).toMatch(
         /^(?:en|wl|ww)(?:o\d|s\d(?:f\d)?(?:d\d)?|x[a-f\d]{12}|(?:P\d)?p\ds\d(?:f\d)?(?:d\d)?)$/
@@ -16,12 +36,12 @@ testsFor(fakeSystemNetworkInterface, {
     });
 
     it('should return a network interface with a given type', () => {
-      const networkInterface = fakeSystemNetworkInterface(fakerCore, {
+      const actual = fakeSystemNetworkInterface(fakerCore, {
         interfaceType: 'wl',
       });
 
       expect(
-        networkInterface,
+        actual,
         `generated network interface should be valid network interface.`
       ).toMatch(
         /^wl(?:o\d|s\d(?:f\d)?(?:d\d)?|x[a-f\d]{12}|(?:P\d)?p\ds\d(?:f\d)?(?:d\d)?)$/
@@ -29,57 +49,57 @@ testsFor(fakeSystemNetworkInterface, {
     });
 
     it('should return a network interface with an index schema', () => {
-      const networkInterface = fakeSystemNetworkInterface(fakerCore, {
+      const actual = fakeSystemNetworkInterface(fakerCore, {
         interfaceSchema: 'index',
       });
 
       expect(
-        networkInterface,
+        actual,
         `generated network interface should be valid network interface.`
       ).toMatch(/^(?:en|wl|ww)o\d$/);
     });
 
     it('should return a network interface with a slot schema', () => {
-      const networkInterface = fakeSystemNetworkInterface(fakerCore, {
+      const actual = fakeSystemNetworkInterface(fakerCore, {
         interfaceSchema: 'slot',
       });
 
       expect(
-        networkInterface,
+        actual,
         `generated network interface should be valid network interface.`
       ).toMatch(/^(?:en|wl|ww)s\d(?:f\d)?(?:d\d)?$/);
     });
 
     it('should return a network interface with a mac schema', () => {
-      const networkInterface = fakeSystemNetworkInterface(fakerCore, {
+      const actual = fakeSystemNetworkInterface(fakerCore, {
         interfaceSchema: 'mac',
       });
 
       expect(
-        networkInterface,
+        actual,
         `generated network interface should be valid network interface.`
       ).toMatch(/^(?:en|wl|ww)x[a-f\d]{12}$/);
     });
 
     it('should return a network interface with a pci schema', () => {
-      const networkInterface = fakeSystemNetworkInterface(fakerCore, {
+      const actual = fakeSystemNetworkInterface(fakerCore, {
         interfaceSchema: 'pci',
       });
 
       expect(
-        networkInterface,
+        actual,
         `generated network interface should be valid network interface.`
       ).toMatch(/^(?:en|wl|ww)(?:P\d)?p\ds\d(?:f\d)?(?:d\d)?$/);
     });
 
     it('should return a network interface with a given type and schema', () => {
-      const networkInterface = fakeSystemNetworkInterface(fakerCore, {
+      const actual = fakeSystemNetworkInterface(fakerCore, {
         interfaceType: 'en',
         interfaceSchema: 'mac',
       });
 
       expect(
-        networkInterface,
+        actual,
         `generated network interface should be valid network interface.`
       ).toMatch(/^enx[a-f\d]{12}$/);
     });

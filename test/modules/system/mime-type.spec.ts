@@ -1,21 +1,21 @@
 import { isMimeType } from 'validator';
 import { expect, it } from 'vitest';
+import base from '../../../src/locales/base';
 import { fakeSystemMimeType } from '../../../src/modules/system/mime-type';
 import { testsFor } from '../../support/tests-for';
 
 testsFor(fakeSystemMimeType, {
+  fakerOptions: { locale: base },
   snapshots: (registry) => {
     registry.capture('noArgs');
   },
   seeded: (fakerCore) => {
     it('should return mime types', () => {
-      fakeSystemMimeType(fakerCore); // The first call returns bad data in the test suite
-      const mimeType = fakeSystemMimeType(fakerCore);
+      const actual = fakeSystemMimeType(fakerCore);
 
-      expect(
-        mimeType,
-        `generated mime types should be valid mime types.`
-      ).toSatisfy(isMimeType);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy(isMimeType);
     });
   },
 });

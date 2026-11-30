@@ -1,9 +1,11 @@
 import { expect, it } from 'vitest';
-import { FakerError } from '../../../src';
+import { FakerError } from '../../../src/errors/faker-error';
+import base from '../../../src/locales/base';
 import { fakeSystemFileExt } from '../../../src/modules/system/file-ext';
 import { testsFor } from '../../support/tests-for';
 
 testsFor(fakeSystemFileExt, {
+  fakerOptions: { locale: base },
   snapshots: (registry) => {
     registry.capture('noArgs').capture('with mimeType', 'application/json');
   },
@@ -33,7 +35,7 @@ testsFor(fakeSystemFileExt, {
         `generated common file ext should be one of [${extensions.join(
           ','
         )}]. Got "${actual}".`
-      ).include(actual);
+      ).toContain(actual);
     });
 
     it('should throw for unsupported mimeType', () => {

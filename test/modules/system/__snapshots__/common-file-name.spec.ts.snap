@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeSystemCommonFileName > snapshots > seed 42 > noArgs 1`] = `"unnaturally_dreamily.m3a"`;
+
+exports[`fakeSystemCommonFileName > snapshots > seed 42 > with extension 1`] = `"unnaturally_dreamily.ext"`;
+
+exports[`fakeSystemCommonFileName > snapshots > seed 1211 > noArgs 1`] = `"happy_unnaturally_phew.png"`;
+
+exports[`fakeSystemCommonFileName > snapshots > seed 1211 > with extension 1`] = `"happy_unnaturally_phew.ext"`;
+
+exports[`fakeSystemCommonFileName > snapshots > seed 1337 > noArgs 1`] = `"wallaby.mp4"`;
+
+exports[`fakeSystemCommonFileName > snapshots > seed 1337 > with extension 1`] = `"wallaby.ext"`;
