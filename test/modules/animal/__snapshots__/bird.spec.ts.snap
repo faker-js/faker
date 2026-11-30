@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeAnimalBird > snapshots > seed 42 > noArgs 1`] = `"Golden Eagle"`;
+
+exports[`fakeAnimalBird > snapshots > seed 1211 > noArgs 1`] = `"White-faced Storm-Petrel"`;
+
+exports[`fakeAnimalBird > snapshots > seed 1337 > noArgs 1`] = `"Common Poorwill"`;
