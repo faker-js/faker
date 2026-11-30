@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeNumberInt > snapshots > seed 42 > noArgs 1`] = `3373557479352566`;
+
+exports[`fakeNumberInt > snapshots > seed 42 > with options 1`] = `4`;
+
+exports[`fakeNumberInt > snapshots > seed 42 > with value 1`] = `0`;
+
+exports[`fakeNumberInt > snapshots > seed 1211 > noArgs 1`] = `8363366038243348`;
+
+exports[`fakeNumberInt > snapshots > seed 1211 > with options 1`] = `10`;
+
+exports[`fakeNumberInt > snapshots > seed 1211 > with value 1`] = `1`;
+
+exports[`fakeNumberInt > snapshots > seed 1337 > noArgs 1`] = `2360108457524098`;
+
+exports[`fakeNumberInt > snapshots > seed 1337 > with options 1`] = `2`;
+
+exports[`fakeNumberInt > snapshots > seed 1337 > with value 1`] = `0`;

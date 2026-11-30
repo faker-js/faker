@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`number > NumberModule public api 1`] = `
+[
+  "bigInt",
+  "binary",
+  "float",
+  "hex",
+  "int",
+  "octal",
+  "romanNumeral",
+]
+`;
