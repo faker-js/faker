@@ -1,19 +1,20 @@
 import { expect, it } from 'vitest';
-import en from '../../../src/locales/en';
+import base from '../../../src/locales/base';
 import { fakeDatabaseEngine } from '../../../src/modules/database/engine';
 import { testsFor } from '../../support/tests-for';
 
 testsFor(fakeDatabaseEngine, {
-  fakerOptions: { locale: en },
+  fakerOptions: { locale: base },
   snapshots: (registry) => {
     registry.capture('noArgs');
   },
   seeded: (fakerCore) => {
     it('should return an engine from array', () => {
-      const engine = fakeDatabaseEngine(fakerCore);
-      expect(engine).toBeTruthy();
-      expect(engine).toBeTypeOf('string');
-      expect(fakerCore.locale.database.engine).toContain(engine);
+      const actual = fakeDatabaseEngine(fakerCore);
+
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.database.engine).toContain(actual);
     });
   },
 });

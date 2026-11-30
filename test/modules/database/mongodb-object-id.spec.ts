@@ -8,8 +8,9 @@ testsFor(fakeDatabaseMongodbObjectId, {
   },
   seeded: (fakerCore) => {
     it('should generate a MongoDB ObjectId value', () => {
-      const generateObjectId = fakeDatabaseMongodbObjectId(fakerCore);
-      expect(generateObjectId).toBeTypeOf('string');
+      const actual = fakeDatabaseMongodbObjectId(fakerCore);
+
+      expect(actual).toBeTypeOf('string');
     });
   },
 });

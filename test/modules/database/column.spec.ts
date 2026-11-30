@@ -10,10 +10,11 @@ testsFor(fakeDatabaseColumn, {
   },
   seeded: (fakerCore) => {
     it('should return a column name from array', () => {
-      const column = fakeDatabaseColumn(fakerCore);
-      expect(column).toBeTruthy();
-      expect(column).toBeTypeOf('string');
-      expect(fakerCore.locale.database.column).toContain(column);
+      const actual = fakeDatabaseColumn(fakerCore);
+
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.database.column).toContain(actual);
     });
   },
 });
