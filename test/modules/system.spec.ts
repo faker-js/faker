@@ -2,12 +2,16 @@ import { isMimeType, isSemVer } from 'validator';
 import { describe, expect, it, vi } from 'vitest';
 import type { FakerCore } from '../../src';
 import { FakerError, faker } from '../../src';
+import { SystemModule } from '../../src/modules/system/module';
 import { seededTests } from '../support/seeded-runs';
+import { snapshotModuleApi } from '../support/snapshot-module-api';
 import { times } from '../support/times';
 
 const NON_SEEDED_BASED_RUN = 5;
 
 describe('system', () => {
+  snapshotModuleApi({ SystemModule });
+
   seededTests(faker, 'system', (t) => {
     t.itEach(
       'commonFileExt',

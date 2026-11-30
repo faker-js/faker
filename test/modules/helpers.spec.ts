@@ -3,14 +3,19 @@ import { FakerError, faker } from '../../src';
 import type { FakerCore } from '../../src';
 import { fakeAnimalType } from '../../src/modules/animal/type';
 import { luhnCheck } from '../../src/modules/helpers/_luhn-check';
+import { HelpersModule } from '../../src/modules/helpers/module';
+import { SimpleHelpersModule } from '../../src/modules/helpers/simple-module';
 import { fakeLoremWord } from '../../src/modules/lorem/word';
 import { fakeStringSample } from '../../src/modules/string/sample';
 import { seededTests } from '../support/seeded-runs';
+import { snapshotModuleApi } from '../support/snapshot-module-api';
 import { times } from '../support/times';
 
 const NON_SEEDED_BASED_RUN = 5;
 
 describe('helpers', () => {
+  snapshotModuleApi({ SimpleHelpersModule, HelpersModule });
+
   seededTests(faker, 'helpers', (t) => {
     t.describe('slugify', (t) => {
       t.it('noArgs').it('some string', 'hello world');

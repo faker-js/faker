@@ -137,3 +137,17 @@ exports[`commerce > 1337 > upc > with 11 digit prefix 1`] = `"012345678905"`;
 exports[`commerce > 1337 > upc > with empty prefix 1`] = `"212435297133"`;
 
 exports[`commerce > 1337 > upc > with single digit prefix 1`] = `"021243529714"`;
+
+exports[`commerce > CommerceModule public api 1`] = `
+[
+  "department",
+  "isbn",
+  "price",
+  "product",
+  "productAdjective",
+  "productDescription",
+  "productMaterial",
+  "productName",
+  "upc",
+]
+`;

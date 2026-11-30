@@ -53,3 +53,17 @@ exports[`company > 1337 > catchPhraseDescriptor 1`] = `"directional"`;
 exports[`company > 1337 > catchPhraseNoun 1`] = `"customer loyalty"`;
 
 exports[`company > 1337 > name 1`] = `"Klocko - Gerhold"`;
+
+exports[`company > CompanyModule public api 1`] = `
+[
+  "buzzAdjective",
+  "buzzNoun",
+  "buzzPhrase",
+  "buzzVerb",
+  "catchPhrase",
+  "catchPhraseAdjective",
+  "catchPhraseDescriptor",
+  "catchPhraseNoun",
+  "name",
+]
+`;

@@ -152,3 +152,15 @@ exports[`airline > 1337 > seat > aircraftType regional 1`] = `"6A"`;
 exports[`airline > 1337 > seat > aircraftType widebody 1`] = `"16B"`;
 
 exports[`airline > 1337 > seat > noArgs 1`] = `"10A"`;
+
+exports[`airline > AirlineModule public api 1`] = `
+[
+  "aircraftType",
+  "airline",
+  "airplane",
+  "airport",
+  "flightNumber",
+  "recordLocator",
+  "seat",
+]
+`;

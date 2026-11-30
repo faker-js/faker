@@ -35,3 +35,10 @@ exports[`phone > 1337 > number > with international style 1`] = `"+14125352971"`
 exports[`phone > 1337 > number > with mobile style 1`] = `"4125352971"`;
 
 exports[`phone > 1337 > number > with national style 1`] = `"(412) 535-2971"`;
+
+exports[`phone > PhoneModule public api 1`] = `
+[
+  "imei",
+  "number",
+]
+`;

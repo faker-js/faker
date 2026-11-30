@@ -239,3 +239,20 @@ exports[`system > 1337 > networkInterface > with {"interfaceType":"ww"} 1`] = `"
 exports[`system > 1337 > networkInterface > with {} 1`] = `"eno2"`;
 
 exports[`system > 1337 > semver 1`] = `"2.3.5"`;
+
+exports[`system > SystemModule public api 1`] = `
+[
+  "commonFileExt",
+  "commonFileName",
+  "commonFileType",
+  "cron",
+  "directoryPath",
+  "fileExt",
+  "fileName",
+  "filePath",
+  "fileType",
+  "mimeType",
+  "networkInterface",
+  "semver",
+]
+`;

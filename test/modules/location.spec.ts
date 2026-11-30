@@ -14,7 +14,10 @@ import {
   fakerNL,
   simpleFaker,
 } from '../../src';
+import { LocationModule } from '../../src/modules/location/module';
+import { SimpleLocationModule } from '../../src/modules/location/simple-module';
 import { seededTests } from '../support/seeded-runs';
+import { snapshotModuleApi } from '../support/snapshot-module-api';
 import { times } from '../support/times';
 
 function degreesToRadians(degrees: number) {
@@ -66,6 +69,8 @@ function haversine(
 const NON_SEEDED_BASED_RUN = 5;
 
 describe('location', () => {
+  snapshotModuleApi({ SimpleLocationModule, LocationModule });
+
   seededTests(faker, 'location', (t) => {
     t.it('street');
 

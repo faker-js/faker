@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { Aircraft, faker } from '../../src';
+import { AirlineModule } from '../../src/modules/airline/module';
 import { seededTests } from '../support/seeded-runs';
+import { snapshotModuleApi } from '../support/snapshot-module-api';
 import { times } from '../support/times';
 
 const NON_SEEDED_BASED_RUN = 5;
 
 describe('airline', () => {
+  snapshotModuleApi({ AirlineModule });
+
   seededTests(faker, 'airline', (t) => {
     t.itEach('airport', 'airline', 'airplane', 'aircraftType');
     t.describe('recordLocator', (t) => {

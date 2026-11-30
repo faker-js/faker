@@ -459,3 +459,36 @@ exports[`location > 1337 > zipCode > noArgs 1`] = `"12435"`;
 exports[`location > 1337 > zipCode > with format option 1`] = `"212-435"`;
 
 exports[`location > 1337 > zipCode > with string 1`] = `"212"`;
+
+exports[`location > LocationModule public api 1`] = `
+[
+  "buildingNumber",
+  "cardinalDirection",
+  "city",
+  "continent",
+  "country",
+  "countryCode",
+  "county",
+  "direction",
+  "language",
+  "latitude",
+  "longitude",
+  "nearbyGPSCoordinate",
+  "ordinalDirection",
+  "postalAddress",
+  "secondaryAddress",
+  "state",
+  "street",
+  "streetAddress",
+  "timeZone",
+  "zipCode",
+]
+`;
+
+exports[`location > SimpleLocationModule public api 1`] = `
+[
+  "latitude",
+  "longitude",
+  "nearbyGPSCoordinate",
+]
+`;

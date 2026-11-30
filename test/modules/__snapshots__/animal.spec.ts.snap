@@ -95,3 +95,24 @@ exports[`animal > 1337 > rodent 1`] = `"Crested porcupine"`;
 exports[`animal > 1337 > snake 1`] = `"Cuban wood snake"`;
 
 exports[`animal > 1337 > type 1`] = `"eagle"`;
+
+exports[`animal > AnimalModule public api 1`] = `
+[
+  "bear",
+  "bird",
+  "cat",
+  "cetacean",
+  "cow",
+  "crocodilia",
+  "dog",
+  "fish",
+  "horse",
+  "insect",
+  "lion",
+  "petName",
+  "rabbit",
+  "rodent",
+  "snake",
+  "type",
+]
+`;

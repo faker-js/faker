@@ -587,3 +587,20 @@ exports[`string > 1337 > uuid > with version = 7 and Date refDate 1`] = `"01948b
 exports[`string > 1337 > uuid > with version = 7 and number refDate 1`] = `"01948b54-1b78-7424-9758-4fb16a2f7cc5"`;
 
 exports[`string > 1337 > uuid > with version = 7 and string refDate 1`] = `"01948b54-1b78-7424-9758-4fb16a2f7cc5"`;
+
+exports[`string > StringModule public api 1`] = `
+[
+  "alpha",
+  "alphanumeric",
+  "binary",
+  "fromCharacters",
+  "hexadecimal",
+  "nanoid",
+  "numeric",
+  "octal",
+  "sample",
+  "symbol",
+  "ulid",
+  "uuid",
+]
+`;

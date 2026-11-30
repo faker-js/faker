@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { faker } from '../../src';
+import { BookModule } from '../../src/modules/book/module';
 import { seededTests } from '../support/seeded-runs';
+import { snapshotModuleApi } from '../support/snapshot-module-api';
 import { times } from '../support/times';
 
 const NON_SEEDED_BASED_RUN = 5;
 
 describe('book', () => {
+  snapshotModuleApi({ BookModule });
+
   seededTests(faker, 'book', (t) => {
     t.itEach('author', 'format', 'genre', 'publisher', 'series', 'title');
   });

@@ -23,3 +23,12 @@ exports[`music > 1337 > artist 1`] = `"Evanescence"`;
 exports[`music > 1337 > genre 1`] = `"Drinking Songs"`;
 
 exports[`music > 1337 > songName 1`] = `"Frankenstein"`;
+
+exports[`music > MusicModule public api 1`] = `
+[
+  "album",
+  "artist",
+  "genre",
+  "songName",
+]
+`;

@@ -1,7 +1,9 @@
 import isDataURI from 'validator/lib/isDataURI';
 import { describe, expect, it } from 'vitest';
 import { Sex, faker } from '../../src';
+import { ImageModule } from '../../src/modules/image/module';
 import { seededTests } from '../support/seeded-runs';
+import { snapshotModuleApi } from '../support/snapshot-module-api';
 
 /**
  * Checks that the given address is a valid https address.
@@ -23,6 +25,8 @@ function assertValidUrl(address: string): void {
 }
 
 describe('image', () => {
+  snapshotModuleApi({ ImageModule });
+
   seededTests(faker, 'image', (t) => {
     t.itEach('avatar', 'avatarGitHub');
 
