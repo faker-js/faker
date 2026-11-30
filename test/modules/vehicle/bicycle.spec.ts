@@ -10,11 +10,11 @@ testsFor(fakeVehicleBicycle, {
   },
   seeded: (fakerCore) => {
     it('should return a random type of bicycle', () => {
-      const bicycle = fakeVehicleBicycle(fakerCore);
+      const actual = fakeVehicleBicycle(fakerCore);
 
-      expect(bicycle).toBeTruthy();
-      expect(bicycle).toBeTypeOf('string');
-      expect(fakerCore.locale.vehicle.bicycle_type).toContain(bicycle);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.vehicle.bicycle_type).toContain(actual);
     });
   },
 });

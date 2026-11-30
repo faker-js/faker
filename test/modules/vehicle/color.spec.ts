@@ -10,11 +10,11 @@ testsFor(fakeVehicleColor, {
   },
   seeded: (fakerCore) => {
     it('should return a random color', () => {
-      const color = fakeVehicleColor(fakerCore);
+      const actual = fakeVehicleColor(fakerCore);
 
-      expect(color).toBeTruthy();
-      expect(color).toBeTypeOf('string');
-      expect(fakerCore.locale.color.human).toContain(color);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.color.human).toContain(actual);
     });
   },
 });
