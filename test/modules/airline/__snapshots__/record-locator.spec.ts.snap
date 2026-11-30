@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeAirlineRecordLocator > snapshots > seed 42 > allowNumerics 1`] = `"DYRM66"`;
+
+exports[`fakeAirlineRecordLocator > snapshots > seed 42 > allowVisuallySimilarCharacters 1`] = `"JYTPEE"`;
+
+exports[`fakeAirlineRecordLocator > snapshots > seed 42 > both allowNumerics and allowVisuallySimilarCharacters 1`] = `"DYQL55"`;
+
+exports[`fakeAirlineRecordLocator > snapshots > seed 42 > noArgs 1`] = `"JYTQDD"`;
+
+exports[`fakeAirlineRecordLocator > snapshots > seed 1211 > allowNumerics 1`] = `"XW8ZPQ"`;
+
+exports[`fakeAirlineRecordLocator > snapshots > seed 1211 > allowVisuallySimilarCharacters 1`] = `"YXFZRR"`;
+
+exports[`fakeAirlineRecordLocator > snapshots > seed 1211 > both allowNumerics and allowVisuallySimilarCharacters 1`] = `"XW8ZOO"`;
+
+exports[`fakeAirlineRecordLocator > snapshots > seed 1211 > noArgs 1`] = `"YXFZSS"`;
+
+exports[`fakeAirlineRecordLocator > snapshots > seed 1337 > allowNumerics 1`] = `"A6AGBJ"`;
+
+exports[`fakeAirlineRecordLocator > snapshots > seed 1337 > allowVisuallySimilarCharacters 1`] = `"GEHLIN"`;
+
+exports[`fakeAirlineRecordLocator > snapshots > seed 1337 > both allowNumerics and allowVisuallySimilarCharacters 1`] = `"95AGBI"`;
+
+exports[`fakeAirlineRecordLocator > snapshots > seed 1337 > noArgs 1`] = `"GDGMHN"`;

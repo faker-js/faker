@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeAirlineAirplane > snapshots > seed 42 > noArgs 1`] = `
+{
+  "iataTypeCode": "739",
+  "name": "Boeing 737-900",
+}
+`;
+
+exports[`fakeAirlineAirplane > snapshots > seed 1211 > noArgs 1`] = `
+{
+  "iataTypeCode": "M81",
+  "name": "McDonnell Douglas MD81",
+}
+`;
+
+exports[`fakeAirlineAirplane > snapshots > seed 1337 > noArgs 1`] = `
+{
+  "iataTypeCode": "717",
+  "name": "Boeing 717",
+}
+`;
