@@ -10,11 +10,11 @@ testsFor(fakeBookSeries, {
   },
   seeded: (fakerCore) => {
     it('should return a series', () => {
-      const series = fakeBookSeries(fakerCore);
+      const actual = fakeBookSeries(fakerCore);
 
-      expect(series).toBeTruthy();
-      expect(series).toBeTypeOf('string');
-      expect(fakerCore.locale.book.series).toContain(series);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.book.series).toContain(actual);
     });
   },
 });

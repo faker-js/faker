@@ -10,11 +10,11 @@ testsFor(fakeBookGenre, {
   },
   seeded: (fakerCore) => {
     it('should return a genre', () => {
-      const genre = fakeBookGenre(fakerCore);
+      const actual = fakeBookGenre(fakerCore);
 
-      expect(genre).toBeTruthy();
-      expect(genre).toBeTypeOf('string');
-      expect(fakerCore.locale.book.genre).toContain(genre);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.book.genre).toContain(actual);
     });
   },
 });

@@ -10,11 +10,11 @@ testsFor(fakeBookPublisher, {
   },
   seeded: (fakerCore) => {
     it('should return a publisher', () => {
-      const publisher = fakeBookPublisher(fakerCore);
+      const actual = fakeBookPublisher(fakerCore);
 
-      expect(publisher).toBeTruthy();
-      expect(publisher).toBeTypeOf('string');
-      expect(fakerCore.locale.book.publisher).toContain(publisher);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.book.publisher).toContain(actual);
     });
   },
 });

@@ -10,11 +10,11 @@ testsFor(fakeBookFormat, {
   },
   seeded: (fakerCore) => {
     it('should return a book format', () => {
-      const format = fakeBookFormat(fakerCore);
+      const actual = fakeBookFormat(fakerCore);
 
-      expect(format).toBeTruthy();
-      expect(format).toBeTypeOf('string');
-      expect(fakerCore.locale.book.format).toContain(format);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.book.format).toContain(actual);
     });
   },
 });
