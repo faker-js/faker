@@ -1,0 +1,111 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHelpersMultiple > snapshots > seed 42 > with method and count 1`] = `
+[
+  1680009387868967,
+  367269824624028,
+  5322290477516843,
+  6102957215024862,
+  149409880356757,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 42 > with method and count range 1`] = `
+[
+  4825829335107255,
+  813257949544802,
+  7523736015754675,
+  2889329962149186,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 42 > with method using index 1`] = `
+[
+  0,
+  3,
+  6,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 42 > with only method 1`] = `
+[
+  4612524213071319,
+  2040092577564850,
+  5811199876955163,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1211 > with method and count 1`] = `
+[
+  5944607807580002,
+  7360883192610185,
+  5000804336470271,
+  4770668294641357,
+  2178411774355950,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1211 > with method and count range 1`] = `
+[
+  1570553169385607,
+  6223413879708958,
+  3483402322980200,
+  8437313656443053,
+  1238678545623068,
+  3072052582997118,
+  1022078615951070,
+  8328899669422422,
+  7902370369928116,
+  2323331636922628,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1211 > with method using index 1`] = `
+[
+  0,
+  3,
+  6,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1211 > with only method 1`] = `
+[
+  838595180795619,
+  8081401106379079,
+  8110244853436882,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1337 > with method and count 1`] = `
+[
+  2180240061164515,
+  6054058801679158,
+  6860059631584946,
+  2140448709146822,
+  6559189752506948,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1337 > with method and count range 1`] = `
+[
+  1305096983915856,
+  4408598537602987,
+  8877950035700123,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1337 > with method using index 1`] = `
+[
+  0,
+  3,
+  6,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1337 > with only method 1`] = `
+[
+  3312695958935165,
+  5695304606090873,
+  5706328338621807,
+]
+`;
