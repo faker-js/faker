@@ -1,21 +1,29 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`fakeHelpersMultiple > snapshots > seed 42 > with SMF method 1`] = `
+[
+  "frog",
+  "whale",
+  "polar bear",
+]
+`;
+
 exports[`fakeHelpersMultiple > snapshots > seed 42 > with method and count 1`] = `
 [
-  1680009387868967,
-  367269824624028,
-  5322290477516843,
-  6102957215024862,
-  149409880356757,
+  3373557479352566,
+  8563273192166996,
+  6593215287158609,
+  5392236252703920,
+  1405290981918817,
 ]
 `;
 
 exports[`fakeHelpersMultiple > snapshots > seed 42 > with method and count range 1`] = `
 [
-  4825829335107255,
-  813257949544802,
-  7523736015754675,
-  2889329962149186,
+  8563273192166996,
+  6593215287158609,
+  5392236252703920,
+  1405290981918817,
 ]
 `;
 
@@ -29,34 +37,42 @@ exports[`fakeHelpersMultiple > snapshots > seed 42 > with method using index 1`]
 
 exports[`fakeHelpersMultiple > snapshots > seed 42 > with only method 1`] = `
 [
-  4612524213071319,
-  2040092577564850,
-  5811199876955163,
+  3373557479352566,
+  8563273192166996,
+  6593215287158609,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1211 > with SMF method 1`] = `
+[
+  "turtle",
+  "tiger",
+  "dog",
 ]
 `;
 
 exports[`fakeHelpersMultiple > snapshots > seed 1211 > with method and count 1`] = `
 [
-  5944607807580002,
-  7360883192610185,
-  5000804336470271,
-  4770668294641357,
-  2178411774355950,
+  8363366038243348,
+  8047677172150962,
+  2031760796090808,
+  8982492793493979,
+  6052754546149918,
 ]
 `;
 
 exports[`fakeHelpersMultiple > snapshots > seed 1211 > with method and count range 1`] = `
 [
-  1570553169385607,
-  6223413879708958,
-  3483402322980200,
-  8437313656443053,
-  1238678545623068,
-  3072052582997118,
-  1022078615951070,
-  8328899669422422,
-  7902370369928116,
-  2323331636922628,
+  8047677172150962,
+  2031760796090808,
+  8982492793493979,
+  6052754546149918,
+  6168278835146506,
+  6882283339307904,
+  3188826061611959,
+  6251585130600839,
+  7319276504492921,
+  6921998649901472,
 ]
 `;
 
@@ -70,27 +86,35 @@ exports[`fakeHelpersMultiple > snapshots > seed 1211 > with method using index 1
 
 exports[`fakeHelpersMultiple > snapshots > seed 1211 > with only method 1`] = `
 [
-  838595180795619,
-  8081401106379079,
-  8110244853436882,
+  8363366038243348,
+  8047677172150962,
+  2031760796090808,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1337 > with SMF method 1`] = `
+[
+  "eagle",
+  "cow",
+  "elephant",
 ]
 `;
 
 exports[`fakeHelpersMultiple > snapshots > seed 1337 > with method and count 1`] = `
 [
-  2180240061164515,
-  6054058801679158,
-  6860059631584946,
-  2140448709146822,
-  6559189752506948,
+  2360108457524098,
+  1429298155729043,
+  2505140979113303,
+  4137158724208997,
+  2891315829344705,
 ]
 `;
 
 exports[`fakeHelpersMultiple > snapshots > seed 1337 > with method and count range 1`] = `
 [
-  1305096983915856,
-  4408598537602987,
-  8877950035700123,
+  1429298155729043,
+  2505140979113303,
+  4137158724208997,
 ]
 `;
 
@@ -104,8 +128,8 @@ exports[`fakeHelpersMultiple > snapshots > seed 1337 > with method using index 1
 
 exports[`fakeHelpersMultiple > snapshots > seed 1337 > with only method 1`] = `
 [
-  3312695958935165,
-  5695304606090873,
-  5706328338621807,
+  2360108457524098,
+  1429298155729043,
+  2505140979113303,
 ]
 `;

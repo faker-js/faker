@@ -3,6 +3,39 @@ import { fakeHelpersEnumValue } from '../../../src/modules/helpers/enum-value';
 import { testsFor } from '../../support/tests-for';
 
 testsFor(fakeHelpersEnumValue, {
+  snapshots: (registry) => {
+    enum Color {
+      Red,
+      Green,
+      Blue,
+    }
+
+    enum HttpStatus {
+      Ok = 200,
+      BadRequest = 400,
+      Unauthorized = 401,
+    }
+
+    enum Country {
+      BR = 'Brazil',
+      USA = 'United States of America',
+    }
+
+    enum MixedFoo {
+      Foo = 0,
+      Bar = 1,
+
+      // oxlint-disable-next-line typescript/no-mixed-enums
+      FooName = 'Foo',
+      BarName = 'Bar',
+    }
+
+    registry
+      .capture('with default enum', Color)
+      .capture('with enum starting from some index', HttpStatus)
+      .capture('with string enum', Country)
+      .capture('with mixed enum', MixedFoo);
+  },
   seeded: (fakerCore) => {
     enum ColorValueEnum {
       Red,

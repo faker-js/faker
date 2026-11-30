@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
-import { faker } from '../../../src';
 import { fakeHelpersMustache } from '../../../src/modules/helpers/mustache';
+import { fakeStringAlphanumeric } from '../../../src/modules/string/alphanumeric';
+import { fakeStringSample } from '../../../src/modules/string/sample';
 import { testsFor } from '../../support/tests-for';
 
 testsFor(fakeHelpersMustache, {
@@ -13,11 +14,15 @@ testsFor(fakeHelpersMustache, {
   },
   seeded: (fakerCore) => {
     it('returns empty string with no template input', () => {
-      expect(fakeHelpersMustache(fakerCore, undefined, {})).toBe('');
+      const actual = fakeHelpersMustache(fakerCore, undefined, {});
+
+      expect(actual).toBe('');
     });
 
     it('returns empty string with empty template input', () => {
-      expect(fakeHelpersMustache(fakerCore, '', {})).toBe('');
+      const actual = fakeHelpersMustache(fakerCore, '', {});
+
+      expect(actual).toBe('');
     });
 
     it('supports string replace values', () => {
@@ -30,7 +35,7 @@ testsFor(fakeHelpersMustache, {
 
     it('supports function replace values faker values', () => {
       const actual = fakeHelpersMustache(fakerCore, '1{{value}}3', {
-        value: faker.string.alphanumeric({ length: 2 }),
+        value: fakeStringAlphanumeric(fakerCore, { length: 2 }),
       });
 
       expect(actual).toHaveLength(4);
@@ -50,7 +55,7 @@ testsFor(fakeHelpersMustache, {
 
     it('supports function replace values faker function', () => {
       const actual = fakeHelpersMustache(fakerCore, '1{{value}}3', {
-        value: () => faker.string.sample(3),
+        value: () => fakeStringSample(fakerCore, 3),
       });
 
       expect(actual).toHaveLength(5);
