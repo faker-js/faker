@@ -1,19 +1,20 @@
 import { expect, it } from 'vitest';
-import en from '../../../src/locales/en';
+import base from '../../../src/locales/base';
 import { fakeDatabaseType } from '../../../src/modules/database/type';
 import { testsFor } from '../../support/tests-for';
 
 testsFor(fakeDatabaseType, {
-  fakerOptions: { locale: en },
+  fakerOptions: { locale: base },
   snapshots: (registry) => {
     registry.capture('noArgs');
   },
   seeded: (fakerCore) => {
     it('should return a column type from array', () => {
-      const type = fakeDatabaseType(fakerCore);
-      expect(type).toBeTruthy();
-      expect(type).toBeTypeOf('string');
-      expect(fakerCore.locale.database.type).toContain(type);
+      const actual = fakeDatabaseType(fakerCore);
+
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.database.type).toContain(actual);
     });
   },
 });
