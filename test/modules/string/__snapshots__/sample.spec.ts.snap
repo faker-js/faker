@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeStringSample > snapshots > seed 42 > noArgs 1`] = `"CyeX//&qXb"`;
+
+exports[`fakeStringSample > snapshots > seed 42 > with length parameter 1`] = `"CyeX/"`;
+
+exports[`fakeStringSample > snapshots > seed 42 > with length parameter 2`] = `"/&qXb"`;
+
+exports[`fakeStringSample > snapshots > seed 42 > with length parameter 3`] = `""{n41"`;
+
+exports[`fakeStringSample > snapshots > seed 42 > with length parameter 4`] = `"2=QI<"`;
+
+exports[`fakeStringSample > snapshots > seed 42 > with length parameter 5`] = `"Y-<CK"`;
+
+exports[`fakeStringSample > snapshots > seed 42 > with length range 1`] = `"yeX//&qXb"{n41"`;
+
+exports[`fakeStringSample > snapshots > seed 1211 > noArgs 1`] = `"wt5}_\`hAal"`;
+
+exports[`fakeStringSample > snapshots > seed 1211 > with length parameter 1`] = `"wt5}_"`;
+
+exports[`fakeStringSample > snapshots > seed 1211 > with length parameter 2`] = `"\`hAal"`;
+
+exports[`fakeStringSample > snapshots > seed 1211 > with length parameter 3`] = `"h]nIq"`;
+
+exports[`fakeStringSample > snapshots > seed 1211 > with length parameter 4`] = `"p5W3C"`;
+
+exports[`fakeStringSample > snapshots > seed 1211 > with length parameter 5`] = `"|hExR"`;
+
+exports[`fakeStringSample > snapshots > seed 1211 > with length range 1`] = `"t5}_\`hAalh]nIqp5W3C|"`;
+
+exports[`fakeStringSample > snapshots > seed 1337 > noArgs 1`] = `"9/:K>Q9{e+"`;
+
+exports[`fakeStringSample > snapshots > seed 1337 > with length parameter 1`] = `"9/:K>"`;
+
+exports[`fakeStringSample > snapshots > seed 1337 > with length parameter 2`] = `"Q9{e+"`;
+
+exports[`fakeStringSample > snapshots > seed 1337 > with length parameter 3`] = `"D[,|J"`;
+
+exports[`fakeStringSample > snapshots > seed 1337 > with length parameter 4`] = `"jjBGW"`;
+
+exports[`fakeStringSample > snapshots > seed 1337 > with length parameter 5`] = `"g2;_O"`;
+
+exports[`fakeStringSample > snapshots > seed 1337 > with length range 1`] = `"/:K>Q9{e+D[,"`;
