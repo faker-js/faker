@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
-import { fakerAZ } from '../../../src';
+import { createFakerCore } from '../../../src/core';
+import az from '../../../src/locales/az';
 import en from '../../../src/locales/en';
 import { fakePersonFirstName } from '../../../src/modules/person/first-name';
 import { testsFor } from '../../support/tests-for';
@@ -11,10 +12,10 @@ testsFor(fakePersonFirstName, {
   },
   seeded: (fakerCore) => {
     it('should return a random first name', () => {
-      const name = fakePersonFirstName(fakerCore);
+      const actual = fakePersonFirstName(fakerCore);
 
-      expect(name).toBeTypeOf('string');
-      expect(name.length).toBeGreaterThan(0);
+      expect(actual).toBeTypeOf('string');
+      expect(actual.length).toBeGreaterThan(0);
     });
 
     it('should return a sex-specific first name', () => {
@@ -24,36 +25,39 @@ testsFor(fakePersonFirstName, {
         male = [],
       } = fakerCore.locale.person.first_name;
 
-      const name = fakePersonFirstName(fakerCore);
-      expect([...generic, ...female, ...male]).toContain(name);
+      const actual = fakePersonFirstName(fakerCore);
+      expect([...generic, ...female, ...male]).toContain(actual);
 
-      const genericName = fakePersonFirstName(fakerCore, 'generic');
-      expect(generic).toContain(genericName);
+      const actualGeneric = fakePersonFirstName(fakerCore, 'generic');
+      expect(generic).toContain(actualGeneric);
 
-      const femaleName = fakePersonFirstName(fakerCore, 'female');
-      expect([...generic, ...female]).toContain(femaleName);
+      const actualFemale = fakePersonFirstName(fakerCore, 'female');
+      expect([...generic, ...female]).toContain(actualFemale);
 
-      const maleName = fakePersonFirstName(fakerCore, 'male');
-      expect([...generic, ...male]).toContain(maleName);
+      const actualMale = fakePersonFirstName(fakerCore, 'male');
+      expect([...generic, ...male]).toContain(actualMale);
     });
+  },
 
+  manual: () => {
     it('should return a sex-specific first name when no sex-generic first name was defined', () => {
+      const fakerCore = createFakerCore({ locale: az });
       const {
         generic,
         female = [],
         male = [],
-      } = fakerAZ.definitions.person.first_name;
+      } = fakerCore.locale.person.first_name;
 
       expect(generic).toBeUndefined();
 
-      const name = fakerAZ.person.firstName();
-      expect([...female, ...male]).toContain(name);
+      const actual = fakePersonFirstName(fakerCore);
+      expect([...female, ...male]).toContain(actual);
 
-      const femaleName = fakerAZ.person.firstName('female');
-      expect(female).toContain(femaleName);
+      const actualFemale = fakePersonFirstName(fakerCore, 'female');
+      expect(female).toContain(actualFemale);
 
-      const maleName = fakerAZ.person.firstName('male');
-      expect(male).toContain(maleName);
+      const actualMale = fakePersonFirstName(fakerCore, 'male');
+      expect(male).toContain(actualMale);
     });
   },
 });

@@ -10,12 +10,12 @@ testsFor(fakePersonJobArea, {
   },
   seeded: (fakerCore) => {
     it('should return a level', () => {
-      const level = fakePersonJobArea(fakerCore);
+      const actual = fakePersonJobArea(fakerCore);
 
-      expect(level).toBeTypeOf('string');
-      expect(level.length).toBeGreaterThan(0);
+      expect(actual).toBeTypeOf('string');
+      expect(actual.length).toBeGreaterThan(0);
 
-      expect(fakerCore.locale.person.job_area).toContain(level);
+      expect(fakerCore.locale.person.job_area).toContain(actual);
     });
   },
 });

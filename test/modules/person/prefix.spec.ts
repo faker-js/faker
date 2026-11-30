@@ -10,10 +10,10 @@ testsFor(fakePersonPrefix, {
   },
   seeded: (fakerCore) => {
     it('should return a prefix', () => {
-      const prefix = fakePersonPrefix(fakerCore);
+      const actual = fakePersonPrefix(fakerCore);
 
-      expect(prefix).toBeTypeOf('string');
-      expect(prefix.length).toBeGreaterThan(0);
+      expect(actual).toBeTypeOf('string');
+      expect(actual.length).toBeGreaterThan(0);
     });
 
     it('should return a sex-specific prefix', () => {
@@ -23,17 +23,17 @@ testsFor(fakePersonPrefix, {
         male = [],
       } = fakerCore.locale.person.prefix;
 
-      const name = fakePersonPrefix(fakerCore);
-      expect([...generic, ...female, ...male]).toContain(name);
+      const actual = fakePersonPrefix(fakerCore);
+      expect([...generic, ...female, ...male]).toContain(actual);
 
-      const genericName = fakePersonPrefix(fakerCore, 'generic');
-      expect(generic).toContain(genericName);
+      const actualGeneric = fakePersonPrefix(fakerCore, 'generic');
+      expect(generic).toContain(actualGeneric);
 
-      const femaleName = fakePersonPrefix(fakerCore, 'female');
-      expect([...generic, ...female]).toContain(femaleName);
+      const actualFemale = fakePersonPrefix(fakerCore, 'female');
+      expect([...generic, ...female]).toContain(actualFemale);
 
-      const maleName = fakePersonPrefix(fakerCore, 'male');
-      expect([...generic, ...male]).toContain(maleName);
+      const actualMale = fakePersonPrefix(fakerCore, 'male');
+      expect([...generic, ...male]).toContain(actualMale);
     });
   },
 });

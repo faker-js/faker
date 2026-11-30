@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
-import { fakerUK } from '../../../src';
+import { createFakerCore } from '../../../src/core';
 import en from '../../../src/locales/en';
+import uk from '../../../src/locales/uk';
 import { fakePersonMiddleName } from '../../../src/modules/person/middle-name';
 import { testsFor } from '../../support/tests-for';
 
@@ -11,10 +12,10 @@ testsFor(fakePersonMiddleName, {
   },
   seeded: (fakerCore) => {
     it('should return a random middle name', () => {
-      const name = fakePersonMiddleName(fakerCore);
+      const actual = fakePersonMiddleName(fakerCore);
 
-      expect(name).toBeTypeOf('string');
-      expect(name.length).toBeGreaterThan(0);
+      expect(actual).toBeTypeOf('string');
+      expect(actual.length).toBeGreaterThan(0);
     });
 
     it('should return a sex-specific middle name', () => {
@@ -24,33 +25,35 @@ testsFor(fakePersonMiddleName, {
         male = [],
       } = fakerCore.locale.person.middle_name;
 
-      const name = fakePersonMiddleName(fakerCore);
-      expect([...generic, ...female, ...male]).toContain(name);
+      const actual = fakePersonMiddleName(fakerCore);
+      expect([...generic, ...female, ...male]).toContain(actual);
 
-      const genericName = fakePersonMiddleName(fakerCore, 'generic');
-      expect(generic).toContain(genericName);
+      const actualGeneric = fakePersonMiddleName(fakerCore, 'generic');
+      expect(generic).toContain(actualGeneric);
 
-      const femaleName = fakePersonMiddleName(fakerCore, 'female');
-      expect([...generic, ...female]).toContain(femaleName);
+      const actualFemale = fakePersonMiddleName(fakerCore, 'female');
+      expect([...generic, ...female]).toContain(actualFemale);
 
-      const maleName = fakePersonMiddleName(fakerCore, 'male');
-      expect([...generic, ...male]).toContain(maleName);
+      const actualMale = fakePersonMiddleName(fakerCore, 'male');
+      expect([...generic, ...male]).toContain(actualMale);
     });
-
+  },
+  manual: () => {
     it('should return a sex-specific middle name when no sex-generic middle name was defined', () => {
+      const fakerCore = createFakerCore({ locale: uk });
       const {
         generic,
         female = [],
         male = [],
-      } = fakerUK.definitions.person.middle_name;
+      } = fakerCore.locale.person.middle_name;
 
       expect(generic).toBeUndefined();
 
-      const femaleName = fakerUK.person.middleName('female');
-      expect(female).toContain(femaleName);
+      const actualFemale = fakePersonMiddleName(fakerCore, 'female');
+      expect(female).toContain(actualFemale);
 
-      const maleName = fakerUK.person.middleName('male');
-      expect(male).toContain(maleName);
+      const actualMale = fakePersonMiddleName(fakerCore, 'male');
+      expect(male).toContain(actualMale);
     });
   },
 });
