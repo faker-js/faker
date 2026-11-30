@@ -8,15 +8,15 @@ testsFor(fakeSystemCommonFileType, {
   },
   seeded: (fakerCore) => {
     it('should return common file types', () => {
-      const fileType = fakeSystemCommonFileType(fakerCore);
+      const actual = fakeSystemCommonFileType(fakerCore);
       const fileTypes = ['application', 'audio', 'image', 'text', 'video'];
 
       expect(
         fileTypes,
         `generated common file type should contain one of [${fileTypes.join(
           ','
-        )}]. Got "${fileType}".`
-      ).toContain(fileType);
+        )}]. Got "${actual}".`
+      ).toContain(actual);
     });
   },
 });

@@ -1,9 +1,12 @@
 import { expect, it } from 'vitest';
+import base from '../../../src/locales/base';
+import en from '../../../src/locales/en';
 import { fakeSystemFileName } from '../../../src/modules/system/file-name';
 import { testsFor } from '../../support/tests-for';
 import { times } from '../../support/times';
 
 testsFor(fakeSystemFileName, {
+  fakerOptions: { locale: [en, base] },
   snapshots: (registry) => {
     registry
       .capture('noArgs')
@@ -14,55 +17,54 @@ testsFor(fakeSystemFileName, {
   },
   seeded: (fakerCore) => {
     it('should return filenames without system path separators', () => {
-      const fileName = fakeSystemFileName(fakerCore);
+      const actual = fakeSystemFileName(fakerCore);
 
       expect(
-        fileName.startsWith('/'),
+        actual,
         'generated fileNames should not have path separators'
-      ).toBeFalsy();
+      ).not.toContain('/');
     });
 
     it('should return filenames with ext on the end', () => {
-      const fileName = fakeSystemFileName(fakerCore);
+      const actual = fakeSystemFileName(fakerCore);
 
-      expect(
-        fileName,
-        'generated fileNames should have an extension'
-      ).toContain('.');
+      expect(actual, 'generated fileNames should have an extension').toContain(
+        '.'
+      );
     });
 
     it('should return filenames with 1 ext per default', () => {
-      const fileName = fakeSystemFileName(fakerCore);
-      const parts = fileName.split('.');
+      const actual = fakeSystemFileName(fakerCore);
+      const parts = actual.split('.');
 
-      expect(parts).length(2);
+      expect(parts).toHaveLength(2);
     });
 
     it('should return filenames without an extension when extensionCount is 0', () => {
-      const fileName = fakeSystemFileName(fakerCore, {
+      const actual = fakeSystemFileName(fakerCore, {
         extensionCount: 0,
       });
 
-      expect(fileName).not.toContain('.');
+      expect(actual).not.toContain('.');
     });
 
     it('should return filenames without an extension when extensionCount is negative', () => {
-      const fileName = fakeSystemFileName(fakerCore, {
+      const actual = fakeSystemFileName(fakerCore, {
         extensionCount: -1,
       });
 
-      expect(fileName).not.toContain('.');
+      expect(actual).not.toContain('.');
     });
 
     it.each(times(10))(
       'should return filenames with %s extensions',
       (extensionCount) => {
-        const fileName = fakeSystemFileName(fakerCore, {
+        const actual = fakeSystemFileName(fakerCore, {
           extensionCount,
         });
-        const parts = fileName.split('.');
+        const parts = actual.split('.');
 
-        expect(parts).length(extensionCount + 1);
+        expect(parts).toHaveLength(extensionCount + 1);
       }
     );
 

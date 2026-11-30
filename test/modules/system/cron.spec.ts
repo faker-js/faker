@@ -1,6 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import type { FakerCore } from '../../../src';
-import { faker } from '../../../src';
+import type { FakerCore } from '../../../src/core';
 import { fakeSystemCron } from '../../../src/modules/system/cron';
 import { testsFor } from '../../support/tests-for';
 
@@ -26,9 +25,10 @@ testsFor(fakeSystemCron, {
     ])(
       'should return cron expression with correct number of valid elements - %o, %d',
       (options, count: number) => {
-        const cron = fakeSystemCron(fakerCore, options).split(' ');
-        expect(cron).toHaveLength(count);
-        for (const [index, cronElement] of cron.entries()) {
+        const actual = fakeSystemCron(fakerCore, options).split(' ');
+
+        expect(actual).toHaveLength(count);
+        for (const [index, cronElement] of actual.entries()) {
           expect(
             cronElement,
             `generated cron, ${cronElement} should match regex ${regexElements[index]}`
@@ -43,7 +43,7 @@ testsFor(fakeSystemCron, {
       // function so the mock does not leak into the other tests.
       vi.resetModules();
       vi.doMock(
-        import('../../src/modules/helpers/array-element'),
+        import('../../../src/modules/helpers/array-element'),
         async (importOriginal) => {
           const { fakeHelpersArrayElement: original } = await importOriginal();
           return {
@@ -60,14 +60,14 @@ testsFor(fakeSystemCron, {
 
       try {
         const { fakeSystemCron } =
-          await import('../../src/modules/system/cron');
-        const fields = fakeSystemCron(faker.fakerCore).split(' ');
+          await import('../../../src/modules/system/cron');
+        const fields = fakeSystemCron(fakerCore).split(' ');
         const day = fields[2];
         const dayOfWeek = fields[4];
         expect(day).toBe('?');
         expect(dayOfWeek).not.toBe('?');
       } finally {
-        vi.doUnmock('../../src/modules/helpers/array-element');
+        vi.doUnmock('../../../src/modules/helpers/array-element');
         vi.resetModules();
       }
     });

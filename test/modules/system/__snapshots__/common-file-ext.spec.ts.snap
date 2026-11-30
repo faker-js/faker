@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeSystemCommonFileExt > snapshots > seed 42 > noArgs 1`] = `"png"`;
+
+exports[`fakeSystemCommonFileExt > snapshots > seed 1211 > noArgs 1`] = `"shtml"`;
+
+exports[`fakeSystemCommonFileExt > snapshots > seed 1337 > noArgs 1`] = `"wav"`;

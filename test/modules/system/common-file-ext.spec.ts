@@ -1,14 +1,17 @@
 import { expect, it } from 'vitest';
+import base from '../../../src/locales/base';
 import { fakeSystemCommonFileExt } from '../../../src/modules/system/common-file-ext';
 import { testsFor } from '../../support/tests-for';
 
 testsFor(fakeSystemCommonFileExt, {
+  fakerOptions: { locale: base },
   snapshots: (registry) => {
     registry.capture('noArgs');
   },
   seeded: (fakerCore) => {
     it('should return common file types', () => {
       const actual = fakeSystemCommonFileExt(fakerCore);
+
       const extensions = [
         'gif',
         'htm',
@@ -41,7 +44,7 @@ testsFor(fakeSystemCommonFileExt, {
         `generated common file ext should be one of [${extensions.join(
           ', '
         )}]. Got "${actual}".`
-      ).include(actual);
+      ).toContain(actual);
     });
   },
 });
