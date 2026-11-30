@@ -1,44 +1,12 @@
-import { describe, expect, it } from 'vitest';
-import {
-  FakerError,
-  allLocales,
-  fakerEN_CA,
-  fakerEN_NG,
-  fakerEN_US,
-  fakerFR,
-  fakerFR_CA,
-  fakerNL,
-} from '../../../src';
+import { expect, it } from 'vitest';
+import { createFakerCore } from '../../../src/core';
+import { FakerError } from '../../../src/errors/faker-error';
+import { en, en_CA, en_NG, en_US, fr, fr_CA, nl } from '../../../src/locales';
 import { fakeLocationZipCode } from '../../../src/modules/location/zip-code';
 import { testsFor } from '../../support/tests-for';
 
-// https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
-
-describe('definitions', () => {
-  describe('timeZone', () => {
-    it.each(Object.entries(allLocales))(
-      'locale data for %s should be a subset of the base locale',
-      (locale, data) => {
-        if (locale === 'base') {
-          expect(data.location?.time_zone).toSatisfy(Array.isArray);
-          expect(data.location?.time_zone?.length).toBeGreaterThan(0);
-          expect(data.location?.time_zone).toEqual(
-            allLocales.base.date?.time_zone
-          );
-        } else if (data.location?.time_zone != null) {
-          expect(data.location.time_zone).toSatisfy(Array.isArray);
-          expect(data.location.time_zone.length).toBeGreaterThan(0);
-          // expected and actual are flipped here
-          expect(allLocales.base.date?.time_zone).toEqual(
-            expect.arrayContaining(data.location.time_zone)
-          );
-        }
-      }
-    );
-  });
-});
-
 testsFor(fakeLocationZipCode, {
+  fakerOptions: { locale: en },
   snapshots: (registry) => {
     registry
       .capture('noArgs')
@@ -46,32 +14,51 @@ testsFor(fakeLocationZipCode, {
       .capture('with format option', { format: '###-###' });
   },
   seeded: (fakerCore) => {
-    it('returns random zipCode - user specified format', () => {
-      let zipCode = fakeLocationZipCode(fakerCore, { format: '?#? #?#' });
+    it('returns random zipCode', () => {
+      const zipCode = fakeLocationZipCode(fakerCore);
 
-      expect(zipCode).toMatch(/^[A-Za-z]\d[A-Za-z]\s\d[A-Za-z]\d$/);
+      expect(zipCode).toBeTypeOf('string');
+    });
+    it('returns random zipCode - user specified format', () => {
+      const zipCode1 = fakeLocationZipCode(fakerCore, { format: '?#? #?#' });
+
+      expect(zipCode1).toMatch(/^[A-Za-z]\d[A-Za-z]\s\d[A-Za-z]\d$/);
 
       // try another format
-      zipCode = fakeLocationZipCode(fakerCore, { format: '###-###' });
+      const zipCode2 = fakeLocationZipCode(fakerCore, { format: '###-###' });
 
-      expect(zipCode).toMatch(/^\d{3}-\d{3}$/);
+      expect(zipCode2).toMatch(/^\d{3}-\d{3}$/);
     });
 
+    it('should throw when definitions.location.postcode_by_state not set', () => {
+      expect(() => fakeLocationZipCode(fakerCore, { state: 'XX' })).toThrow(
+        new FakerError(
+          `The locale data for 'location.postcode_by_state' are missing in this locale.
+  If this is a custom Faker instance, please make sure all required locales are used e.g. '[de_AT, de, en, base]'.
+  Please contribute the missing data to the project or use a locale/Faker instance that has these data.
+  For more information see https://fakerjs.dev/guide/localization.html`
+        )
+      );
+    });
+  },
+  manual: () => {
     it('returns zipCode with proper locale format', () => {
+      const fakerCore = createFakerCore({ locale: en_CA });
       // we'll use the en_CA locale..
-      const zipCode = fakerEN_CA.location.zipCode();
+      const actual = fakeLocationZipCode(fakerCore);
 
-      expect(zipCode).toMatch(/^[A-Za-z]\d[A-Za-z]\s?\d[A-Za-z]\d$/);
+      expect(actual).toMatch(/^[A-Za-z]\d[A-Za-z]\s?\d[A-Za-z]\d$/);
     });
 
     it('should not return forbidden letter combinations for nl locale', () => {
       // The letter combinations 'SS', 'SD' and 'SA' are not used in Dutch
       // postal codes. See https://github.com/faker-js/faker/issues/3368
+      const fakerCore = createFakerCore({ locale: nl });
       for (let i = 0; i < 1000; i++) {
-        const zipCode = fakerNL.location.zipCode();
+        const actual = fakeLocationZipCode(fakerCore);
 
-        expect(zipCode).toMatch(/^[1-9]\d{3} [A-Z]{2}$/);
-        expect(zipCode.slice(-2)).not.toBeOneOf(['SS', 'SD', 'SA']);
+        expect(actual).toMatch(/^[1-9]\d{3} [A-Z]{2}$/);
+        expect(actual.slice(-2)).not.toBeOneOf(['SS', 'SD', 'SA']);
       }
     });
 
@@ -79,10 +66,11 @@ testsFor(fakeLocationZipCode, {
       // Canadian postal codes never use the letters D, F, I, O, Q and U,
       // and never use W or Z as the first letter.
       // See https://github.com/faker-js/faker/issues/1416
+      const fakerCore = createFakerCore({ locale: en_CA });
       for (let i = 0; i < 1000; i++) {
-        const zipCode = fakerEN_CA.location.zipCode();
+        const actual = fakeLocationZipCode(fakerCore);
 
-        expect(zipCode).toMatch(
+        expect(actual).toMatch(
           /^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z] \d[ABCEGHJ-NPRSTV-Z]\d$/
         );
       }
@@ -90,10 +78,11 @@ testsFor(fakeLocationZipCode, {
 
     it('should only return valid letters for fr_CA locale', () => {
       // Same rules as en_CA, see https://github.com/faker-js/faker/issues/1416
+      const fakerCore = createFakerCore({ locale: fr_CA });
       for (let i = 0; i < 1000; i++) {
-        const zipCode = fakerFR_CA.location.zipCode();
+        const actual = fakeLocationZipCode(fakerCore);
 
-        expect(zipCode).toMatch(
+        expect(actual).toMatch(
           /^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z] \d[ABCEGHJ-NPRSTV-Z]\d$/
         );
       }
@@ -103,10 +92,11 @@ testsFor(fakeLocationZipCode, {
       // Nigerian postcodes look like 'EK-01-A03-FK-01'.
       // The LGA and the unit run from 01 to 99, and the district has 3 letters or digits.
       // See https://docs.postcode.gov.ng/concepts/postcode-format
+      const fakerCore = createFakerCore({ locale: en_NG });
       for (let i = 0; i < 1000; i++) {
-        const zipCode = fakerEN_NG.location.zipCode();
+        const actual = fakeLocationZipCode(fakerCore);
 
-        expect(zipCode).toMatch(
+        expect(actual).toMatch(
           /^[A-Z]{2}-(0[1-9]|[1-9]\d)-[\dA-Z]{3}-[A-Z]{2}-(0[1-9]|[1-9]\d)$/
         );
       }
@@ -120,13 +110,14 @@ testsFor(fakeLocationZipCode, {
         971, 972, 973, 974, 975, 976, 977, 978, 984, 986, 987, 988, 989,
       ]);
 
+      const fakerCore = createFakerCore({ locale: fr });
       for (let i = 0; i < 1000; i++) {
-        const zipCode = fakerFR.location.zipCode();
+        const actual = fakeLocationZipCode(fakerCore);
 
-        expect(zipCode).toMatch(/^\d{5}$/);
-        const department = Number(zipCode.slice(0, 2));
+        expect(actual).toMatch(/^\d{5}$/);
+        const department = Number(actual.slice(0, 2));
         const isMetropolitan = department >= 1 && department <= 95;
-        const isOverseas = overseas.has(Number(zipCode.slice(0, 3)));
+        const isOverseas = overseas.has(Number(actual.slice(0, 3)));
         expect(isMetropolitan || isOverseas).toBe(true);
       }
     });
@@ -136,29 +127,24 @@ testsFor(fakeLocationZipCode, {
       ['GA', 30001, 31999],
       ['WA', 98001, 99403],
     ])('returns zipCode valid for state %s', (state, lower, upper) => {
-      const zipCode1 = +fakerEN_US.location.zipCode({ state });
-      expect(zipCode1).toBeGreaterThanOrEqual(lower);
-      expect(zipCode1).toBeLessThanOrEqual(upper);
+      const fakerCore = createFakerCore({ locale: en_US });
+      const actual = +fakeLocationZipCode(fakerCore, { state });
+
+      expect(actual).toBeGreaterThanOrEqual(lower);
+      expect(actual).toBeLessThanOrEqual(upper);
     });
 
     it('should return a zip code with length 5 for ZIP codes that start with 0', () => {
-      const zipCode = fakerEN_US.location.zipCode({ state: 'NH' });
-      expect(zipCode).toHaveLength(5);
-    });
+      const fakerCore = createFakerCore({ locale: en_US });
+      const actual = fakeLocationZipCode(fakerCore, { state: 'NH' });
 
-    it('should throw when definitions.location.postcode_by_state not set', () => {
-      expect(() => fakeLocationZipCode(fakerCore, { state: 'XX' })).toThrow(
-        new FakerError(
-          `The locale data for 'location.postcode_by_state' are missing in this locale.
-  If this is a custom Faker instance, please make sure all required locales are used e.g. '[de_AT, de, en, base]'.
-  Please contribute the missing data to the project or use a locale/Faker instance that has these data.
-  For more information see https://fakerjs.dev/guide/localization.html`
-        )
-      );
+      expect(actual).toHaveLength(5);
     });
 
     it('should throw when definitions.location.postcode_by_state[state] is unknown', () => {
-      expect(() => fakerEN_US.location.zipCode({ state: 'XX' })).toThrow(
+      const fakerCore = createFakerCore({ locale: en_US });
+
+      expect(() => fakeLocationZipCode(fakerCore, { state: 'XX' })).toThrow(
         new FakerError('No zip code definition found for state "XX"')
       );
     });

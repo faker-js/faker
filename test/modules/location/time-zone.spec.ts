@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allLocales } from '../../../src';
-import en from '../../../src/locales/en';
+import { allLocales, base } from '../../../src/locales';
 import { fakeLocationTimeZone } from '../../../src/modules/location/time-zone';
 import { testsFor } from '../../support/tests-for';
 
@@ -31,13 +30,14 @@ describe('definitions', () => {
 });
 
 testsFor(fakeLocationTimeZone, {
-  fakerOptions: { locale: en },
+  fakerOptions: { locale: base },
   snapshots: (registry) => {
     registry.capture('noArgs');
   },
   seeded: (fakerCore) => {
     it('should return a random timezone', () => {
       const actual = fakeLocationTimeZone(fakerCore);
+
       expect(fakerCore.locale.location.time_zone).toContain(actual);
     });
   },

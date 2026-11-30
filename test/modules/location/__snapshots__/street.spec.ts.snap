@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeLocationStreet > snapshots > seed 42 > noArgs 1`] = `"Mitchell Crest"`;
+
+exports[`fakeLocationStreet > snapshots > seed 1211 > noArgs 1`] = `"W Chestnut Street"`;
+
+exports[`fakeLocationStreet > snapshots > seed 1337 > noArgs 1`] = `"Jennie Gateway"`;
