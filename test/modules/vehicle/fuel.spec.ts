@@ -10,11 +10,11 @@ testsFor(fakeVehicleFuel, {
   },
   seeded: (fakerCore) => {
     it('should return a fuel type', () => {
-      const fuel = fakeVehicleFuel(fakerCore);
+      const actual = fakeVehicleFuel(fakerCore);
 
-      expect(fuel).toBeTruthy();
-      expect(fuel).toBeTypeOf('string');
-      expect(fakerCore.locale.vehicle.fuel).toContain(fuel);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.vehicle.fuel).toContain(actual);
     });
   },
 });
