@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeScienceUnit > snapshots > seed 42 > noArgs 1`] = `
+{
+  "name": "pascal",
+  "symbol": "Pa",
+}
+`;
+
+exports[`fakeScienceUnit > snapshots > seed 1211 > noArgs 1`] = `
+{
+  "name": "henry",
+  "symbol": "H",
+}
+`;
+
+exports[`fakeScienceUnit > snapshots > seed 1337 > noArgs 1`] = `
+{
+  "name": "radian",
+  "symbol": "rad",
+}
+`;

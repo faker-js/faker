@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeScienceChemicalElement > snapshots > seed 42 > noArgs 1`] = `
+{
+  "atomicNumber": 45,
+  "name": "Rhodium",
+  "symbol": "Rh",
+}
+`;
+
+exports[`fakeScienceChemicalElement > snapshots > seed 1211 > noArgs 1`] = `
+{
+  "atomicNumber": 110,
+  "name": "Darmstadtium",
+  "symbol": "Ds",
+}
+`;
+
+exports[`fakeScienceChemicalElement > snapshots > seed 1337 > noArgs 1`] = `
+{
+  "atomicNumber": 31,
+  "name": "Gallium",
+  "symbol": "Ga",
+}
+`;
