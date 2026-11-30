@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`lorem > LoremModule public api 1`] = `
+[
+  "lines",
+  "paragraph",
+  "paragraphs",
+  "sentence",
+  "sentences",
+  "slug",
+  "text",
+  "word",
+  "words",
+]
+`;
