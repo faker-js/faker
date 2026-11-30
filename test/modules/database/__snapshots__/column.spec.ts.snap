@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeDatabaseColumn > snapshots > seed 42 > noArgs 1`] = `"group"`;
+
+exports[`fakeDatabaseColumn > snapshots > seed 1211 > noArgs 1`] = `"token"`;
+
+exports[`fakeDatabaseColumn > snapshots > seed 1337 > noArgs 1`] = `"createdAt"`;
