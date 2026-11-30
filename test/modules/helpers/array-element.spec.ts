@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FakerError } from '../../../src';
+import { FakerError } from '../../../src/errors/faker-error';
 import { fakeHelpersArrayElement } from '../../../src/modules/helpers/array-element';
 import { testsFor } from '../../support/tests-for';
 

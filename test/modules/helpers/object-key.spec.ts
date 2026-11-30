@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { FakerError } from '../../../src';
+import { FakerError } from '../../../src/errors/faker-error';
 import { fakeHelpersObjectKey } from '../../../src/modules/helpers/object-key';
 import { testsFor } from '../../support/tests-for';
 

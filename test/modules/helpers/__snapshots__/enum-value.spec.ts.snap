@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHelpersEnumValue > snapshots > seed 42 > with default enum 1`] = `1`;
+
+exports[`fakeHelpersEnumValue > snapshots > seed 42 > with enum starting from some index 1`] = `400`;
+
+exports[`fakeHelpersEnumValue > snapshots > seed 42 > with mixed enum 1`] = `1`;
+
+exports[`fakeHelpersEnumValue > snapshots > seed 42 > with string enum 1`] = `"Brazil"`;
+
+exports[`fakeHelpersEnumValue > snapshots > seed 1211 > with default enum 1`] = `2`;
+
+exports[`fakeHelpersEnumValue > snapshots > seed 1211 > with enum starting from some index 1`] = `401`;
+
+exports[`fakeHelpersEnumValue > snapshots > seed 1211 > with mixed enum 1`] = `"Bar"`;
+
+exports[`fakeHelpersEnumValue > snapshots > seed 1211 > with string enum 1`] = `"United States of America"`;
+
+exports[`fakeHelpersEnumValue > snapshots > seed 1337 > with default enum 1`] = `0`;
+
+exports[`fakeHelpersEnumValue > snapshots > seed 1337 > with enum starting from some index 1`] = `200`;
+
+exports[`fakeHelpersEnumValue > snapshots > seed 1337 > with mixed enum 1`] = `1`;
+
+exports[`fakeHelpersEnumValue > snapshots > seed 1337 > with string enum 1`] = `"Brazil"`;
