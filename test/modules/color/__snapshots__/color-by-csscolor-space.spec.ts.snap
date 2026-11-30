@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeColorColorByCSSColorSpace > snapshots > seed 42 > noArgs 1`] = `
+[
+  0.3745,
+  0.9508,
+  0.732,
+]
+`;
+
+exports[`fakeColorColorByCSSColorSpace > snapshots > seed 1211 > noArgs 1`] = `
+[
+  0.9286,
+  0.8935,
+  0.2255,
+]
+`;
+
+exports[`fakeColorColorByCSSColorSpace > snapshots > seed 1337 > noArgs 1`] = `
+[
+  0.262,
+  0.1586,
+  0.2781,
+]
+`;
