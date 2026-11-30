@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeDateWeekday > snapshots > seed 42 > noArgs 1`] = `"Saturday"`;
+
+exports[`fakeDateWeekday > snapshots > seed 42 > with abbreviated = true 1`] = `"Sat"`;
+
+exports[`fakeDateWeekday > snapshots > seed 42 > with abbreviated = true and context = true 1`] = `"Sat"`;
+
+exports[`fakeDateWeekday > snapshots > seed 42 > with context = true 1`] = `"Saturday"`;
+
+exports[`fakeDateWeekday > snapshots > seed 1211 > noArgs 1`] = `"Wednesday"`;
+
+exports[`fakeDateWeekday > snapshots > seed 1211 > with abbreviated = true 1`] = `"Wed"`;
+
+exports[`fakeDateWeekday > snapshots > seed 1211 > with abbreviated = true and context = true 1`] = `"Wed"`;
+
+exports[`fakeDateWeekday > snapshots > seed 1211 > with context = true 1`] = `"Wednesday"`;
+
+exports[`fakeDateWeekday > snapshots > seed 1337 > noArgs 1`] = `"Monday"`;
+
+exports[`fakeDateWeekday > snapshots > seed 1337 > with abbreviated = true 1`] = `"Mon"`;
+
+exports[`fakeDateWeekday > snapshots > seed 1337 > with abbreviated = true and context = true 1`] = `"Mon"`;
+
+exports[`fakeDateWeekday > snapshots > seed 1337 > with context = true 1`] = `"Monday"`;

@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeDatePast > snapshots > seed 42 > with only Date refDate 1`] = `2020-07-07T19:06:52.791Z`;
+
+exports[`fakeDatePast > snapshots > seed 42 > with only number refDate 1`] = `2020-07-07T19:06:52.791Z`;
+
+exports[`fakeDatePast > snapshots > seed 42 > with only string refDate 1`] = `2020-07-07T19:06:52.791Z`;
+
+exports[`fakeDatePast > snapshots > seed 42 > with value numeric 1`] = `2014-11-20T21:50:08.015Z`;
+
+exports[`fakeDatePast > snapshots > seed 42 > with value range 1`] = `2012-07-06T19:52:30.561Z`;
+
+exports[`fakeDatePast > snapshots > seed 1211 > with only Date refDate 1`] = `2021-01-26T13:16:30.498Z`;
+
+exports[`fakeDatePast > snapshots > seed 1211 > with only number refDate 1`] = `2021-01-26T13:16:30.498Z`;
+
+exports[`fakeDatePast > snapshots > seed 1211 > with only string refDate 1`] = `2021-01-26T13:16:30.498Z`;
+
+exports[`fakeDatePast > snapshots > seed 1211 > with value numeric 1`] = `2020-06-05T14:22:22.942Z`;
+
+exports[`fakeDatePast > snapshots > seed 1211 > with value range 1`] = `2017-07-01T18:15:07.227Z`;
+
+exports[`fakeDatePast > snapshots > seed 1337 > with only Date refDate 1`] = `2020-05-27T14:46:44.532Z`;
+
+exports[`fakeDatePast > snapshots > seed 1337 > with only number refDate 1`] = `2020-05-27T14:46:44.532Z`;
+
+exports[`fakeDatePast > snapshots > seed 1337 > with only string refDate 1`] = `2020-05-27T14:46:44.532Z`;
+
+exports[`fakeDatePast > snapshots > seed 1337 > with value numeric 1`] = `2013-10-05T21:22:53.757Z`;
+
+exports[`fakeDatePast > snapshots > seed 1337 > with value range 1`] = `2011-07-02T23:45:24.674Z`;
