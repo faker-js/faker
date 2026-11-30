@@ -1,9 +1,11 @@
 import { expect, it } from 'vitest';
+import en from '../../../src/locales/en';
 import { fakeLoremParagraphs } from '../../../src/modules/lorem/paragraphs';
 import { testsFor } from '../../support/tests-for';
 import { times } from '../../support/times';
 
 testsFor(fakeLoremParagraphs, {
+  fakerOptions: { locale: en },
   snapshots: (registry) => {
     registry
       .capture('noArgs')
