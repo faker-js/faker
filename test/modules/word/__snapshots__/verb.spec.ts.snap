@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeWordVerb > snapshots > seed 42 > noArgs 1`] = `"glow"`;
+
+exports[`fakeWordVerb > snapshots > seed 42 > with length = 4 1`] = `"hole"`;
+
+exports[`fakeWordVerb > snapshots > seed 42 > with options.length 1`] = `"hole"`;
+
+exports[`fakeWordVerb > snapshots > seed 42 > with options.length and options.strategy 1`] = `"institutionalize"`;
+
+exports[`fakeWordVerb > snapshots > seed 42 > with options.strategy 1`] = `"jot"`;
+
+exports[`fakeWordVerb > snapshots > seed 1211 > noArgs 1`] = `"transplant"`;
+
+exports[`fakeWordVerb > snapshots > seed 1211 > with length = 4 1`] = `"warp"`;
+
+exports[`fakeWordVerb > snapshots > seed 1211 > with options.length 1`] = `"warp"`;
+
+exports[`fakeWordVerb > snapshots > seed 1211 > with options.length and options.strategy 1`] = `"internationalize"`;
+
+exports[`fakeWordVerb > snapshots > seed 1211 > with options.strategy 1`] = `"tut"`;
+
+exports[`fakeWordVerb > snapshots > seed 1337 > noArgs 1`] = `"downshift"`;
+
+exports[`fakeWordVerb > snapshots > seed 1337 > with length = 4 1`] = `"form"`;
+
+exports[`fakeWordVerb > snapshots > seed 1337 > with options.length 1`] = `"form"`;
+
+exports[`fakeWordVerb > snapshots > seed 1337 > with options.length and options.strategy 1`] = `"institutionalize"`;
+
+exports[`fakeWordVerb > snapshots > seed 1337 > with options.strategy 1`] = `"gad"`;
