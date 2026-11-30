@@ -11,6 +11,8 @@ testsFor(fakeFoodEthnicCategory, {
   seeded: (fakerCore) => {
     it(`should return random value from ethnic_category array`, () => {
       const actual = fakeFoodEthnicCategory(fakerCore);
+
+      expect(actual).toBeTypeOf('string');
       expect(fakerCore.locale.food.ethnic_category).toContain(actual);
     });
   },
