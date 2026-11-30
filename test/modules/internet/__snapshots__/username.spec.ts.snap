@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeInternetUsername > snapshots > seed 42 > with Chinese names 1`] = `"hlzp8d.tpv"`;
+
+exports[`fakeInternetUsername > snapshots > seed 42 > with Cyrillic names 1`] = `"Fedor.Dostoevskii"`;
+
+exports[`fakeInternetUsername > snapshots > seed 42 > with Latin names 1`] = `"Jane.Doe"`;
+
+exports[`fakeInternetUsername > snapshots > seed 42 > with accented names 1`] = `"Helene.Muller"`;
+
+exports[`fakeInternetUsername > snapshots > seed 42 > with all option 1`] = `"Jane.Doe"`;
+
+exports[`fakeInternetUsername > snapshots > seed 1211 > with Chinese names 1`] = `"hlzp8d_tpv89"`;
+
+exports[`fakeInternetUsername > snapshots > seed 1211 > with Cyrillic names 1`] = `"Fedor_Dostoevskii89"`;
+
+exports[`fakeInternetUsername > snapshots > seed 1211 > with Latin names 1`] = `"Jane_Doe89"`;
+
+exports[`fakeInternetUsername > snapshots > seed 1211 > with accented names 1`] = `"Helene_Muller89"`;
+
+exports[`fakeInternetUsername > snapshots > seed 1211 > with all option 1`] = `"Jane_Doe89"`;
+
+exports[`fakeInternetUsername > snapshots > seed 1337 > with Chinese names 1`] = `"hlzp8d.tpv15"`;
+
+exports[`fakeInternetUsername > snapshots > seed 1337 > with Cyrillic names 1`] = `"Fedor.Dostoevskii15"`;
+
+exports[`fakeInternetUsername > snapshots > seed 1337 > with Latin names 1`] = `"Jane.Doe15"`;
+
+exports[`fakeInternetUsername > snapshots > seed 1337 > with accented names 1`] = `"Helene.Muller15"`;
+
+exports[`fakeInternetUsername > snapshots > seed 1337 > with all option 1`] = `"Jane.Doe15"`;
