@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeCommerceUpc > snapshots > seed 42 > noArgs 1`] = `"397511086709"`;
+
+exports[`fakeCommerceUpc > snapshots > seed 42 > with 5 digit prefix 1`] = `"012343975112"`;
+
+exports[`fakeCommerceUpc > snapshots > seed 42 > with 11 digit prefix 1`] = `"012345678905"`;
+
+exports[`fakeCommerceUpc > snapshots > seed 42 > with empty prefix 1`] = `"397511086709"`;
+
+exports[`fakeCommerceUpc > snapshots > seed 42 > with single digit prefix 1`] = `"039751108673"`;
+
+exports[`fakeCommerceUpc > snapshots > seed 1211 > noArgs 1`] = `"982966736875"`;
+
+exports[`fakeCommerceUpc > snapshots > seed 1211 > with 5 digit prefix 1`] = `"012349829662"`;
+
+exports[`fakeCommerceUpc > snapshots > seed 1211 > with 11 digit prefix 1`] = `"012345678905"`;
+
+exports[`fakeCommerceUpc > snapshots > seed 1211 > with empty prefix 1`] = `"982966736875"`;
+
+exports[`fakeCommerceUpc > snapshots > seed 1211 > with single digit prefix 1`] = `"098296673688"`;
+
+exports[`fakeCommerceUpc > snapshots > seed 1337 > noArgs 1`] = `"212435297133"`;
+
+exports[`fakeCommerceUpc > snapshots > seed 1337 > with 5 digit prefix 1`] = `"012342124351"`;
+
+exports[`fakeCommerceUpc > snapshots > seed 1337 > with 11 digit prefix 1`] = `"012345678905"`;
+
+exports[`fakeCommerceUpc > snapshots > seed 1337 > with empty prefix 1`] = `"212435297133"`;
+
+exports[`fakeCommerceUpc > snapshots > seed 1337 > with single digit prefix 1`] = `"021243529714"`;
