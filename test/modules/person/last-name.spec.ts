@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
-import { fakerAZ } from '../../../src';
+import { createFakerCore } from '../../../src/core';
+import az from '../../../src/locales/az';
 import en from '../../../src/locales/en';
 import { fakePersonLastName } from '../../../src/modules/person/last-name';
 import { testsFor } from '../../support/tests-for';
@@ -11,10 +12,10 @@ testsFor(fakePersonLastName, {
   },
   seeded: (fakerCore) => {
     it('should return a random last name', () => {
-      const name = fakePersonLastName(fakerCore);
+      const actual = fakePersonLastName(fakerCore);
 
-      expect(name).toBeTypeOf('string');
-      expect(name.length).toBeGreaterThan(0);
+      expect(actual).toBeTypeOf('string');
+      expect(actual.length).toBeGreaterThan(0);
     });
 
     it('should return a sex-specific last name', () => {
@@ -24,48 +25,51 @@ testsFor(fakePersonLastName, {
         male = [],
       } = fakerCore.locale.person.last_name;
 
-      const name = fakePersonLastName(fakerCore);
-      for (const part of name.split(/[ -]/)) {
+      const actual = fakePersonLastName(fakerCore);
+      for (const part of actual.split(/[ -]/)) {
         expect([...generic, ...female, ...male]).toContain(part);
       }
 
-      const genericName = fakePersonLastName(fakerCore, 'generic');
-      for (const part of genericName.split(/[ -]/)) {
+      const actualGeneric = fakePersonLastName(fakerCore, 'generic');
+      for (const part of actualGeneric.split(/[ -]/)) {
         expect(generic).toContain(part);
       }
 
-      const femaleName = fakePersonLastName(fakerCore, 'female');
-      for (const part of femaleName.split(/[ -]/)) {
+      const actualFemale = fakePersonLastName(fakerCore, 'female');
+      for (const part of actualFemale.split(/[ -]/)) {
         expect([...generic, ...female]).toContain(part);
       }
 
-      const maleName = fakePersonLastName(fakerCore, 'male');
-      for (const part of maleName.split(/[ -]/)) {
+      const actualMale = fakePersonLastName(fakerCore, 'male');
+      for (const part of actualMale.split(/[ -]/)) {
         expect([...generic, ...male]).toContain(part);
       }
     });
+  },
 
+  manual: () => {
     it('should return a sex-specific last name when no sex-generic last name was defined', () => {
+      const fakerCore = createFakerCore({ locale: az });
       const {
         generic,
         female = [],
         male = [],
-      } = fakerAZ.definitions.person.last_name;
+      } = fakerCore.locale.person.last_name;
 
       expect(generic).toBeUndefined();
 
-      const name = fakerAZ.person.lastName();
-      for (const part of name.split(/[ -]/)) {
+      const actual = fakePersonLastName(fakerCore);
+      for (const part of actual.split(/[ -]/)) {
         expect([...female, ...male]).toContain(part);
       }
 
-      const femaleName = fakerAZ.person.lastName('female');
-      for (const part of femaleName.split(/[ -]/)) {
+      const actualFemale = fakePersonLastName(fakerCore, 'female');
+      for (const part of actualFemale.split(/[ -]/)) {
         expect(female).toContain(part);
       }
 
-      const maleName = fakerAZ.person.lastName('male');
-      for (const part of maleName.split(/[ -]/)) {
+      const actualMale = fakePersonLastName(fakerCore, 'male');
+      for (const part of actualMale.split(/[ -]/)) {
         expect(male).toContain(part);
       }
     });

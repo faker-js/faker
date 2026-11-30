@@ -10,12 +10,12 @@ testsFor(fakePersonJobDescriptor, {
   },
   seeded: (fakerCore) => {
     it('should return a descriptor', () => {
-      const descriptor = fakePersonJobDescriptor(fakerCore);
+      const actual = fakePersonJobDescriptor(fakerCore);
 
-      expect(descriptor).toBeTypeOf('string');
-      expect(descriptor.length).toBeGreaterThan(0);
+      expect(actual).toBeTypeOf('string');
+      expect(actual.length).toBeGreaterThan(0);
 
-      expect(fakerCore.locale.person.job_descriptor).toContain(descriptor);
+      expect(fakerCore.locale.person.job_descriptor).toContain(actual);
     });
   },
 });

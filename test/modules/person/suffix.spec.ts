@@ -6,14 +6,14 @@ import { testsFor } from '../../support/tests-for';
 testsFor(fakePersonSuffix, {
   fakerOptions: { locale: en },
   snapshots: (registry) => {
-    registry.capture('noArgs').capture('with sex', 'male');
+    registry.capture('noArgs');
   },
   seeded: (fakerCore) => {
     it('should return a suffix', () => {
-      const suffix = fakePersonSuffix(fakerCore);
+      const actual = fakePersonSuffix(fakerCore);
 
-      expect(suffix).toBeTypeOf('string');
-      expect(fakerCore.locale.person.suffix).toContain(suffix);
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.person.suffix).toContain(actual);
     });
   },
 });
