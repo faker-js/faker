@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeWordSample > snapshots > seed 42 > noArgs 1`] = `"bleakly"`;
+
+exports[`fakeWordSample > snapshots > seed 42 > with length = 4 1`] = `"even"`;
+
+exports[`fakeWordSample > snapshots > seed 42 > with options.length 1`] = `"even"`;
+
+exports[`fakeWordSample > snapshots > seed 42 > with options.length and options.strategy 1`] = `"enthusiastically"`;
+
+exports[`fakeWordSample > snapshots > seed 42 > with options.strategy 1`] = `"far"`;
+
+exports[`fakeWordSample > snapshots > seed 1211 > noArgs 1`] = `"sneaky"`;
+
+exports[`fakeWordSample > snapshots > seed 1211 > with length = 4 1`] = `"some"`;
+
+exports[`fakeWordSample > snapshots > seed 1211 > with options.length 1`] = `"some"`;
+
+exports[`fakeWordSample > snapshots > seed 1211 > with options.length and options.strategy 1`] = `"well-documented"`;
+
+exports[`fakeWordSample > snapshots > seed 1211 > with options.strategy 1`] = `"raw"`;
+
+exports[`fakeWordSample > snapshots > seed 1337 > noArgs 1`] = `"how"`;
+
+exports[`fakeWordSample > snapshots > seed 1337 > with length = 4 1`] = `"once"`;
+
+exports[`fakeWordSample > snapshots > seed 1337 > with options.length 1`] = `"once"`;
+
+exports[`fakeWordSample > snapshots > seed 1337 > with options.length and options.strategy 1`] = `"consequently"`;
+
+exports[`fakeWordSample > snapshots > seed 1337 > with options.strategy 1`] = `"if"`;
