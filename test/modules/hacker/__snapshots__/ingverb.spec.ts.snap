@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHackerIngverb > snapshots > seed 42 > noArgs 1`] = `"copying"`;
+
+exports[`fakeHackerIngverb > snapshots > seed 1211 > noArgs 1`] = `"synthesizing"`;
+
+exports[`fakeHackerIngverb > snapshots > seed 1337 > noArgs 1`] = `"connecting"`;
