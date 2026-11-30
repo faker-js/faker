@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakePersonSuffix > snapshots > seed 42 > noArgs 1`] = `"III"`;
+
+exports[`fakePersonSuffix > snapshots > seed 42 > with sex 1`] = `"III"`;
+
+exports[`fakePersonSuffix > snapshots > seed 1211 > noArgs 1`] = `"DVM"`;
+
+exports[`fakePersonSuffix > snapshots > seed 1211 > with sex 1`] = `"DVM"`;
+
+exports[`fakePersonSuffix > snapshots > seed 1337 > noArgs 1`] = `"I"`;
+
+exports[`fakePersonSuffix > snapshots > seed 1337 > with sex 1`] = `"I"`;

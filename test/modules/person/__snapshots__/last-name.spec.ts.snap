@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakePersonLastName > snapshots > seed 42 > noArgs 1`] = `"Reynolds-Mitchell"`;
+
+exports[`fakePersonLastName > snapshots > seed 42 > with sex 1`] = `"Wilkinson"`;
+
+exports[`fakePersonLastName > snapshots > seed 1211 > noArgs 1`] = `"Ernser"`;
+
+exports[`fakePersonLastName > snapshots > seed 1211 > with sex 1`] = `"Trantow"`;
+
+exports[`fakePersonLastName > snapshots > seed 1337 > noArgs 1`] = `"Gorczany"`;
+
+exports[`fakePersonLastName > snapshots > seed 1337 > with sex 1`] = `"Corwin"`;
