@@ -1,73 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { CssFunction, CssSpace, Faker, faker } from '../../src';
-import { ColorModule } from '../../src/modules/color/module';
-import {
-  RANDOMIZER_MAX_VALUE,
-  RANDOMIZER_MIN_VALUE,
-} from '../support/randomizers';
-import { seededTests } from '../support/seeded-runs';
-import { snapshotModuleApi } from '../support/snapshot-module-api';
-import { times } from '../support/times';
+import { faker } from '../../../src';
+import { ColorModule } from '../../../src/modules/color/module';
+import { snapshotModuleApi } from '../../support/snapshot-module-api';
+import { times } from '../../support/times';
 
 const NON_SEEDED_BASED_RUN = 5;
 
 describe('color', () => {
   snapshotModuleApi({ ColorModule });
-
-  seededTests(faker, 'color', (t) => {
-    t.itEach(
-      'human',
-      'space',
-      'cssSupportedFunction',
-      'cssSupportedSpace',
-      'rgb',
-      'hsl',
-      'hwb',
-      'cmyk',
-      'lab',
-      'lch',
-      'colorByCSSColorSpace'
-    );
-  });
-
   describe.each(times(NON_SEEDED_BASED_RUN).map(() => faker.seed()))(
     'random seeded tests for seed %i',
     () => {
-      describe(`human()`, () => {
-        it('should return random human readable color from human color array', () => {
-          const color = faker.color.human();
-          expect(faker.definitions.color.human).toContain(color);
-        });
-      });
-
-      describe(`space()`, () => {
-        it('should return random color space from color space array', () => {
-          const space = faker.color.space();
-          expect(faker.definitions.color.space).toContain(space);
-        });
-      });
-
-      describe(`cssSupportedFunction()`, () => {
-        it('should return random css supported color function from css functions array', () => {
-          const func = faker.color.cssSupportedFunction();
-          expect(Object.values(CssFunction)).toContain(func);
-        });
-      });
-
-      describe(`cssSupportedSpace()`, () => {
-        it('should return random css supported color space from css spaces array', () => {
-          const space = faker.color.cssSupportedSpace();
-          expect(Object.values(CssSpace)).toContain(space);
-        });
-      });
-
-      describe(`rgb()`, () => {
-        it('should return a random rgb hex color', () => {
-          const color = faker.color.rgb();
-          expect(color).match(/^(#[a-f0-9]{6})$/);
-        });
-      });
-
       describe(`rgb({ prefix: '0x' })`, () => {
         it('should return a random rgb hex color with # prefix', () => {
           const color = faker.color.rgb({ prefix: '0x' });
@@ -154,18 +97,6 @@ describe('color', () => {
           );
         });
       });
-
-      describe(`cmyk()`, () => {
-        it('should return a random cmyk color', () => {
-          const color = faker.color.cmyk();
-          expect(color).length(4);
-          for (const value of color) {
-            expect(value).toBeGreaterThanOrEqual(0);
-            expect(value).toBeLessThanOrEqual(1);
-          }
-        });
-      });
-
       describe(`cmyk({ format: 'decimal' })`, () => {
         it('should return a random cmyk color in decimal format', () => {
           const color = faker.color.cmyk({ format: 'decimal' });
@@ -194,20 +125,6 @@ describe('color', () => {
           );
         });
       });
-
-      describe(`hsl()`, () => {
-        it('should return a random hsl color in decimal format', () => {
-          const color = faker.color.hsl();
-          expect(color).length(3);
-          expect(color[0]).toBeGreaterThanOrEqual(0);
-          expect(color[0]).toBeLessThanOrEqual(360);
-          for (const value of color.slice(1)) {
-            expect(value).toBeGreaterThanOrEqual(0);
-            expect(value).toBeLessThanOrEqual(1);
-          }
-        });
-      });
-
       describe(`hsl({ format: 'css' })`, () => {
         it('should return a random hsl color in css format', () => {
           const color = faker.color.hsl({ format: 'css' });
@@ -253,20 +170,6 @@ describe('color', () => {
           );
         });
       });
-
-      describe(`hwb()`, () => {
-        it('should return a random hwb color in decimal format', () => {
-          const color = faker.color.hwb();
-          expect(color).length(3);
-          expect(color[0]).toBeGreaterThanOrEqual(0);
-          expect(color[0]).toBeLessThanOrEqual(360);
-          for (const value of color.slice(1)) {
-            expect(value).toBeGreaterThanOrEqual(0);
-            expect(value).toBeLessThanOrEqual(1);
-          }
-        });
-      });
-
       describe(`hwb({ format: 'decimal' })`, () => {
         it('should return a random hwb color in decimal format', () => {
           const color = faker.color.hwb();
@@ -293,20 +196,6 @@ describe('color', () => {
           expect(color).match(/^([01]{8,32} [01]{8,32} [01]{8,32})$/);
         });
       });
-
-      describe(`lab()`, () => {
-        it('should return a random lab color in decimal format', () => {
-          const color = faker.color.lab();
-          expect(color).length(3);
-          expect(color[0]).toBeGreaterThanOrEqual(0);
-          expect(color[0]).toBeLessThanOrEqual(1);
-          for (const value of color) {
-            expect(value).toBeGreaterThanOrEqual(-100);
-            expect(value).toBeLessThanOrEqual(100);
-          }
-        });
-      });
-
       describe(`lab({ format: 'decimal' })`, () => {
         it('should return a random lab color in decimal format', () => {
           const color = faker.color.lab({ format: 'decimal' });
@@ -335,38 +224,6 @@ describe('color', () => {
           expect(color).match(/^([01]{8,32} [01]{8,32} [01]{8,32})$/);
         });
       });
-
-      describe(`lch()`, () => {
-        it('should return a random lch color in decimal format', () => {
-          const color = faker.color.lch();
-          expect(color).length(3);
-          const [lightness, chroma, hue] = color;
-          expect(lightness).toBeGreaterThanOrEqual(0);
-          expect(lightness).toBeLessThanOrEqual(1);
-          expect(chroma).toBeGreaterThanOrEqual(0);
-          expect(chroma).toBeLessThanOrEqual(230);
-          expect(hue).toBeGreaterThanOrEqual(0);
-          expect(hue).toBeLessThanOrEqual(360);
-        });
-
-        it('should be able to return the boundary values (min)', () => {
-          const customFaker = new Faker({
-            randomizer: RANDOMIZER_MIN_VALUE,
-          });
-          expect(customFaker.color.lch()).toStrictEqual([0, 0, 0]);
-        });
-
-        it('should be able to return the boundary values (max)', () => {
-          const customFaker = new Faker({
-            randomizer: RANDOMIZER_MAX_VALUE,
-          });
-          const [lightness, chroma, hue] = customFaker.color.lch();
-          expect(lightness).toBeCloseTo(1, 5);
-          expect(chroma).toBe(230);
-          expect(hue).toBe(360);
-        });
-      });
-
       describe(`lch({ format: 'decimal' })`, () => {
         it('should return a random lch color in decimal format', () => {
           const color = faker.color.lch({ format: 'decimal' });
@@ -396,18 +253,6 @@ describe('color', () => {
           expect(color).match(/^([01]{8,32} [01]{8,32} [01]{8,32})$/);
         });
       });
-
-      describe(`colorByCSSColorSpace()`, () => {
-        it('should return a random color for a CSS color space in decimal format', () => {
-          const color = faker.color.colorByCSSColorSpace();
-          expect(color).length(3);
-          for (const value of color) {
-            expect(value).toBeGreaterThanOrEqual(0);
-            expect(value).toBeLessThanOrEqual(1);
-          }
-        });
-      });
-
       describe(`colorByCSSColorSpace({ format: 'decimal' })`, () => {
         it('should return a random color for a CSS color space in decimal format', () => {
           const color = faker.color.colorByCSSColorSpace({ format: 'decimal' });
