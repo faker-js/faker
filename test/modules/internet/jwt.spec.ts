@@ -1,12 +1,15 @@
 import { isJWT } from 'validator';
 import { expect, it } from 'vitest';
-import { faker } from '../../../src';
+import base from '../../../src/locales/base';
+import en from '../../../src/locales/en';
 import { fakeInternetJwt } from '../../../src/modules/internet/jwt';
+import { fakeStringAlphanumeric } from '../../../src/modules/string';
 import { testsFor } from '../../support/tests-for';
 
 const refDate = '2020-01-01T00:00:00.000Z';
 
 testsFor(fakeInternetJwt, {
+  fakerOptions: { locale: [en, base] },
   snapshots: (registry) => {
     registry
       .capture('noArgs', { refDate })
@@ -15,20 +18,20 @@ testsFor(fakeInternetJwt, {
   },
   seeded: (fakerCore) => {
     it('should return a random jwt', () => {
-      const jwt = fakeInternetJwt(fakerCore);
+      const actual = fakeInternetJwt(fakerCore);
 
-      expect(jwt).toBeTruthy();
-      expect(jwt).toBeTypeOf('string');
-      expect(jwt).toSatisfy(isJWT);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy(isJWT);
     });
 
     it('should return the header and payload values from the token', () => {
       const header = {
-        kid: faker.string.alphanumeric(),
+        kid: fakeStringAlphanumeric(fakerCore),
       };
 
       const payload = {
-        nonce: faker.string.alphanumeric(),
+        nonce: fakeStringAlphanumeric(fakerCore),
       };
 
       const actual = fakeInternetJwt(fakerCore, { header, payload });
@@ -49,6 +52,7 @@ testsFor(fakeInternetJwt, {
     it('should return a default payload that becomes valid before it expires', () => {
       for (let i = 0; i < 20; i++) {
         const actual = fakeInternetJwt(fakerCore);
+
         const { iat, exp, nbf } = JSON.parse(
           Buffer.from(actual.split('.')[1], 'base64url').toString('utf8')
         ) as Record<'iat' | 'exp' | 'nbf', number>;

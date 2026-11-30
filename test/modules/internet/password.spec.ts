@@ -27,79 +27,79 @@ testsFor(fakeInternetPassword, {
   },
   seeded: (fakerCore) => {
     it('should return random password', () => {
-      const password = fakeInternetPassword(fakerCore);
+      const actual = fakeInternetPassword(fakerCore);
 
-      expect(password).toBeTruthy();
-      expect(password).toBeTypeOf('string');
-      expect(password).toHaveLength(15);
-      expect(password).toMatch(/^\w{15}$/);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toHaveLength(15);
+      expect(actual).toMatch(/^\w{15}$/);
     });
 
     it.each(times(32))(
       'should return random password with length %i',
       (length) => {
-        const password = fakeInternetPassword(fakerCore, { length });
+        const actual = fakeInternetPassword(fakerCore, { length });
 
-        expect(password).toBeTruthy();
-        expect(password).toBeTypeOf('string');
-        expect(password).toHaveLength(length);
-        expect(password).toMatch(/^\w+$/);
+        expect(actual).toBeTruthy();
+        expect(actual).toBeTypeOf('string');
+        expect(actual).toHaveLength(length);
+        expect(actual).toMatch(/^\w+$/);
       }
     );
 
     it('should return memorable password', () => {
-      const password = fakeInternetPassword(fakerCore, {
+      const actual = fakeInternetPassword(fakerCore, {
         length: 12,
         memorable: true,
       });
 
-      expect(password).toBeTruthy();
-      expect(password).toBeTypeOf('string');
-      expect(password).toHaveLength(12);
-      expect(password).toMatch(/^\w{12}$/);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toHaveLength(12);
+      expect(actual).toMatch(/^\w{12}$/);
     });
 
     it('should return non memorable password', () => {
-      const password = fakeInternetPassword(fakerCore, {
+      const actual = fakeInternetPassword(fakerCore, {
         length: 12,
         memorable: false,
       });
 
-      expect(password).toBeTruthy();
-      expect(password).toBeTypeOf('string');
-      expect(password).toHaveLength(12);
-      expect(password).toMatch(/^\w{12}$/);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toHaveLength(12);
+      expect(actual).toMatch(/^\w{12}$/);
       // TODO @Shinigami92 2022-02-11: I would say a non memorable password should satisfy `validator.isStrongPassword`, but it does not currently
       //expect(password).toSatisfy(validator.isStrongPassword);
     });
 
     it('should return non memorable strong password with length 32', () => {
-      const password = fakeInternetPassword(fakerCore, {
+      const actual = fakeInternetPassword(fakerCore, {
         length: 32,
         memorable: false,
         pattern: /(!|\?|&|\[|\]|%|\$|[a-zA-Z0-9])/,
       });
 
-      expect(password).toBeTruthy();
-      expect(password).toBeTypeOf('string');
-      expect(password).toHaveLength(32);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toHaveLength(32);
       // TODO @Shinigami92 2022-02-11: This should definitely be a strong password, but it doesn't :(
       //expect(password).toSatisfy(validator.isStrongPassword);
     });
 
     it('should return non memorable strong password with length 32 and given prefix', () => {
-      const password = fakeInternetPassword(fakerCore, {
+      const actual = fakeInternetPassword(fakerCore, {
         length: 32,
         memorable: false,
         pattern: /(!|\?|&|\[|\]|%|\$|[a-zA-Z0-9])/,
         prefix: 'a!G6',
       });
 
-      expect(password).toBeTruthy();
-      expect(password).toBeTypeOf('string');
-      expect(password).toHaveLength(32);
-      expect(password).toStartWith('a!G6');
-      expect(password).toSatisfy(isStrongPassword);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toHaveLength(32);
+      expect(actual).toStartWith('a!G6');
+      expect(actual).toSatisfy(isStrongPassword);
     });
 
     it('should generate long passwords without overflowing the call stack', () => {

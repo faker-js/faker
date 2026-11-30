@@ -1,11 +1,12 @@
 import { BlockList, isIPv6 } from 'node:net';
 import { isIP } from 'validator';
-import { beforeEach, expect, it } from 'vitest';
-import { createFakerCore, faker } from '../../../src';
+import { expect, it } from 'vitest';
+import { createFakerCore } from '../../../src/core';
 import { FakerError } from '../../../src/errors/faker-error';
-import { IPv6Network } from '../../../src/modules/internet';
-import { fakeInternetIpv6 } from '../../../src/modules/internet/ipv6';
-import { fakeInternetIpv6 } from '../../../src/modules/internet/ipv6';
+import {
+  IPv6Network,
+  fakeInternetIpv6,
+} from '../../../src/modules/internet/ipv6';
 import { MERSENNE_MAX_VALUE } from '../../support/mersenne-values';
 import { createFixedValueRandomizer } from '../../support/randomizers';
 import { testsFor } from '../../support/tests-for';
@@ -25,10 +26,6 @@ testsFor(fakeInternetIpv6, {
       });
   },
   seeded: (fakerCore) => {
-    beforeEach(() => {
-      faker.seed(1337);
-    });
-
     it.each(Array.from({ length: 129 }, (_, index) => index))(
       'should keep generated addresses inside a /%i subnet',
       (prefix) => {
@@ -64,44 +61,12 @@ testsFor(fakeInternetIpv6, {
         'ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff',
       ],
     ])('should normalize %s for a /128 subnet', (address, expected) => {
-      expect(fakeInternetIpv6(fakerCore, { cidrBlock: `${address}/128` })).toBe(
-        expected
-      );
-    });
+      const actual = fakeInternetIpv6(fakerCore, {
+        cidrBlock: `${address}/128`,
+      });
 
-    it.each([
-      ['2001:db8:1234:ffff::/48', '2001:db8:1234::/48'],
-      ['2001:db8:1234:5fff:ffff:ffff:ffff:ffff/53', '2001:db8:1234:5800::/53'],
-      ['::ffff:192.0.2.255/120', '0:0:0:0:0:ffff:c000:200/120'],
-      ['ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff/0', '::/0'],
-    ])('should ignore host bits in %s', (cidrBlock, normalized) => {
-      const actual = fakeInternetIpv6(fakerCore, { cidrBlock });
-      faker.seed(1337);
-      expect(actual).toBe(
-        fakeInternetIpv6(fakerCore, { cidrBlock: normalized })
-      );
+      expect(actual).toBe(expected);
     });
-
-    it.each([
-      [IPv6Network.Any, '::', 0],
-      [IPv6Network.Loopback, '::1', 128],
-      [IPv6Network.UniqueLocal, 'fd00::', 8],
-      [IPv6Network.LinkLocal, 'fe80::', 64],
-      [IPv6Network.Multicast, 'ff00::', 8],
-      [IPv6Network.Documentation, '2001:db8::', 32],
-    ] as const)(
-      'should generate addresses in the %s network',
-      (network, address, prefix) => {
-        const subnet = new BlockList();
-        subnet.addSubnet(address, prefix, 'ipv6');
-        const actual = fakeInternetIpv6(fakerCore, { network });
-        expect(subnet.check(actual, 'ipv6')).toBe(true);
-        faker.seed(1337);
-        expect(actual).toBe(
-          fakeInternetIpv6(fakerCore, { cidrBlock: `${address}/${prefix}` })
-        );
-      }
-    );
 
     it.each(['invalid', 'toString'] as unknown as IPv6Network[])(
       'should reject the unknown network %s with a helpful error',
@@ -205,5 +170,48 @@ testsFor(fakeInternetIpv6, {
 
       expect(parts).toHaveLength(8);
     });
+  },
+  manual: () => {
+    it.each([
+      ['2001:db8:1234:ffff::/48', '2001:db8:1234::/48'],
+      ['2001:db8:1234:5fff:ffff:ffff:ffff:ffff/53', '2001:db8:1234:5800::/53'],
+      ['::ffff:192.0.2.255/120', '0:0:0:0:0:ffff:c000:200/120'],
+      ['ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff/0', '::/0'],
+    ])('should ignore host bits in %s', (cidrBlock, normalized) => {
+      const fakerCore1 = createFakerCore({ seed: 1337 });
+      const actual = fakeInternetIpv6(fakerCore1, { cidrBlock });
+
+      const fakerCore2 = createFakerCore({ seed: 1337 });
+      const expected = fakeInternetIpv6(fakerCore2, { cidrBlock: normalized });
+
+      expect(actual).toBe(expected);
+    });
+
+    it.each([
+      [IPv6Network.Any, '::', 0],
+      [IPv6Network.Loopback, '::1', 128],
+      [IPv6Network.UniqueLocal, 'fd00::', 8],
+      [IPv6Network.LinkLocal, 'fe80::', 64],
+      [IPv6Network.Multicast, 'ff00::', 8],
+      [IPv6Network.Documentation, '2001:db8::', 32],
+    ] as const)(
+      'should generate addresses in the %s network',
+      (network, address, prefix) => {
+        const subnet = new BlockList();
+        subnet.addSubnet(address, prefix, 'ipv6');
+
+        const fakerCore1 = createFakerCore({ seed: 1337 });
+        const actual = fakeInternetIpv6(fakerCore1, { network });
+
+        expect(subnet.check(actual, 'ipv6')).toBe(true);
+
+        const fakerCore2 = createFakerCore({ seed: 1337 });
+        const expected = fakeInternetIpv6(fakerCore2, {
+          cidrBlock: `${address}/${prefix}`,
+        });
+
+        expect(actual).toBe(expected);
+      }
+    );
   },
 });

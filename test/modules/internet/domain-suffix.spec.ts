@@ -10,11 +10,11 @@ testsFor(fakeInternetDomainSuffix, {
   },
   seeded: (fakerCore) => {
     it('should return a random domainSuffix', () => {
-      const domainSuffix = fakeInternetDomainSuffix(fakerCore);
+      const actual = fakeInternetDomainSuffix(fakerCore);
 
-      expect(domainSuffix).toBeTruthy();
-      expect(domainSuffix).toBeTypeOf('string');
-      expect(fakerCore.locale.internet.domain_suffix).toContain(domainSuffix);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.internet.domain_suffix).toContain(actual);
     });
   },
 });

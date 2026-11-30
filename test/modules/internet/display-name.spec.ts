@@ -1,8 +1,10 @@
 import { expect, it } from 'vitest';
+import en from '../../../src/locales/en';
 import { fakeInternetDisplayName } from '../../../src/modules/internet/display-name';
 import { testsFor } from '../../support/tests-for';
 
 testsFor(fakeInternetDisplayName, {
+  fakerOptions: { locale: en },
   snapshots: (registry) => {
     registry
       .capture('noArgs')
@@ -22,34 +24,34 @@ testsFor(fakeInternetDisplayName, {
   },
   seeded: (fakerCore) => {
     it('should return a random display name', () => {
-      const displayName = fakeInternetDisplayName(fakerCore);
+      const actual = fakeInternetDisplayName(fakerCore);
 
-      expect(displayName).toBeTruthy();
-      expect(displayName).toBeTypeOf('string');
-      expect(displayName).toMatch(/\w/);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toMatch(/\w/);
     });
 
     it('should return a random display name with given firstName', () => {
-      const displayName = fakeInternetDisplayName(fakerCore, {
+      const actual = fakeInternetDisplayName(fakerCore, {
         firstName: 'Aiden',
       });
 
-      expect(displayName).toBeTruthy();
-      expect(displayName).toBeTypeOf('string');
-      expect(displayName).toMatch(/\w/);
-      expect(displayName).includes('Aiden');
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toMatch(/\w/);
+      expect(actual).includes('Aiden');
     });
 
     it('should return a random display name with given firstName and lastName', () => {
-      const displayName = fakeInternetDisplayName(fakerCore, {
+      const actual = fakeInternetDisplayName(fakerCore, {
         firstName: 'Aiden',
         lastName: 'Harann',
       });
 
-      expect(displayName).toBeTruthy();
-      expect(displayName).toBeTypeOf('string');
-      expect(displayName).includes('Aiden');
-      expect(displayName).toMatch(
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).includes('Aiden');
+      expect(actual).toMatch(
         /^Aiden((\d{1,2})|([._]Harann\d{1,2})|([._](Harann)))/
       );
     });

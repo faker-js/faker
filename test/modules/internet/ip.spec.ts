@@ -9,11 +9,11 @@ testsFor(fakeInternetIp, {
   },
   seeded: (fakerCore) => {
     it('should return a random IPv4 or IPv6 address', () => {
-      const ip = fakeInternetIp(fakerCore);
+      const actual = fakeInternetIp(fakerCore);
 
-      expect(ip).toBeTruthy();
-      expect(ip).toBeTypeOf('string');
-      expect(ip).toSatisfy(isIP);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy(isIP);
     });
   },
 });

@@ -11,13 +11,13 @@ testsFor(fakeInternetDomainName, {
   },
   seeded: (fakerCore) => {
     it('should return a domainWord plus a random suffix', () => {
-      const domainName = fakeInternetDomainName(fakerCore);
+      const actual = fakeInternetDomainName(fakerCore);
 
-      expect(domainName).toBeTruthy();
-      expect(domainName).toBeTypeOf('string');
-      expect(domainName).toSatisfy(isFQDN);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy(isFQDN);
 
-      const [prefix, suffix] = domainName.split('.', 2);
+      const [prefix, suffix] = actual.split('.', 2);
 
       expect(prefix).toSatisfy(isSlug);
       expect(fakerCore.locale.internet.domain_suffix).toContain(suffix);

@@ -1,8 +1,10 @@
 import { expect, it } from 'vitest';
+import en from '../../../src/locales/en';
 import { fakeInternetUsername } from '../../../src/modules/internet/username';
 import { testsFor } from '../../support/tests-for';
 
 testsFor(fakeInternetUsername, {
+  fakerOptions: { locale: en },
   snapshots: (registry) => {
     registry
       .capture('noArgs')
@@ -22,66 +24,66 @@ testsFor(fakeInternetUsername, {
   },
   seeded: (fakerCore) => {
     it('should return a random username', () => {
-      const username = fakeInternetUsername(fakerCore);
+      const actual = fakeInternetUsername(fakerCore);
 
-      expect(username).toBeTruthy();
-      expect(username).toBeTypeOf('string');
-      expect(username).toMatch(/\w/);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toMatch(/\w/);
     });
 
     it('should return a random username with given firstName', () => {
-      const username = fakeInternetUsername(fakerCore, { firstName: 'Aiden' });
+      const actual = fakeInternetUsername(fakerCore, { firstName: 'Aiden' });
 
-      expect(username).toBeTruthy();
-      expect(username).toBeTypeOf('string');
-      expect(username).toMatch(/\w/);
-      expect(username).includes('Aiden');
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toMatch(/\w/);
+      expect(actual).includes('Aiden');
     });
 
     it('should return a random username with given firstName and lastName', () => {
-      const username = fakeInternetUsername(fakerCore, {
+      const actual = fakeInternetUsername(fakerCore, {
         firstName: 'Aiden',
         lastName: 'Harann',
       });
 
-      expect(username).toBeTruthy();
-      expect(username).toBeTypeOf('string');
-      expect(username).includes('Aiden');
-      expect(username).includes('Harann');
-      expect(username).toMatch(/^Aiden[._]Harann\d*/);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).includes('Aiden');
+      expect(actual).includes('Harann');
+      expect(actual).toMatch(/^Aiden[._]Harann\d*/);
     });
 
     it('should strip accents', () => {
-      const username = fakeInternetUsername(fakerCore, {
+      const actual = fakeInternetUsername(fakerCore, {
         firstName: 'Adèle',
         lastName: 'Smith',
       });
-      expect(username).includes('Adele');
-      expect(username).includes('Smith');
+      expect(actual).includes('Adele');
+      expect(actual).includes('Smith');
     });
 
     it('should transliterate Cyrillic', () => {
-      const username = fakeInternetUsername(fakerCore, {
+      const actual = fakeInternetUsername(fakerCore, {
         firstName: 'Амос',
         lastName: 'Васильев',
       });
-      expect(username).includes('Amos');
+      expect(actual).includes('Amos');
     });
 
     it('should provide a fallback for Chinese etc', () => {
-      const username = fakeInternetUsername(fakerCore, {
+      const actual = fakeInternetUsername(fakerCore, {
         firstName: '大羽',
         lastName: '陳',
       });
-      expect(username).includes('hlzp8d');
+      expect(actual).includes('hlzp8d');
     });
 
     it('should provide a fallback special unicode characters', () => {
-      const username = fakeInternetUsername(fakerCore, {
+      const actual = fakeInternetUsername(fakerCore, {
         firstName: '🐼',
         lastName: '❤️',
       });
-      expect(username).includes('2qt8');
+      expect(actual).includes('2qt8');
     });
   },
 });

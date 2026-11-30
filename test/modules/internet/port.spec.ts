@@ -9,12 +9,12 @@ testsFor(fakeInternetPort, {
   },
   seeded: (fakerCore) => {
     it('should return a random port number', () => {
-      const port = fakeInternetPort(fakerCore);
+      const actual = fakeInternetPort(fakerCore);
 
-      expect(port).toBeTypeOf('number');
-      expect(port).toBeGreaterThanOrEqual(1);
-      expect(port).toBeLessThanOrEqual(65535);
-      expect(String(port)).toSatisfy(isPort);
+      expect(actual).toBeTypeOf('number');
+      expect(actual).toBeGreaterThanOrEqual(1);
+      expect(actual).toBeLessThanOrEqual(65535);
+      expect(String(actual)).toSatisfy(isPort);
     });
   },
 });

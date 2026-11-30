@@ -22,28 +22,28 @@ testsFor(fakeInternetExampleEmail, {
   },
   seeded: (fakerCore) => {
     it('should return an email with the example suffix', () => {
-      const email = fakeInternetExampleEmail(fakerCore);
+      const actual = fakeInternetExampleEmail(fakerCore);
 
-      expect(email).toBeTruthy();
-      expect(email).toBeTypeOf('string');
-      expect(email).toSatisfy(isEmail);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy(isEmail);
 
-      const suffix = email.split('@', 2)[1];
+      const suffix = actual.split('@', 2)[1];
 
       expect(suffix).toMatch(/^example\.(com|net|org)$/);
       expect(fakerCore.locale.internet.example_email).toContain(suffix);
     });
 
     it('should return an email with the example suffix and given firstName', () => {
-      const email = fakeInternetExampleEmail(fakerCore, {
+      const actual = fakeInternetExampleEmail(fakerCore, {
         firstName: 'Aiden.Harann55',
       });
 
-      expect(email).toBeTruthy();
-      expect(email).toBeTypeOf('string');
-      expect(email).toSatisfy(isEmail);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy(isEmail);
 
-      const [prefix, suffix] = email.split('@', 2);
+      const [prefix, suffix] = actual.split('@', 2);
 
       expect(suffix).toMatch(/^example\.(com|net|org)$/);
       expect(fakerCore.locale.internet.example_email).toContain(suffix);
@@ -51,18 +51,18 @@ testsFor(fakeInternetExampleEmail, {
     });
 
     it('should return an email with the example suffix and given firstName and lastName', () => {
-      const email = fakeInternetExampleEmail(fakerCore, {
+      const actual = fakeInternetExampleEmail(fakerCore, {
         firstName: 'Aiden',
         lastName: 'Harann',
       });
 
-      expect(email).toBeTruthy();
-      expect(email).toBeTypeOf('string');
-      expect(email).toSatisfy(isEmail);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy(isEmail);
 
-      const [prefix, suffix] = email.split('@', 2);
-      expect(email).includes('Aiden');
-      expect(email).includes('Harann');
+      const [prefix, suffix] = actual.split('@', 2);
+      expect(prefix).includes('Aiden');
+      expect(prefix).includes('Harann');
 
       expect(suffix).toMatch(/^example\.(com|net|org)$/);
       expect(fakerCore.locale.internet.example_email).toContain(suffix);
@@ -70,17 +70,17 @@ testsFor(fakeInternetExampleEmail, {
     });
 
     it('should return an email with special characters', () => {
-      const email = fakeInternetExampleEmail(fakerCore, {
+      const actual = fakeInternetExampleEmail(fakerCore, {
         firstName: 'Mike',
         lastName: 'Smith',
         allowSpecialCharacters: true,
       });
 
-      expect(email).toBeTruthy();
-      expect(email).toBeTypeOf('string');
-      expect(email).toSatisfy(isEmail);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy(isEmail);
 
-      const [prefix, suffix] = email.split('@', 2);
+      const [prefix, suffix] = actual.split('@', 2);
 
       expect(suffix).toMatch(/^example\.(com|net|org)$/);
       expect(fakerCore.locale.internet.example_email).toContain(suffix);
