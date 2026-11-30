@@ -11,6 +11,8 @@ testsFor(fakeFoodAdjective, {
   seeded: (fakerCore) => {
     it(`should return random value from adjective array`, () => {
       const actual = fakeFoodAdjective(fakerCore);
+
+      expect(actual).toBeTypeOf('string');
       expect(fakerCore.locale.food.adjective).toContain(actual);
     });
   },

@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFoodDescription > snapshots > seed 42 > noArgs 1`] = `"An exquisite quail roast, infused with the essence of butternut pumpkin, slow-roasted to bring out its natural flavors and served with a side of creamy asparagus"`;
+
+exports[`fakeFoodDescription > snapshots > seed 1211 > noArgs 1`] = `"Tenderly braised duck in a rich nutmeg and potatoes sauce, served with a side of creamy onion."`;
+
+exports[`fakeFoodDescription > snapshots > seed 1337 > noArgs 1`] = `"A special indigo dill from Egypt. To support the strong flavor it is sided with a tablespoon of pepper."`;
