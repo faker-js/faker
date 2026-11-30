@@ -1,5 +1,6 @@
 import { isEmail } from 'validator';
 import { expect, it } from 'vitest';
+import en from '../../../src/locales/en';
 import { fakeGitCommitEntry } from '../../../src/modules/git/commit-entry';
 import { testsFor } from '../../support/tests-for';
 
@@ -16,6 +17,7 @@ function isValidCommitAuthor(email: string): boolean {
 }
 
 testsFor(fakeGitCommitEntry, {
+  fakerOptions: { locale: en },
   snapshots: (registry) => {
     registry
       .capture('with only string refDate', { refDate })
