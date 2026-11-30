@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeLocationState > snapshots > seed 42 > noArgs 1`] = `"Maine"`;
+
+exports[`fakeLocationState > snapshots > seed 42 > with options 1`] = `"ME"`;
+
+exports[`fakeLocationState > snapshots > seed 1211 > noArgs 1`] = `"Washington"`;
+
+exports[`fakeLocationState > snapshots > seed 1211 > with options 1`] = `"WA"`;
+
+exports[`fakeLocationState > snapshots > seed 1337 > noArgs 1`] = `"Indiana"`;
+
+exports[`fakeLocationState > snapshots > seed 1337 > with options 1`] = `"IN"`;
