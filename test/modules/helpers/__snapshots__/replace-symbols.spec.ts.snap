@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHelpersReplaceSymbols > snapshots > seed 42 > noArgs 1`] = `""`;
+
+exports[`fakeHelpersReplaceSymbols > snapshots > seed 42 > only symbols 1`] = `"3Y51EW"`;
+
+exports[`fakeHelpersReplaceSymbols > snapshots > seed 42 > some string 1`] = `"^1234567890ß´°!"§$%&/()=J\`+95,..-;:_"`;
+
+exports[`fakeHelpersReplaceSymbols > snapshots > seed 1211 > noArgs 1`] = `""`;
+
+exports[`fakeHelpersReplaceSymbols > snapshots > seed 1211 > only symbols 1`] = `"9XZ6R3"`;
+
+exports[`fakeHelpersReplaceSymbols > snapshots > seed 1211 > some string 1`] = `"^1234567890ß´°!"§$%&/()=Y\`+8Z,..-;:_"`;
+
+exports[`fakeHelpersReplaceSymbols > snapshots > seed 1337 > noArgs 1`] = `""`;
+
+exports[`fakeHelpersReplaceSymbols > snapshots > seed 1337 > only symbols 1`] = `"2EL3NZ"`;
+
+exports[`fakeHelpersReplaceSymbols > snapshots > seed 1337 > some string 1`] = `"^1234567890ß´°!"§$%&/()=G\`+1L,..-;:_"`;

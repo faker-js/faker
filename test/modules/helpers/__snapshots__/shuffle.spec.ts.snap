@@ -1,0 +1,154 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHelpersShuffle > snapshots > seed 42 > with array 1`] = `
+[
+  "W",
+  "r",
+  "l",
+  "l",
+  "!",
+  "H",
+  "l",
+  "e",
+  " ",
+  "o",
+  "d",
+  "o",
+]
+`;
+
+exports[`fakeHelpersShuffle > snapshots > seed 42 > with array and inplace false 1`] = `
+[
+  "W",
+  "r",
+  "l",
+  "l",
+  "!",
+  "H",
+  "l",
+  "e",
+  " ",
+  "o",
+  "d",
+  "o",
+]
+`;
+
+exports[`fakeHelpersShuffle > snapshots > seed 42 > with array and inplace true 1`] = `
+[
+  "!",
+  "o",
+  "o",
+  "H",
+  "l",
+  " ",
+  "l",
+  "W",
+  "d",
+  "l",
+  "e",
+  "r",
+]
+`;
+
+exports[`fakeHelpersShuffle > snapshots > seed 1211 > with array 1`] = `
+[
+  "H",
+  "o",
+  "l",
+  "d",
+  "e",
+  "W",
+  "o",
+  " ",
+  "r",
+  "l",
+  "l",
+  "!",
+]
+`;
+
+exports[`fakeHelpersShuffle > snapshots > seed 1211 > with array and inplace false 1`] = `
+[
+  "H",
+  "o",
+  "l",
+  "d",
+  "e",
+  "W",
+  "o",
+  " ",
+  "r",
+  "l",
+  "l",
+  "!",
+]
+`;
+
+exports[`fakeHelpersShuffle > snapshots > seed 1211 > with array and inplace true 1`] = `
+[
+  "!",
+  "W",
+  "H",
+  "e",
+  "o",
+  "l",
+  "l",
+  " ",
+  "d",
+  "o",
+  "l",
+  "r",
+]
+`;
+
+exports[`fakeHelpersShuffle > snapshots > seed 1337 > with array 1`] = `
+[
+  " ",
+  "W",
+  "H",
+  "o",
+  "r",
+  "d",
+  "!",
+  "l",
+  "o",
+  "l",
+  "e",
+  "l",
+]
+`;
+
+exports[`fakeHelpersShuffle > snapshots > seed 1337 > with array and inplace false 1`] = `
+[
+  " ",
+  "W",
+  "H",
+  "o",
+  "r",
+  "d",
+  "!",
+  "l",
+  "o",
+  "l",
+  "e",
+  "l",
+]
+`;
+
+exports[`fakeHelpersShuffle > snapshots > seed 1337 > with array and inplace true 1`] = `
+[
+  " ",
+  "W",
+  "H",
+  "o",
+  "r",
+  "d",
+  "!",
+  "l",
+  "o",
+  "l",
+  "e",
+  "l",
+]
+`;
