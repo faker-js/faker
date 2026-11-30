@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`food > FoodModule public api 1`] = `
+[
+  "adjective",
+  "description",
+  "dish",
+  "ethnicCategory",
+  "fruit",
+  "ingredient",
+  "meat",
+  "spice",
+  "vegetable",
+]
+`;
