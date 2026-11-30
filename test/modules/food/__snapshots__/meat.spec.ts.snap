@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFoodMeat > snapshots > seed 42 > noArgs 1`] = `"goose"`;
+
+exports[`fakeFoodMeat > snapshots > seed 1211 > noArgs 1`] = `"turkey"`;
+
+exports[`fakeFoodMeat > snapshots > seed 1337 > noArgs 1`] = `"emu"`;
