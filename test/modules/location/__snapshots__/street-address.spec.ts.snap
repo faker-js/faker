@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeLocationStreetAddress > snapshots > seed 42 > noArgs 1`] = `"9751 Lilliana Rapid"`;
+
+exports[`fakeLocationStreetAddress > snapshots > seed 42 > with boolean 1`] = `"9751 Lilliana Rapid"`;
+
+exports[`fakeLocationStreetAddress > snapshots > seed 42 > with useFullAddress options 1`] = `"9751 Lilliana Rapid Apt. 982"`;
+
+exports[`fakeLocationStreetAddress > snapshots > seed 1211 > noArgs 1`] = `"929 S Broad Street"`;
+
+exports[`fakeLocationStreetAddress > snapshots > seed 1211 > with boolean 1`] = `"929 S Broad Street"`;
+
+exports[`fakeLocationStreetAddress > snapshots > seed 1211 > with useFullAddress options 1`] = `"929 S Broad Street Suite 468"`;
+
+exports[`fakeLocationStreetAddress > snapshots > seed 1337 > noArgs 1`] = `"22435 Brian Hills"`;
+
+exports[`fakeLocationStreetAddress > snapshots > seed 1337 > with boolean 1`] = `"22435 Brian Hills"`;
+
+exports[`fakeLocationStreetAddress > snapshots > seed 1337 > with useFullAddress options 1`] = `"22435 Brian Hills Suite 294"`;

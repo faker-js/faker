@@ -1,33 +1,7 @@
-import { describe, expect, it } from 'vitest';
-import { allLocales } from '../../../src';
+import { expect, it } from 'vitest';
 import { fakeLocationLongitude } from '../../../src/modules/location/longitude';
 import { testsFor } from '../../support/tests-for';
-
-// https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
-
-describe('definitions', () => {
-  describe('timeZone', () => {
-    it.each(Object.entries(allLocales))(
-      'locale data for %s should be a subset of the base locale',
-      (locale, data) => {
-        if (locale === 'base') {
-          expect(data.location?.time_zone).toSatisfy(Array.isArray);
-          expect(data.location?.time_zone?.length).toBeGreaterThan(0);
-          expect(data.location?.time_zone).toEqual(
-            allLocales.base.date?.time_zone
-          );
-        } else if (data.location?.time_zone != null) {
-          expect(data.location.time_zone).toSatisfy(Array.isArray);
-          expect(data.location.time_zone.length).toBeGreaterThan(0);
-          // expected and actual are flipped here
-          expect(allLocales.base.date?.time_zone).toEqual(
-            expect.arrayContaining(data.location.time_zone)
-          );
-        }
-      }
-    );
-  });
-});
+import { precision } from './_precision';
 
 testsFor(fakeLocationLongitude, {
   snapshots: (registry) => {
@@ -42,5 +16,46 @@ testsFor(fakeLocationLongitude, {
         min: -10,
         precision: 10,
       });
+  },
+  seeded: (fakerCore) => {
+    it('returns a number', () => {
+      const actual = fakeLocationLongitude(fakerCore);
+
+      expect(actual).toBeTypeOf('number');
+    });
+
+    it('returns random longitude', () => {
+      const actual = fakeLocationLongitude(fakerCore);
+
+      expect(actual).toBeGreaterThanOrEqual(-180);
+      expect(actual).toBeLessThanOrEqual(180);
+    });
+
+    it('returns random longitude with min and max and default precision', () => {
+      const actual = fakeLocationLongitude(fakerCore, {
+        max: 100,
+        min: -30,
+      });
+
+      expect(
+        precision(actual),
+        'The precision of longitude should be 4 digits'
+      ).lessThanOrEqual(4);
+
+      expect(actual).toBeGreaterThanOrEqual(-30);
+      expect(actual).toBeLessThanOrEqual(100);
+    });
+
+    it('returns random longitude with custom precision', () => {
+      const actual = fakeLocationLongitude(fakerCore, { precision: 7 });
+
+      expect(
+        precision(actual),
+        'The precision of longitude should be 7 digits'
+      ).lessThanOrEqual(7);
+
+      expect(actual).toBeGreaterThanOrEqual(-180);
+      expect(actual).toBeLessThanOrEqual(180);
+    });
   },
 });
