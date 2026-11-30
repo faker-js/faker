@@ -1,9 +1,11 @@
 import { isURL } from 'validator';
 import { expect, it } from 'vitest';
+import en from '../../../src/locales/en';
 import { fakeInternetUrl } from '../../../src/modules/internet/url';
 import { testsFor } from '../../support/tests-for';
 
 testsFor(fakeInternetUrl, {
+  fakerOptions: { locale: en },
   snapshots: (registry) => {
     registry
       .capture('noArgs')
@@ -15,28 +17,28 @@ testsFor(fakeInternetUrl, {
   },
   seeded: (fakerCore) => {
     it('should return a valid url', () => {
-      const url = fakeInternetUrl(fakerCore);
+      const actual = fakeInternetUrl(fakerCore);
 
-      expect(url).toBeTruthy();
-      expect(url).toBeTypeOf('string');
-      expect(url).toSatisfy(isURL);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy(isURL);
     });
 
     it('should return a valid url with slash appended at the end', () => {
-      const url = fakeInternetUrl(fakerCore, { appendSlash: true });
+      const actual = fakeInternetUrl(fakerCore, { appendSlash: true });
 
-      expect(url).toBeTruthy();
-      expect(url).toBeTypeOf('string');
-      expect(url).toSatisfy(isURL);
-      expect(url.endsWith('/')).toBeTruthy();
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy(isURL);
+      expect(actual.endsWith('/')).toBeTruthy();
     });
 
     it('should return a valid url with given protocol', () => {
-      const url = fakeInternetUrl(fakerCore, { protocol: 'http' });
+      const actual = fakeInternetUrl(fakerCore, { protocol: 'http' });
 
-      expect(url).toBeTruthy();
-      expect(url).toBeTypeOf('string');
-      expect(url).toSatisfy(isURL);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy(isURL);
     });
   },
 });

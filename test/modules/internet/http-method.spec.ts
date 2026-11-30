@@ -18,11 +18,11 @@ testsFor(fakeInternetHttpMethod, {
     ];
 
     it('should return a valid http method', () => {
-      const httpMethod = fakeInternetHttpMethod(fakerCore);
+      const actual = fakeInternetHttpMethod(fakerCore);
 
-      expect(httpMethod).toBeTruthy();
-      expect(httpMethod).toBeTypeOf('string');
-      expect(httpMethods).toContain(httpMethod);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(httpMethods).toContain(actual);
     });
   },
 });
