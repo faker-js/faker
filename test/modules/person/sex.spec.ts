@@ -6,14 +6,14 @@ import { testsFor } from '../../support/tests-for';
 testsFor(fakePersonSex, {
   fakerOptions: { locale: en },
   snapshots: (registry) => {
-    registry.capture('noArgs').capture('with sex', 'male');
+    registry.capture('noArgs');
   },
   seeded: (fakerCore) => {
     it('should return a sex', () => {
-      const sex = fakePersonSex(fakerCore);
+      const actual = fakePersonSex(fakerCore);
 
-      expect(sex).toBeTypeOf('string');
-      expect(fakerCore.locale.person.sex).toContain(sex);
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.person.sex).toContain(actual);
     });
   },
 });

@@ -10,12 +10,12 @@ testsFor(fakePersonJobType, {
   },
   seeded: (fakerCore) => {
     it('should return a job', () => {
-      const job = fakePersonJobType(fakerCore);
+      const actual = fakePersonJobType(fakerCore);
 
-      expect(job).toBeTypeOf('string');
-      expect(job.length).toBeGreaterThan(0);
+      expect(actual).toBeTypeOf('string');
+      expect(actual.length).toBeGreaterThan(0);
 
-      expect(fakerCore.locale.person.job_type).toContain(job);
+      expect(fakerCore.locale.person.job_type).toContain(actual);
     });
   },
 });

@@ -19,10 +19,10 @@ testsFor(fakePersonFullName, {
   },
   seeded: (fakerCore) => {
     it('should return a name with firstName and lastName', () => {
-      const name = fakePersonFullName(fakerCore);
+      const actual = fakePersonFullName(fakerCore);
 
-      expect(name).toBeTypeOf('string');
-      expect(name).toContain(' ');
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toContain(' ');
     });
 
     it('should return a sex-specific full name', () => {
@@ -45,23 +45,23 @@ testsFor(fakePersonFullName, {
         ...(last_name?.male ?? []),
       ];
 
-      const name = fakePersonFullName(fakerCore);
-      for (const part of name.split(/[ -]/)) {
+      const actual = fakePersonFullName(fakerCore);
+      for (const part of actual.split(/[ -]/)) {
         expect([...generic, ...female, ...male]).toContain(part);
       }
 
-      const genericName = fakePersonFullName(fakerCore, { sex: 'generic' });
-      for (const part of genericName.split(/[ -]/)) {
+      const actualGeneric = fakePersonFullName(fakerCore, { sex: 'generic' });
+      for (const part of actualGeneric.split(/[ -]/)) {
         expect(generic).toContain(part);
       }
 
-      const femaleName = fakePersonFullName(fakerCore, { sex: 'female' });
-      for (const part of femaleName.split(/[ -]/)) {
+      const actualFemale = fakePersonFullName(fakerCore, { sex: 'female' });
+      for (const part of actualFemale.split(/[ -]/)) {
         expect([...generic, ...female]).toContain(part);
       }
 
-      const maleName = fakePersonFullName(fakerCore, { sex: 'male' });
-      for (const part of maleName.split(/[ -]/)) {
+      const actualMale = fakePersonFullName(fakerCore, { sex: 'male' });
+      for (const part of actualMale.split(/[ -]/)) {
         expect([...generic, ...male]).toContain(part);
       }
     });
@@ -77,38 +77,38 @@ testsFor(fakePersonFullName, {
       ];
       const { female = [], male = [] } = prefix ?? {};
 
-      const name = fakePersonFullName(fakerCore, {
+      const actual = fakePersonFullName(fakerCore, {
         firstName: 'firstName',
         lastName: 'lastName',
       });
-      for (const part of name.split(/[ -]/)) {
+      for (const part of actual.split(/[ -]/)) {
         expect([...generic, ...female, ...male]).toContain(part);
       }
 
-      const genericName = fakePersonFullName(fakerCore, {
+      const actualGeneric = fakePersonFullName(fakerCore, {
         sex: 'generic',
         firstName: 'firstName',
         lastName: 'lastName',
       });
-      for (const part of genericName.split(/[ -]/)) {
+      for (const part of actualGeneric.split(/[ -]/)) {
         expect(generic).toContain(part);
       }
 
-      const femaleName = fakePersonFullName(fakerCore, {
+      const actualFemale = fakePersonFullName(fakerCore, {
         sex: 'female',
         firstName: 'firstName',
         lastName: 'lastName',
       });
-      for (const part of femaleName.split(/[ -]/)) {
+      for (const part of actualFemale.split(/[ -]/)) {
         expect([...generic, ...female]).toContain(part);
       }
 
-      const maleName = fakePersonFullName(fakerCore, {
+      const actualMale = fakePersonFullName(fakerCore, {
         sex: 'male',
         firstName: 'firstName',
         lastName: 'lastName',
       });
-      for (const part of maleName.split(/[ -]/)) {
+      for (const part of actualMale.split(/[ -]/)) {
         expect([...generic, ...male]).toContain(part);
       }
     });

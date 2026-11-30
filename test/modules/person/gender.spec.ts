@@ -10,10 +10,10 @@ testsFor(fakePersonGender, {
   },
   seeded: (fakerCore) => {
     it('should return a default gender', () => {
-      const gender = fakePersonGender(fakerCore);
+      const actual = fakePersonGender(fakerCore);
 
-      expect(gender).toBeTypeOf('string');
-      expect(fakerCore.locale.person.gender).toContain(gender);
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.person.gender).toContain(actual);
     });
   },
 });

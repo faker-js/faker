@@ -10,12 +10,11 @@ testsFor(fakePersonZodiacSign, {
   },
   seeded: (fakerCore) => {
     it('returns a random zodiac sign', () => {
-      const sign = fakePersonZodiacSign(fakerCore);
+      const actual = fakePersonZodiacSign(fakerCore);
 
-      expect(sign).toBeTypeOf('string');
-      expect(sign.length).toBeGreaterThan(0);
-
-      expect(fakerCore.locale.person.western_zodiac_sign).toContain(sign);
+      expect(actual).toBeTypeOf('string');
+      expect(actual.length).toBeGreaterThan(0);
+      expect(fakerCore.locale.person.western_zodiac_sign).toContain(actual);
     });
   },
 });

@@ -1,6 +1,5 @@
 import { expect, it } from 'vitest';
-import { Sex } from '../../../src';
-import { fakePersonSexType } from '../../../src/modules/person/sex-type';
+import { Sex, fakePersonSexType } from '../../../src/modules/person/sex-type';
 import { testsFor } from '../../support/tests-for';
 
 testsFor(fakePersonSexType, {
@@ -12,24 +11,24 @@ testsFor(fakePersonSexType, {
   },
   seeded: (fakerCore) => {
     it('should return a sex type without generic by default', () => {
-      const sexType = fakePersonSexType(fakerCore);
+      const actual = fakePersonSexType(fakerCore);
 
-      expect(sexType).toBeTypeOf('string');
-      expect([Sex.Female, Sex.Male]).toContain(sexType);
+      expect(actual).toBeTypeOf('string');
+      expect([Sex.Female, Sex.Male]).toContain(actual);
     });
 
     it('should return a sex type explicitly without generic', () => {
-      const sexType = fakePersonSexType(fakerCore, { includeGeneric: false });
+      const actual = fakePersonSexType(fakerCore, { includeGeneric: false });
 
-      expect(sexType).toBeTypeOf('string');
-      expect([Sex.Female, Sex.Male]).toContain(sexType);
+      expect(actual).toBeTypeOf('string');
+      expect([Sex.Female, Sex.Male]).toContain(actual);
     });
 
     it('should return a sex type including generic', () => {
-      const sexType = fakePersonSexType(fakerCore, { includeGeneric: true });
+      const actual = fakePersonSexType(fakerCore, { includeGeneric: true });
 
-      expect(sexType).toBeTypeOf('string');
-      expect(Object.values(Sex)).toContain(sexType);
+      expect(actual).toBeTypeOf('string');
+      expect(Object.values(Sex)).toContain(actual);
     });
   },
 });

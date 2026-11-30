@@ -12,12 +12,12 @@ testsFor(fakePersonJobTitle, {
     it('should return a job title consisting of a descriptor, area, and type', () => {
       const { job_descriptor, job_area, job_type } = fakerCore.locale.person;
 
-      const jobTitle = fakePersonJobTitle(fakerCore);
+      const actual = fakePersonJobTitle(fakerCore);
 
-      expect(jobTitle).toBeTypeOf('string');
-      expect(jobTitle.length).toBeGreaterThan(0);
+      expect(actual).toBeTypeOf('string');
+      expect(actual.length).toBeGreaterThan(0);
 
-      const [descriptor, level, job] = jobTitle.split(' ', 3);
+      const [descriptor, level, job] = actual.split(' ', 3);
 
       expect(job_descriptor).toContain(descriptor);
       expect(job_area).toContain(level);
