@@ -1,9 +1,11 @@
 import { expect, it } from 'vitest';
-import { fakerEN_GB, fakerPT_BR, fakerZH_CN } from '../../../src';
+import { createFakerCore } from '../../../src/core';
+import { en, en_GB, pt_BR, zh_CN } from '../../../src/locales';
 import { fakePhoneNumber } from '../../../src/modules/phone/number';
 import { testsFor } from '../../support/tests-for';
 
 testsFor(fakePhoneNumber, {
+  fakerOptions: { locale: en },
   snapshots: (registry) => {
     registry
       .capture('noArgs')
@@ -14,27 +16,31 @@ testsFor(fakePhoneNumber, {
   },
   seeded: (fakerCore) => {
     it('should return a random phoneNumber with a random format', () => {
-      const phoneNumber = fakePhoneNumber(fakerCore);
+      const actual = fakePhoneNumber(fakerCore);
 
-      expect(phoneNumber).toMatch(/\d/);
+      expect(actual).toMatch(/\d/);
     });
-
+  },
+  manual: () => {
     it('should return a fixed length mobile format in en_GB locale', () => {
-      const phoneNumber = fakerEN_GB.phone.number({ style: 'mobile' });
+      const fakerCore = createFakerCore({ locale: en_GB });
+      const actualMobile = fakePhoneNumber(fakerCore, { style: 'mobile' });
 
-      expect(phoneNumber).toMatch(/0\d{10}/);
+      expect(actualMobile).toMatch(/0\d{10}/);
     });
 
     it('should return a valid area code and prefix in pt_BR locale', () => {
       const areaCode =
         '(1[1-9]|2[12478]|3[1-578]|4[1-9]|5[1345]|6[1-9]|7[134579]|8[1-9]|9[1-9])';
+      const fakerCore = createFakerCore({ locale: pt_BR });
 
-      expect(fakerPT_BR.phone.number({ style: 'national' })).toMatch(
+      const actualNational = fakePhoneNumber(fakerCore, { style: 'national' });
+      expect(actualNational).toMatch(
         new RegExp(`^\\(${areaCode}\\) (9\\d{4}|[2-5]\\d{3})-\\d{4}$`)
       );
-      expect(fakerPT_BR.phone.number({ style: 'mobile' })).toMatch(
-        new RegExp(`^${areaCode}9\\d{8}$`)
-      );
+
+      const actualMobile = fakePhoneNumber(fakerCore, { style: 'mobile' });
+      expect(actualMobile).toMatch(new RegExp(`^${areaCode}9\\d{8}$`));
     });
 
     it('should return a valid area code or mobile prefix in zh_CN locale', () => {
@@ -43,17 +49,24 @@ testsFor(fakePhoneNumber, {
       const mobilePrefix =
         '1(3\\d|4[57]|5[0-35-9]|6[2567]|7[0-35-8]|8\\d|9[0-35-9])';
 
-      expect(fakerZH_CN.phone.number({ style: 'national' })).toMatch(
+      const fakerCore = createFakerCore({ locale: zh_CN });
+
+      const actualNational = fakePhoneNumber(fakerCore, { style: 'national' });
+      expect(actualNational).toMatch(
         new RegExp(
           `^(0${areaCode} [2-9]{2}\\d{2}|${mobilePrefix} \\d{4}) \\d{4}$`
         )
       );
-      expect(fakerZH_CN.phone.number({ style: 'international' })).toMatch(
+
+      const actualInternational = fakePhoneNumber(fakerCore, {
+        style: 'international',
+      });
+      expect(actualInternational).toMatch(
         new RegExp(`^\\+86(${areaCode}[2-9]{2}\\d{6}|${mobilePrefix}\\d{8})$`)
       );
-      expect(fakerZH_CN.phone.number({ style: 'mobile' })).toMatch(
-        new RegExp(`^${mobilePrefix}\\d{8}$`)
-      );
+
+      const actualMobile = fakePhoneNumber(fakerCore, { style: 'mobile' });
+      expect(actualMobile).toMatch(new RegExp(`^${mobilePrefix}\\d{8}$`));
     });
   },
 });
