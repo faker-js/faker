@@ -1,5 +1,38 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`fakeFinanceVatNumber > manual > should generate a stable VAT number per country 1`] = `
+{
+  "AT": "ATU39751108",
+  "BE": "BE1709821135",
+  "BG": "BG261234715",
+  "CY": "CY50610998H",
+  "CZ": "CZ64140926",
+  "DE": "DE355197985",
+  "DK": "DK90103328",
+  "EE": "EE325180971",
+  "EL": "EL087770318",
+  "ES": "ESP0337684B",
+  "FI": "FI77574540",
+  "FR": "FR31635924720",
+  "GR": "EL219868818",
+  "HR": "HR58831248805",
+  "HU": "HU42139357",
+  "IE": "IE9924320O",
+  "IT": "IT50292149267",
+  "LT": "LT273665018",
+  "LU": "LU31056052",
+  "LV": "LV61639131982",
+  "MT": "MT68552089",
+  "NL": "NL337887601B96",
+  "PL": "PL0160156627",
+  "PT": "PT337686503",
+  "RO": "RO3938",
+  "SE": "SE675541720601",
+  "SI": "SI29993094",
+  "SK": "SK9982383159",
+}
+`;
+
 exports[`fakeFinanceVatNumber > snapshots > seed 42 > noArgs 1`] = `"FI97511086"`;
 
 exports[`fakeFinanceVatNumber > snapshots > seed 42 > with a variable length countryCode option 1`] = `"RO4751108670"`;
