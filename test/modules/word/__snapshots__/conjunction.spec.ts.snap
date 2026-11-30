@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeWordConjunction > snapshots > seed 42 > noArgs 1`] = `"instead"`;
+
+exports[`fakeWordConjunction > snapshots > seed 42 > with length = 4 1`] = `"once"`;
+
+exports[`fakeWordConjunction > snapshots > seed 42 > with options.length 1`] = `"once"`;
+
+exports[`fakeWordConjunction > snapshots > seed 42 > with options.length and options.strategy 1`] = `"consequently"`;
+
+exports[`fakeWordConjunction > snapshots > seed 42 > with options.strategy 1`] = `"if"`;
+
+exports[`fakeWordConjunction > snapshots > seed 1211 > noArgs 1`] = `"whoever"`;
+
+exports[`fakeWordConjunction > snapshots > seed 1211 > with length = 4 1`] = `"when"`;
+
+exports[`fakeWordConjunction > snapshots > seed 1211 > with options.length 1`] = `"when"`;
+
+exports[`fakeWordConjunction > snapshots > seed 1211 > with options.length and options.strategy 1`] = `"incidentally"`;
+
+exports[`fakeWordConjunction > snapshots > seed 1211 > with options.strategy 1`] = `"so"`;
+
+exports[`fakeWordConjunction > snapshots > seed 1337 > noArgs 1`] = `"how"`;
+
+exports[`fakeWordConjunction > snapshots > seed 1337 > with length = 4 1`] = `"once"`;
+
+exports[`fakeWordConjunction > snapshots > seed 1337 > with options.length 1`] = `"once"`;
+
+exports[`fakeWordConjunction > snapshots > seed 1337 > with options.length and options.strategy 1`] = `"consequently"`;
+
+exports[`fakeWordConjunction > snapshots > seed 1337 > with options.strategy 1`] = `"if"`;
