@@ -8,11 +8,11 @@ testsFor(fakeVehicleVrm, {
   },
   seeded: (fakerCore) => {
     it('should return a random vrm', () => {
-      const vrm = fakeVehicleVrm(fakerCore);
+      const actual = fakeVehicleVrm(fakerCore);
 
-      expect(vrm).toBeTruthy();
-      expect(vrm).toBeTypeOf('string');
-      expect(vrm).toMatch(/^[A-Z]{2}[0-9]{2}[A-Z]{3}$/);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toMatch(/^[A-Z]{2}[0-9]{2}[A-Z]{3}$/);
     });
   },
 });

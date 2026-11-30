@@ -10,11 +10,11 @@ testsFor(fakeVehicleManufacturer, {
   },
   seeded: (fakerCore) => {
     it('should return random manufacturer', () => {
-      const manufacturer = fakeVehicleManufacturer(fakerCore);
+      const actual = fakeVehicleManufacturer(fakerCore);
 
-      expect(manufacturer).toBeTruthy();
-      expect(manufacturer).toBeTypeOf('string');
-      expect(fakerCore.locale.vehicle.manufacturer).toContain(manufacturer);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.vehicle.manufacturer).toContain(actual);
     });
   },
 });
