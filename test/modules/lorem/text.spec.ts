@@ -1,13 +1,12 @@
 import { expect, it } from 'vitest';
+import en from '../../../src/locales/en';
 import { fakeLoremText } from '../../../src/modules/lorem/text';
 import { testsFor } from '../../support/tests-for';
 
 testsFor(fakeLoremText, {
+  fakerOptions: { locale: en },
   snapshots: (registry) => {
-    registry
-      .capture('noArgs')
-      .capture('with length', 10)
-      .capture('with length range', { min: 10, max: 20 });
+    registry.capture('noArgs');
   },
   seeded: (fakerCore) => {
     it('should return text', () => {

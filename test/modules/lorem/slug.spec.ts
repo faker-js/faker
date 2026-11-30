@@ -1,10 +1,12 @@
 import { isSlug } from 'validator';
 import { expect, it } from 'vitest';
+import en from '../../../src/locales/en';
 import { fakeLoremSlug } from '../../../src/modules/lorem/slug';
 import { testsFor } from '../../support/tests-for';
 import { times } from '../../support/times';
 
 testsFor(fakeLoremSlug, {
+  fakerOptions: { locale: en },
   snapshots: (registry) => {
     registry
       .capture('noArgs')
