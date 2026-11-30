@@ -16,40 +16,42 @@ testsFor(fakeStringBinary, {
   },
   seeded: (fakerCore) => {
     it('generates a single binary character when no additional argument was provided', () => {
-      const binary = fakeStringBinary(fakerCore);
-      expect(binary).toMatch(/^0b[01]$/i);
-      expect(binary).toHaveLength(3);
+      const actual = fakeStringBinary(fakerCore);
+
+      expect(actual).toMatch(/^0b[01]$/i);
+      expect(actual).toHaveLength(3);
     });
 
     it('generates a random binary string with fixed length and no prefix', () => {
-      const binary = fakeStringBinary(fakerCore, {
+      const actual = fakeStringBinary(fakerCore, {
         length: 5,
         prefix: '',
       });
-      expect(binary).toMatch(/^[01]*$/i);
-      expect(binary).toHaveLength(5);
+
+      expect(actual).toMatch(/^[01]*$/i);
+      expect(actual).toHaveLength(5);
     });
 
     it.each([0, -1, -100])(
       'should return the prefix when length is <= 0',
       (length) => {
-        const binary = fakeStringBinary(fakerCore, { length });
+        const actual = fakeStringBinary(fakerCore, { length });
 
-        expect(binary).toBe('0b');
+        expect(actual).toBe('0b');
       }
     );
 
     it('should return a binary string with a random amount of characters and no prefix', () => {
-      const binary = fakeStringBinary(fakerCore, {
+      const actual = fakeStringBinary(fakerCore, {
         length: { min: 10, max: 20 },
         prefix: '',
       });
 
-      expect(binary).toBeDefined();
-      expect(binary).toBeTypeOf('string');
+      expect(actual).toBeDefined();
+      expect(actual).toBeTypeOf('string');
 
-      expect(binary.length).toBeGreaterThanOrEqual(10);
-      expect(binary.length).toBeLessThanOrEqual(20);
+      expect(actual.length).toBeGreaterThanOrEqual(10);
+      expect(actual.length).toBeLessThanOrEqual(20);
     });
   },
 });

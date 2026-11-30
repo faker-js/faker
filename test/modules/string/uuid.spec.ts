@@ -12,6 +12,25 @@ function isUuidV7(value: string) {
 }
 
 testsFor(fakeStringUuid, {
+  snapshots: (registry) => {
+    const uuidRefDate = '2025-01-22T00:05:32.664Z';
+
+    registry
+      .captureRepeated('noArgs', 5)
+      .captureRepeated('with version = 4', 5, { version: 4 })
+      .capture('with version = 7 and string refDate', {
+        version: 7,
+        refDate: uuidRefDate,
+      })
+      .capture('with version = 7 and Date refDate', {
+        version: 7,
+        refDate: new Date(uuidRefDate),
+      })
+      .capture('with version = 7 and number refDate', {
+        version: 7,
+        refDate: new Date(uuidRefDate).getTime(),
+      });
+  },
   seeded: (fakerCore) => {
     describe('version 4', () => {
       it('generates a valid UUID', () => {
@@ -22,32 +41,36 @@ testsFor(fakeStringUuid, {
 
     describe('version 7', () => {
       it('generates a valid UUID', () => {
-        const uuid = fakeStringUuid(fakerCore, { version: 7 });
-        expect(uuid).toSatisfy(isUuidV7);
+        const actual = fakeStringUuid(fakerCore, { version: 7 });
+
+        expect(actual).toSatisfy(isUuidV7);
       });
 
       it('generates nil bytes in the unix part if 0 is given as a ref date', () => {
-        const uuid = fakeStringUuid(fakerCore, { version: 7, refDate: 0 });
+        const actual = fakeStringUuid(fakerCore, { version: 7, refDate: 0 });
 
-        expect(uuid).toSatisfy(isUuidV7);
-        expect(uuid).toStartWith('00000000-0000');
+        expect(actual).toSatisfy(isUuidV7);
+        expect(actual).toStartWith('00000000-0000');
       });
 
       it('generates nil bytes in the unix part if a negative is given as a ref date', () => {
-        const uuid = fakeStringUuid(fakerCore, { version: 7, refDate: -3000 });
+        const actual = fakeStringUuid(fakerCore, {
+          version: 7,
+          refDate: -3000,
+        });
 
-        expect(uuid).toSatisfy(isUuidV7);
-        expect(uuid).toStartWith('00000000-0000');
+        expect(actual).toSatisfy(isUuidV7);
+        expect(actual).toStartWith('00000000-0000');
       });
 
       it('generates max bytes in the unix part if the maximum unix time epoch is given as a ref date', () => {
-        const uuid = fakeStringUuid(fakerCore, {
+        const actual = fakeStringUuid(fakerCore, {
           version: 7,
           refDate: 0xffffffffffff,
         });
 
-        expect(uuid).toSatisfy(isUuidV7);
-        expect(uuid).toStartWith('ffffffff-ffff');
+        expect(actual).toSatisfy(isUuidV7);
+        expect(actual).toStartWith('ffffffff-ffff');
       });
     });
   },

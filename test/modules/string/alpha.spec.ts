@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { FakerError } from '../../../src';
+import { FakerError } from '../../../src/errors/faker-error';
 import { fakeStringAlpha } from '../../../src/modules/string/alpha';
 import { testsFor } from '../../support/tests-for';
 
@@ -39,6 +39,7 @@ testsFor(fakeStringAlpha, {
       ['mixed', /^[a-zA-Z]{250}$/],
     ] as const)('should return %s-case', (casing, pattern) => {
       const actual = fakeStringAlpha(fakerCore, { length: 250, casing });
+
       expect(actual).toMatch(pattern);
     });
 
