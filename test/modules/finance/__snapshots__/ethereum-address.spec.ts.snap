@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFinanceEthereumAddress > snapshots > seed 42 > noArgs 1`] = `"0x8ead331ddf0fc4446b96d368ab4bd1d31efb62f9"`;
+
+exports[`fakeFinanceEthereumAddress > snapshots > seed 1211 > noArgs 1`] = `"0xed4fefa7fbaec9dc4c48fa8ebf46fb7c8563cf3f"`;
+
+exports[`fakeFinanceEthereumAddress > snapshots > seed 1337 > noArgs 1`] = `"0x536a7b5fa28d2f9bb79ca46ea394bc4f9bb0af32"`;

@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFinanceVatNumber > snapshots > seed 42 > noArgs 1`] = `"FI97511086"`;
+
+exports[`fakeFinanceVatNumber > snapshots > seed 42 > with a variable length countryCode option 1`] = `"RO4751108670"`;
+
+exports[`fakeFinanceVatNumber > snapshots > seed 42 > with countryCode option 1`] = `"DE397511086"`;
+
+exports[`fakeFinanceVatNumber > snapshots > seed 1211 > noArgs 1`] = `"SI92966736"`;
+
+exports[`fakeFinanceVatNumber > snapshots > seed 1211 > with a variable length countryCode option 1`] = `"RO9296673687"`;
+
+exports[`fakeFinanceVatNumber > snapshots > seed 1211 > with countryCode option 1`] = `"DE982966736"`;
+
+exports[`fakeFinanceVatNumber > snapshots > seed 1337 > noArgs 1`] = `"EE124352971"`;
+
+exports[`fakeFinanceVatNumber > snapshots > seed 1337 > with a variable length countryCode option 1`] = `"RO324"`;
+
+exports[`fakeFinanceVatNumber > snapshots > seed 1337 > with countryCode option 1`] = `"DE212435297"`;
