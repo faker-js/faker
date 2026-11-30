@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeAirlineAirline > snapshots > seed 42 > noArgs 1`] = `
+{
+  "iataCode": "EY",
+  "name": "Etihad Airways",
+}
+`;
+
+exports[`fakeAirlineAirline > snapshots > seed 1211 > noArgs 1`] = `
+{
+  "iataCode": "VJ",
+  "name": "VietJet Air",
+}
+`;
+
+exports[`fakeAirlineAirline > snapshots > seed 1337 > noArgs 1`] = `
+{
+  "iataCode": "5J",
+  "name": "Cebu Pacific Air",
+}
+`;

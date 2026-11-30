@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeAirlineFlightNumber > snapshots > seed 42 > flightNumber addLeadingZeros 1`] = `"0097"`;
+
+exports[`fakeAirlineFlightNumber > snapshots > seed 42 > flightNumber length 2 to 4 1`] = `"975"`;
+
+exports[`fakeAirlineFlightNumber > snapshots > seed 42 > flightNumber length 2 to 4 and addLeadingZeros 1`] = `"0975"`;
+
+exports[`fakeAirlineFlightNumber > snapshots > seed 42 > flightNumber length 3 1`] = `"497"`;
+
+exports[`fakeAirlineFlightNumber > snapshots > seed 42 > flightNumber length 3 and addLeadingZeros 1`] = `"0497"`;
+
+exports[`fakeAirlineFlightNumber > snapshots > seed 42 > noArgs 1`] = `"97"`;
+
+exports[`fakeAirlineFlightNumber > snapshots > seed 1211 > flightNumber addLeadingZeros 1`] = `"9296"`;
+
+exports[`fakeAirlineFlightNumber > snapshots > seed 1211 > flightNumber length 2 to 4 1`] = `"9296"`;
+
+exports[`fakeAirlineFlightNumber > snapshots > seed 1211 > flightNumber length 2 to 4 and addLeadingZeros 1`] = `"9296"`;
+
+exports[`fakeAirlineFlightNumber > snapshots > seed 1211 > flightNumber length 3 1`] = `"982"`;
+
+exports[`fakeAirlineFlightNumber > snapshots > seed 1211 > flightNumber length 3 and addLeadingZeros 1`] = `"0982"`;
+
+exports[`fakeAirlineFlightNumber > snapshots > seed 1211 > noArgs 1`] = `"9296"`;
+
+exports[`fakeAirlineFlightNumber > snapshots > seed 1337 > flightNumber addLeadingZeros 1`] = `"0022"`;
+
+exports[`fakeAirlineFlightNumber > snapshots > seed 1337 > flightNumber length 2 to 4 1`] = `"22"`;
+
+exports[`fakeAirlineFlightNumber > snapshots > seed 1337 > flightNumber length 2 to 4 and addLeadingZeros 1`] = `"0022"`;
+
+exports[`fakeAirlineFlightNumber > snapshots > seed 1337 > flightNumber length 3 1`] = `"312"`;
+
+exports[`fakeAirlineFlightNumber > snapshots > seed 1337 > flightNumber length 3 and addLeadingZeros 1`] = `"0312"`;
+
+exports[`fakeAirlineFlightNumber > snapshots > seed 1337 > noArgs 1`] = `"22"`;
