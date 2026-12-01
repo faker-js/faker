@@ -10,13 +10,13 @@ testsFor(fakeScienceUnit, {
   },
   seeded: (fakerCore) => {
     it('should return an object', () => {
-      const unit = fakeScienceUnit(fakerCore);
+      const actual = fakeScienceUnit(fakerCore);
 
-      expect(unit).toBeTypeOf('object');
+      expect(actual).toBeTypeOf('object');
     });
 
     it('should return a valid unit name when referenced into', () => {
-      const name = fakeScienceUnit(fakerCore).name;
+      const { name } = fakeScienceUnit(fakerCore);
 
       expect(name).toBeTypeOf('string');
       expect(
@@ -25,7 +25,7 @@ testsFor(fakeScienceUnit, {
     });
 
     it('should return a valid unit symbol when referenced into', () => {
-      const symbol = fakeScienceUnit(fakerCore).symbol;
+      const { symbol } = fakeScienceUnit(fakerCore);
 
       expect(symbol).toBeTypeOf('string');
       expect(

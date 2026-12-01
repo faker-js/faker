@@ -10,13 +10,13 @@ testsFor(fakeScienceChemicalElement, {
   },
   seeded: (fakerCore) => {
     it('should return an object', () => {
-      const name = fakeScienceChemicalElement(fakerCore);
+      const actual = fakeScienceChemicalElement(fakerCore);
 
-      expect(name).toBeTypeOf('object');
+      expect(actual).toBeTypeOf('object');
     });
 
     it('should return a valid element name when referenced into', () => {
-      const name = fakeScienceChemicalElement(fakerCore).name;
+      const { name } = fakeScienceChemicalElement(fakerCore);
 
       expect(name).toBeTypeOf('string');
       expect(
@@ -27,7 +27,7 @@ testsFor(fakeScienceChemicalElement, {
     });
 
     it('should return a valid element symbol when referenced into', () => {
-      const symbol = fakeScienceChemicalElement(fakerCore).symbol;
+      const { symbol } = fakeScienceChemicalElement(fakerCore);
 
       expect(symbol).toBeTypeOf('string');
       expect(
@@ -38,7 +38,7 @@ testsFor(fakeScienceChemicalElement, {
     });
 
     it('should return a valid element atomic number when referenced into', () => {
-      const atomicNumber = fakeScienceChemicalElement(fakerCore).atomicNumber;
+      const { atomicNumber } = fakeScienceChemicalElement(fakerCore);
 
       expect(atomicNumber).toBeTypeOf('number');
       expect(
