@@ -11,6 +11,8 @@ testsFor(fakeMedicalBloodType, {
   seeded: (fakerCore) => {
     it('should return a random value from the blood type array', () => {
       const actual = fakeMedicalBloodType(fakerCore);
+
+      expect(actual).toBeTypeOf('string');
       expect(fakerCore.locale.medical.blood_type).toContain(actual);
     });
   },
