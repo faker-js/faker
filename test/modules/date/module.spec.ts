@@ -1,38 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { FakerError, faker } from '../../../src';
+import { faker } from '../../../src';
 import { DateModule } from '../../../src/modules/date/module';
 import { SimpleDateModule } from '../../../src/modules/date/simple-module';
 import { snapshotModuleApi } from '../../support/snapshot-module-api';
-import { times } from '../../support/times';
-
-const NON_SEEDED_BASED_RUN = 5;
 
 describe('date', () => {
   snapshotModuleApi({ SimpleDateModule, DateModule });
-  describe.each(times(NON_SEEDED_BASED_RUN).map(() => faker.seed()))(
-    'random seeded tests for seed %i',
-    () => {
-      describe('toDate()', () => {
-        describe.each([
-          'anytime',
-          'past',
-          'future',
-          'recent',
-          'soon',
-          'birthdate',
-        ] as const)('%s', (method) => {
-          it.each(['invalid', Number.NaN, new Date(Number.NaN)] as const)(
-            'should reject invalid refDates %s',
-            (refDate) => {
-              expect(() => faker.date[method]({ refDate })).toThrow(
-                new FakerError(`Invalid refDate date: ${refDate.toString()}`)
-              );
-            }
-          );
-        });
-      });
-    }
-  );
+
+  // TODO @ST-DDT 2026-12-01: Move these tests to test/utils
   describe('refDateSource', () => {
     afterEach(() => {
       faker.setDefaultRefDate();

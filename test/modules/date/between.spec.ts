@@ -1,13 +1,8 @@
 import { expect, it } from 'vitest';
-import { FakerError } from '../../../src';
+import { FakerError } from '../../../src/errors/faker-error';
 import { fakeDateBetween } from '../../../src/modules/date/between';
 import { testsFor } from '../../support/tests-for';
-
-const converterMap = [
-  (d: Date) => d,
-  (d: Date) => d.toISOString(),
-  (d: Date) => d.valueOf(),
-];
+import { converterMap } from './_date-test-utils';
 
 testsFor(fakeDateBetween, {
   snapshots: (registry) => {
@@ -32,13 +27,13 @@ testsFor(fakeDateBetween, {
         const from = new Date(1990, 5, 7, 9, 11, 0, 0);
         const to = new Date(2000, 6, 8, 10, 12, 0, 0);
 
-        const date = fakeDateBetween(fakerCore, {
+        const actual = fakeDateBetween(fakerCore, {
           from: converter(from),
           to: converter(to),
         });
 
-        expect(date).greaterThan(from);
-        expect(date).lessThan(to);
+        expect(actual).greaterThan(from);
+        expect(actual).lessThan(to);
       }
     );
 
@@ -52,11 +47,12 @@ testsFor(fakeDateBetween, {
     });
 
     it('should allow date 0 (start of UNIX epoch)', () => {
-      const date = fakeDateBetween(fakerCore, {
+      const actual = fakeDateBetween(fakerCore, {
         from: 0,
         to: '1970-12-31',
       });
-      expect(date).greaterThan(new Date(0));
+
+      expect(actual).greaterThan(new Date(0));
     });
 
     it('should throw an error if to is invalid', () => {

@@ -1,19 +1,13 @@
 import { expect, it } from 'vitest';
-import { FakerError, SimpleFaker } from '../../../src';
+import { createFakerCore } from '../../../src/core';
+import { FakerError } from '../../../src/errors/faker-error';
 import { fakeDatePast } from '../../../src/modules/date/past';
 import {
   RANDOMIZER_MAX_VALUE,
   RANDOMIZER_MIN_VALUE,
 } from '../../support/randomizers';
 import { testsFor } from '../../support/tests-for';
-
-const converterMap = [
-  (d: Date) => d,
-  (d: Date) => d.toISOString(),
-  (d: Date) => d.valueOf(),
-];
-
-const refDate = '2021-02-21T17:09:15.711Z';
+import { converterMap, refDate } from './_date-test-utils';
 
 testsFor(fakeDatePast, {
   snapshots: (registry) => {
@@ -32,10 +26,10 @@ testsFor(fakeDatePast, {
       const yearsAgo = new Date(today);
       yearsAgo.setFullYear(yearsAgo.getFullYear() - 5);
 
-      const date = fakeDatePast(fakerCore, { years: 5 });
+      const actual = fakeDatePast(fakerCore, { years: 5 });
 
-      expect(date).lessThan(today);
-      expect(date).greaterThanOrEqual(yearsAgo);
+      expect(actual).lessThan(today);
+      expect(actual).greaterThanOrEqual(yearsAgo);
     });
 
     it('should return a date between 20 and 40 years in the past', () => {
@@ -48,67 +42,13 @@ testsFor(fakeDatePast, {
       const yearAgoMin = new Date(today);
       yearAgoMin.setFullYear(yearAgoMin.getFullYear() - yearsAgoMin);
 
-      const date = fakeDatePast(fakerCore, {
+      const actual = fakeDatePast(fakerCore, {
         years: { min: yearsAgoMin, max: yearsAgoMax },
       });
 
-      expect(date).lessThan(today);
-      expect(date).lessThan(yearAgoMin);
-      expect(date).greaterThanOrEqual(yearAgoMax);
-    });
-
-    it('should return a date between 20 and 40 years in the past (min)', () => {
-      const customFaker = new SimpleFaker({
-        randomizer: RANDOMIZER_MAX_VALUE,
-      });
-
-      const date = customFaker.date.past({
-        years: { min: 20, max: 40 },
-        refDate: new Date(Date.UTC(2020, 2, 1, 0, 0, 1)),
-      });
-
-      expect(date).toEqual(new Date(Date.UTC(2000, 2, 1)));
-    });
-
-    it('should return a date between 20 and 40 years in the past (max)', () => {
-      const customFaker = new SimpleFaker({
-        randomizer: RANDOMIZER_MIN_VALUE,
-      });
-
-      const date = customFaker.date.past({
-        years: { min: 20, max: 40 },
-        refDate: new Date(Date.UTC(2020, 2, 1)),
-      });
-
-      expect(date).toEqual(new Date(Date.UTC(1980, 2, 1)));
-    });
-
-    it('should return a date at least min years in the past when the refDate is a leap day', () => {
-      const customFaker = new SimpleFaker({
-        randomizer: RANDOMIZER_MAX_VALUE,
-      });
-
-      const date = customFaker.date.past({
-        years: { min: 1, max: 2 },
-        refDate: new Date(Date.UTC(2024, 1, 29, 12)),
-      });
-
-      // 2023-03-01 would be less than one year before 2024-02-29.
-      expect(date).toEqual(new Date(Date.UTC(2023, 1, 28, 11, 59, 59)));
-    });
-
-    it('should return a date at most max years in the past when the refDate is a leap day', () => {
-      const customFaker = new SimpleFaker({
-        randomizer: RANDOMIZER_MIN_VALUE,
-      });
-
-      const date = customFaker.date.past({
-        years: { min: 1, max: 2 },
-        refDate: new Date(Date.UTC(2024, 1, 29, 12)),
-      });
-
-      // 2022-02-28 would be more than two years before 2024-02-29.
-      expect(date).toEqual(new Date(Date.UTC(2022, 2, 1, 12)));
+      expect(actual).lessThan(today);
+      expect(actual).lessThan(yearAgoMin);
+      expect(actual).greaterThanOrEqual(yearAgoMax);
     });
 
     it('should throw an error when years = 0', () => {
@@ -168,14 +108,78 @@ testsFor(fakeDatePast, {
         const refDate = new Date();
         refDate.setFullYear(refDate.getFullYear() + 5);
 
-        const date = fakeDatePast(fakerCore, {
+        const actual = fakeDatePast(fakerCore, {
           years: 5,
           refDate: converter(refDate),
         });
 
-        expect(date).lessThan(refDate);
-        expect(date).greaterThan(new Date());
+        expect(actual).lessThan(refDate);
+        expect(actual).greaterThan(new Date());
       }
     );
+
+    it.each(['invalid', Number.NaN, new Date(Number.NaN)] as const)(
+      'should reject invalid refDates %s',
+      (refDate) => {
+        expect(() => fakeDatePast(fakerCore, { refDate })).toThrow(
+          new FakerError(`Invalid refDate date: ${refDate.toString()}`)
+        );
+      }
+    );
+  },
+  manual: () => {
+    it('should return a date between 20 and 40 years in the past (min)', () => {
+      const fakerCore = createFakerCore({
+        randomizer: RANDOMIZER_MAX_VALUE,
+      });
+
+      const actual = fakeDatePast(fakerCore, {
+        years: { min: 20, max: 40 },
+        refDate: new Date(Date.UTC(2020, 2, 1, 0, 0, 1)),
+      });
+
+      expect(actual).toEqual(new Date(Date.UTC(2000, 2, 1)));
+    });
+
+    it('should return a date between 20 and 40 years in the past (max)', () => {
+      const fakerCore = createFakerCore({
+        randomizer: RANDOMIZER_MIN_VALUE,
+      });
+
+      const actual = fakeDatePast(fakerCore, {
+        years: { min: 20, max: 40 },
+        refDate: new Date(Date.UTC(2020, 2, 1)),
+      });
+
+      expect(actual).toEqual(new Date(Date.UTC(1980, 2, 1)));
+    });
+
+    it('should return a date at least min years in the past when the refDate is a leap day', () => {
+      const fakerCore = createFakerCore({
+        randomizer: RANDOMIZER_MAX_VALUE,
+      });
+
+      const actual = fakeDatePast(fakerCore, {
+        years: { min: 1, max: 2 },
+        refDate: new Date(Date.UTC(2024, 1, 29, 12)),
+      });
+
+      // 2023-03-01 would be less than one year before 2024-02-29.
+      expect(actual).toEqual(new Date(Date.UTC(2023, 1, 28, 11, 59, 59)));
+    });
+
+    it('should return a date at most max years in the past when the refDate is a leap day', () => {
+      const fakerCore = createFakerCore({
+        randomizer: RANDOMIZER_MIN_VALUE,
+      });
+
+      const actual = fakeDatePast(fakerCore, {
+        years: { min: 1, max: 2 },
+        refDate: new Date(Date.UTC(2024, 1, 29, 12)),
+      });
+
+      // 2022-02-28 would be more than two years before 2024-02-29.
+      expect(actual).toEqual(new Date(Date.UTC(2022, 2, 1, 12)));
+    });
   },
 });

@@ -1,13 +1,8 @@
 import { expect, it } from 'vitest';
-import { FakerError } from '../../../src';
+import { FakerError } from '../../../src/errors/faker-error';
 import { fakeDateBetweens } from '../../../src/modules/date/betweens';
 import { testsFor } from '../../support/tests-for';
-
-const converterMap = [
-  (d: Date) => d,
-  (d: Date) => d.toISOString(),
-  (d: Date) => d.valueOf(),
-];
+import { converterMap } from './_date-test-utils';
 
 testsFor(fakeDateBetweens, {
   snapshots: (registry) => {
