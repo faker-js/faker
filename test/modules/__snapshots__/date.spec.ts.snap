@@ -398,3 +398,32 @@ exports[`date > 1337 > weekday > with abbreviated = true 1`] = `"Mon"`;
 exports[`date > 1337 > weekday > with abbreviated = true and context = true 1`] = `"Mon"`;
 
 exports[`date > 1337 > weekday > with context = true 1`] = `"Monday"`;
+
+exports[`date > DateModule public api 1`] = `
+[
+  "anytime",
+  "between",
+  "betweens",
+  "birthdate",
+  "future",
+  "month",
+  "past",
+  "recent",
+  "soon",
+  "timeZone",
+  "weekday",
+]
+`;
+
+exports[`date > SimpleDateModule public api 1`] = `
+[
+  "anytime",
+  "between",
+  "betweens",
+  "birthdate",
+  "future",
+  "past",
+  "recent",
+  "soon",
+]
+`;

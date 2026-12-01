@@ -16,15 +16,20 @@ import { allFakers, createFakerCore, faker, fakerKO } from '../../src';
 import { FakerError } from '../../src/errors/faker-error';
 import { IPv4Network, IPv6Network } from '../../src/modules/internet';
 import { fakeInternetIpv6 } from '../../src/modules/internet/ipv6';
+import { InternetModule } from '../../src/modules/internet/module';
+import { MERSENNE_MAX_VALUE } from '../support/mersenne-values';
+import { createFixedValueRandomizer } from '../support/randomizers';
 import { seededTests } from '../support/seeded-runs';
+import { snapshotModuleApi } from '../support/snapshot-module-api';
 import { times } from '../support/times';
-import { MERSENNE_MAX_VALUE } from '../utils/mersenne-test-utils';
 
 const NON_SEEDED_BASED_RUN = 5;
 
 const refDate = '2020-01-01T00:00:00.000Z';
 
 describe('internet', () => {
+  snapshotModuleApi({ InternetModule });
+
   seededTests(faker, 'internet', (t) => {
     t.itEach(
       'protocol',
@@ -872,8 +877,9 @@ describe('internet', () => {
         ])(
           'should include the subnet endpoint for random value %s',
           (value, expected) => {
-            const core = createFakerCore();
-            core.randomizer.next = () => value;
+            const core = createFakerCore({
+              randomizer: createFixedValueRandomizer(value),
+            });
             expect(
               fakeInternetIpv6(core, { cidrBlock: '2001:db8:1234:5abc::/53' })
             ).toBe(expected);
@@ -1130,11 +1136,23 @@ describe('internet', () => {
           const parts = actual.split('.');
 
           expect(
-            JSON.parse(Buffer.from(parts[0], 'base64url').toString('ascii'))
+            JSON.parse(Buffer.from(parts[0], 'base64url').toString('utf8'))
           ).toMatchObject(header);
           expect(
-            JSON.parse(Buffer.from(parts[1], 'base64url').toString('ascii'))
+            JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8'))
           ).toMatchObject(payload);
+        });
+
+        it('should return a default payload that becomes valid before it expires', () => {
+          for (let i = 0; i < 20; i++) {
+            const actual = faker.internet.jwt();
+            const { iat, exp, nbf } = JSON.parse(
+              Buffer.from(actual.split('.')[1], 'base64url').toString('utf8')
+            ) as Record<'iat' | 'exp' | 'nbf', number>;
+
+            expect(nbf).toBeGreaterThanOrEqual(iat);
+            expect(nbf).toBeLessThanOrEqual(exp);
+          }
         });
       });
     }

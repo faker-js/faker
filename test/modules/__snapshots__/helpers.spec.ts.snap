@@ -745,3 +745,50 @@ exports[`helpers > 1337 > uniqueArray > with generator function 1`] = `
 exports[`helpers > 1337 > weightedArrayElement > with array 1`] = `"sunny"`;
 
 exports[`helpers > 1337 > weightedArrayElement > with array with percentages 1`] = `"sunny"`;
+
+exports[`helpers > HelpersModule public api 1`] = `
+[
+  "arrayElement",
+  "arrayElements",
+  "arraySamples",
+  "enumValue",
+  "fake",
+  "fromRegExp",
+  "maybe",
+  "multiple",
+  "mustache",
+  "objectEntry",
+  "objectKey",
+  "objectValue",
+  "rangeToNumber",
+  "replaceCreditCardSymbols",
+  "replaceSymbols",
+  "shuffle",
+  "slugify",
+  "uniqueArray",
+  "weightedArrayElement",
+]
+`;
+
+exports[`helpers > SimpleHelpersModule public api 1`] = `
+[
+  "arrayElement",
+  "arrayElements",
+  "arraySamples",
+  "enumValue",
+  "fromRegExp",
+  "maybe",
+  "multiple",
+  "mustache",
+  "objectEntry",
+  "objectKey",
+  "objectValue",
+  "rangeToNumber",
+  "replaceCreditCardSymbols",
+  "replaceSymbols",
+  "shuffle",
+  "slugify",
+  "uniqueArray",
+  "weightedArrayElement",
+]
+`;

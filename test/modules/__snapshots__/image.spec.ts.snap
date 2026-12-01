@@ -185,3 +185,15 @@ exports[`image > 1337 > urlPicsumPhotos > with height 1`] = `"https://picsum.pho
 exports[`image > 1337 > urlPicsumPhotos > with width 1`] = `"https://picsum.photos/seed/jwgYJ7n/128/1048?grayscale&blur=3"`;
 
 exports[`image > 1337 > urlPicsumPhotos > with width and height 1`] = `"https://picsum.photos/seed/sjwgYJ/128/128?grayscale&blur=1"`;
+
+exports[`image > ImageModule public api 1`] = `
+[
+  "avatar",
+  "avatarGitHub",
+  "dataUri",
+  "personPortrait",
+  "url",
+  "urlLoremFlickr",
+  "urlPicsumPhotos",
+]
+`;

@@ -35,3 +35,14 @@ exports[`book > 1337 > publisher 1`] = `"City Lights Publishers"`;
 exports[`book > 1337 > series 1`] = `"Jane Austen Murder Mysteries"`;
 
 exports[`book > 1337 > title 1`] = `"Gone with the Wind"`;
+
+exports[`book > BookModule public api 1`] = `
+[
+  "author",
+  "format",
+  "genre",
+  "publisher",
+  "series",
+  "title",
+]
+`;

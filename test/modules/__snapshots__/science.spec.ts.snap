@@ -44,3 +44,10 @@ exports[`science > 1337 > unit 1`] = `
   "symbol": "rad",
 }
 `;
+
+exports[`science > ScienceModule public api 1`] = `
+[
+  "chemicalElement",
+  "unit",
+]
+`;

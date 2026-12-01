@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { faker, fakerEN_GB, fakerPT_BR, fakerZH_CN } from '../../src';
 import { luhnCheck } from '../../src/modules/helpers/_luhn-check';
+import { PhoneModule } from '../../src/modules/phone/module';
 import { seededTests } from '../support/seeded-runs';
+import { snapshotModuleApi } from '../support/snapshot-module-api';
 import { times } from '../support/times';
 
 const NON_SEEDED_BASED_RUN = 25;
 
 describe('phone', () => {
+  snapshotModuleApi({ PhoneModule });
+
   seededTests(faker, 'phone', (t) => {
     t.it('imei');
 

@@ -1,12 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { CssFunction, CssSpace, Faker, en, faker } from '../../src';
+import { CssFunction, CssSpace, Faker, faker } from '../../src';
+import { ColorModule } from '../../src/modules/color/module';
+import {
+  RANDOMIZER_MAX_VALUE,
+  RANDOMIZER_MIN_VALUE,
+} from '../support/randomizers';
 import { seededTests } from '../support/seeded-runs';
+import { snapshotModuleApi } from '../support/snapshot-module-api';
 import { times } from '../support/times';
-import { MERSENNE_MAX_VALUE } from '../utils/mersenne-test-utils';
 
 const NON_SEEDED_BASED_RUN = 5;
 
 describe('color', () => {
+  snapshotModuleApi({ ColorModule });
+
   seededTests(faker, 'color', (t) => {
     t.itEach(
       'human',
@@ -342,14 +349,17 @@ describe('color', () => {
           expect(hue).toBeLessThanOrEqual(360);
         });
 
-        it('should be able to return the boundary values', () => {
-          const customFaker = new Faker({ locale: en });
-          const { randomizer } = customFaker.fakerCore;
-
-          randomizer.next = () => 0;
+        it('should be able to return the boundary values (min)', () => {
+          const customFaker = new Faker({
+            randomizer: RANDOMIZER_MIN_VALUE,
+          });
           expect(customFaker.color.lch()).toStrictEqual([0, 0, 0]);
+        });
 
-          randomizer.next = () => MERSENNE_MAX_VALUE;
+        it('should be able to return the boundary values (max)', () => {
+          const customFaker = new Faker({
+            randomizer: RANDOMIZER_MAX_VALUE,
+          });
           const [lightness, chroma, hue] = customFaker.color.lch();
           expect(lightness).toBeCloseTo(1, 5);
           expect(chroma).toBe(230);

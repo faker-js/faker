@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { faker } from '../../src';
+import { DatatypeModule } from '../../src/modules/datatype/module';
 import { seededTests } from '../support/seeded-runs';
+import { snapshotModuleApi } from '../support/snapshot-module-api';
 import { times } from '../support/times';
 
 const NON_SEEDED_BASED_RUN = 25;
 
 describe('datatype', () => {
+  snapshotModuleApi({ DatatypeModule });
+
   seededTests(faker, 'datatype', (t) => {
     t.describe('boolean', (t) => {
       t.itRepeated('noArgs', 5)

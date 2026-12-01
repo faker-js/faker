@@ -261,6 +261,32 @@ exports[`finance > 1337 > vatNumber > with a variable length countryCode option 
 
 exports[`finance > 1337 > vatNumber > with countryCode option 1`] = `"DE212435297"`;
 
+exports[`finance > FinanceModule public api 1`] = `
+[
+  "accountName",
+  "accountNumber",
+  "amount",
+  "bic",
+  "bitcoinAddress",
+  "creditCardCVV",
+  "creditCardIssuer",
+  "creditCardNumber",
+  "currency",
+  "currencyCode",
+  "currencyName",
+  "currencyNumericCode",
+  "currencySymbol",
+  "ethereumAddress",
+  "iban",
+  "litecoinAddress",
+  "pin",
+  "routingNumber",
+  "transactionDescription",
+  "transactionType",
+  "vatNumber",
+]
+`;
+
 exports[`finance > should generate a stable VAT number per country 1`] = `
 {
   "AT": "ATU39751108",

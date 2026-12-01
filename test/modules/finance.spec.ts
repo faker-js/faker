@@ -10,6 +10,7 @@ import {
   BitcoinNetwork,
 } from '../../src/modules/finance';
 import { ibanLib } from '../../src/modules/finance/_iban-lib';
+import { FinanceModule } from '../../src/modules/finance/module';
 import {
   vatNumberCountryCodes,
   vatNumberFormats,
@@ -17,11 +18,14 @@ import {
 import type { VatNumberCountryCode } from '../../src/modules/finance/vat-number';
 import { luhnCheck } from '../../src/modules/helpers/_luhn-check';
 import { seededTests } from '../support/seeded-runs';
+import { snapshotModuleApi } from '../support/snapshot-module-api';
 import { times } from '../support/times';
 
 const NON_SEEDED_BASED_RUN = 5;
 
 describe('finance', () => {
+  snapshotModuleApi({ FinanceModule });
+
   seededTests(faker, 'finance', (t) => {
     t.itEach(
       'accountName',

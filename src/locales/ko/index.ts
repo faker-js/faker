@@ -7,12 +7,14 @@ import animal from './animal';
 import color from './color';
 import company from './company';
 import date from './date';
+import food from './food';
 import internet from './internet';
 import location from './location';
 import lorem from './lorem';
 import metadata from './metadata';
 import person from './person';
 import phone_number from './phone_number';
+import vehicle from './vehicle';
 import word from './word';
 
 /**
@@ -26,12 +28,14 @@ const ko: LocaleDefinition = {
   color,
   company,
   date,
+  food,
   internet,
   location,
   lorem,
   metadata,
   person,
   phone_number,
+  vehicle,
   word,
 };
 

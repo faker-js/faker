@@ -379,3 +379,17 @@ exports[`lorem > 1337 > words > noArgs 1`] = `"cedo articulus chirographum"`;
 exports[`lorem > 1337 > words > with length 1`] = `"cedo articulus chirographum degenero commemoro eaque cedo voluptatibus tabella ancilla"`;
 
 exports[`lorem > 1337 > words > with length range 1`] = `"articulus chirographum degenero commemoro eaque cedo voluptatibus tabella ancilla creptio quisquam ante"`;
+
+exports[`lorem > LoremModule public api 1`] = `
+[
+  "lines",
+  "paragraph",
+  "paragraphs",
+  "sentence",
+  "sentences",
+  "slug",
+  "text",
+  "word",
+  "words",
+]
+`;

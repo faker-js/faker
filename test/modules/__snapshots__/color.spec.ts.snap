@@ -176,3 +176,19 @@ exports[`color > 1337 > lch 1`] = `
 exports[`color > 1337 > rgb 1`] = `"#536a7b"`;
 
 exports[`color > 1337 > space 1`] = `"DCI-P3"`;
+
+exports[`color > ColorModule public api 1`] = `
+[
+  "cmyk",
+  "colorByCSSColorSpace",
+  "cssSupportedFunction",
+  "cssSupportedSpace",
+  "hsl",
+  "human",
+  "hwb",
+  "lab",
+  "lch",
+  "rgb",
+  "space",
+]
+`;

@@ -35,3 +35,14 @@ exports[`hacker > 1337 > noun 1`] = `"card"`;
 exports[`hacker > 1337 > phrase 1`] = `"The FTP circuit is down, connect the primary feed so we can calculate the JBOD program!"`;
 
 exports[`hacker > 1337 > verb 1`] = `"connect"`;
+
+exports[`hacker > HackerModule public api 1`] = `
+[
+  "abbreviation",
+  "adjective",
+  "ingverb",
+  "noun",
+  "phrase",
+  "verb",
+]
+`;

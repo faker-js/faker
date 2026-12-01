@@ -161,3 +161,23 @@ exports[`person > 1337 > suffix > noArgs 1`] = `"I"`;
 exports[`person > 1337 > suffix > with sex 1`] = `"I"`;
 
 exports[`person > 1337 > zodiacSign 1`] = `"Taurus"`;
+
+exports[`person > PersonModule public api 1`] = `
+[
+  "bio",
+  "firstName",
+  "fullName",
+  "gender",
+  "jobArea",
+  "jobDescriptor",
+  "jobTitle",
+  "jobType",
+  "lastName",
+  "middleName",
+  "prefix",
+  "sex",
+  "sexType",
+  "suffix",
+  "zodiacSign",
+]
+`;

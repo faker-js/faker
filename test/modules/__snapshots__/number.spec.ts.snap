@@ -197,3 +197,15 @@ exports[`number > 1337 > romanNumeral > with number value 1`] = `"CCLXIII"`;
 exports[`number > 1337 > romanNumeral > with only max 1`] = `"XLIV"`;
 
 exports[`number > 1337 > romanNumeral > with only min 1`] = `"MLI"`;
+
+exports[`number > NumberModule public api 1`] = `
+[
+  "bigInt",
+  "binary",
+  "float",
+  "hex",
+  "int",
+  "octal",
+  "romanNumeral",
+]
+`;
