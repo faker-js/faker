@@ -115,13 +115,16 @@ export interface TestsForOptions<TFn extends SMFn> {
  * @param options.manual Registers manual tests that create and use their own fakerCore instances.
  *
  * @example
+ * // Method that relies on the randomizer only
  * testsFor(fakeDateBirthdate, {
  *   snapshots: (registry) => {
  *     registry.capture('with only refDate', { refDate });
  *   },
  *   seeded: (fakerCore) => {
  *     it('returns a random birthdate', () => {
- *       expect(fakeDateBirthdate(fakerCore)).toBeInstanceOf(Date);
+ *       const actual = fakeDateBirthdate(fakerCore);
+ *
+ *       expect(actual).toBeInstanceOf(Date);
  *     });
  *   },
  * });
@@ -136,13 +139,15 @@ export interface TestsForOptions<TFn extends SMFn> {
  *   },
  *   seeded: (fakerCore) => {
  *     it('returns a month from the locale data', () => {
- *       const month = fakeDateMonth(fakerCore);
- *       expect(fakerCore.locale.date.month.wide).toContain(month);
+ *       const actual = fakeDateMonth(fakerCore);
+ *
+ *       expect(fakerCore.locale.date.month.wide).toContain(actual);
  *     });
  *   },
  *   manual: () => {
  *     it('does something special', () => {
  *       const fakerCore = createFakerCore({ locale: en, randomizer: createFixedValueRandomizer(0) });
+ *
  *       expect(fakerCore.locale.date.month.wide[0]).toBe(fakeDateMonth(fakerCore));
  *     });
  *   },
