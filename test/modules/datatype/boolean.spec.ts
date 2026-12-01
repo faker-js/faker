@@ -11,48 +11,56 @@ testsFor(fakeDatatypeBoolean, {
   },
   seeded: (fakerCore) => {
     it('generates a boolean value', () => {
-      const bool = fakeDatatypeBoolean(fakerCore);
-      expect(bool).toBeTypeOf('boolean');
+      const actual = fakeDatatypeBoolean(fakerCore);
+
+      expect(actual).toBeTypeOf('boolean');
     });
 
     it('generates false for probability = 0', () => {
-      const bool = fakeDatatypeBoolean(fakerCore, 0);
-      expect(bool).toBe(false);
+      const actual = fakeDatatypeBoolean(fakerCore, 0);
+
+      expect(actual).toBe(false);
     });
 
     it('generates true for probability = 1', () => {
-      const bool = fakeDatatypeBoolean(fakerCore, 1);
-      expect(bool).toBe(true);
+      const actual = fakeDatatypeBoolean(fakerCore, 1);
+
+      expect(actual).toBe(true);
     });
 
     it.each([-5, 0.42, 5])(
       'generates a boolean value with given probability',
       (probability) => {
-        const bool = fakeDatatypeBoolean(fakerCore, probability);
-        expect(bool).toBeTypeOf('boolean');
+        const actual = fakeDatatypeBoolean(fakerCore, probability);
+
+        expect(actual).toBeTypeOf('boolean');
       }
     );
 
     it('generates a boolean value for empty options', () => {
-      const bool = fakeDatatypeBoolean(fakerCore, {});
-      expect(bool).toBeTypeOf('boolean');
+      const actual = fakeDatatypeBoolean(fakerCore, {});
+
+      expect(actual).toBeTypeOf('boolean');
     });
 
     it('generates false for { probability: 0 }', () => {
-      const bool = fakeDatatypeBoolean(fakerCore, { probability: 0 });
-      expect(bool).toBe(false);
+      const actual = fakeDatatypeBoolean(fakerCore, { probability: 0 });
+
+      expect(actual).toBe(false);
     });
 
     it('generates true for { probability: 1 }', () => {
-      const bool = fakeDatatypeBoolean(fakerCore, { probability: 1 });
-      expect(bool).toBe(true);
+      const actual = fakeDatatypeBoolean(fakerCore, { probability: 1 });
+
+      expect(actual).toBe(true);
     });
 
     it.each([-5, 0.42, 5])(
       'generates a boolean value with given probability option',
       (probability) => {
-        const bool = fakeDatatypeBoolean(fakerCore, { probability });
-        expect(bool).toBeTypeOf('boolean');
+        const actual = fakeDatatypeBoolean(fakerCore, { probability });
+
+        expect(actual).toBeTypeOf('boolean');
       }
     );
 
