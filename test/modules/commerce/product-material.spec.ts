@@ -11,6 +11,8 @@ testsFor(fakeCommerceProductMaterial, {
   seeded: (fakerCore) => {
     it('should return random value from product material array', () => {
       const actual = fakeCommerceProductMaterial(fakerCore);
+
+      expect(actual).toBeTypeOf('string');
       expect(fakerCore.locale.commerce.product_name.material).toContain(actual);
     });
   },

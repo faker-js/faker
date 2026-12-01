@@ -1,7 +1,7 @@
-import { isEAN } from 'validator';
+import isEAN from 'validator/lib/isEAN';
 import { expect, it } from 'vitest';
-import { faker } from '../../../src';
 import { fakeCommerceUpc } from '../../../src/modules/commerce/upc';
+import { fakeHelpersMultiple } from '../../../src/modules/helpers/multiple';
 import { testsFor } from '../../support/tests-for';
 
 /**
@@ -28,78 +28,64 @@ testsFor(fakeCommerceUpc, {
   },
   seeded: (fakerCore) => {
     it('should return a 12-digit UPC-A string when not passing arguments', () => {
-      const upc = fakeCommerceUpc(fakerCore);
+      const actual = fakeCommerceUpc(fakerCore);
 
-      expect(upc).toBeTruthy();
-      expect(upc).toBeTypeOf('string');
-      expect(upc, 'UPC should be exactly 12 digits').toHaveLength(12);
-      expect(upc, 'UPC should contain only digits').toMatch(/^\d{12}$/);
-      expect(verifyUPCCheckDigit(upc), 'UPC check digit should be valid').toBe(
-        true
-      );
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toHaveLength(12);
+      expect(actual).toMatch(/^\d{12}$/);
+      expect(actual).toSatisfy(verifyUPCCheckDigit);
     });
 
     it('should return a 12-digit UPC-A string with empty prefix', () => {
-      const upc = fakeCommerceUpc(fakerCore, { prefix: '' });
+      const actual = fakeCommerceUpc(fakerCore, { prefix: '' });
 
-      expect(upc).toBeTruthy();
-      expect(upc).toBeTypeOf('string');
-      expect(upc, 'UPC should be exactly 12 digits').toHaveLength(12);
-      expect(upc, 'UPC should contain only digits').toMatch(/^\d{12}$/);
-      expect(verifyUPCCheckDigit(upc), 'UPC check digit should be valid').toBe(
-        true
-      );
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toHaveLength(12);
+      expect(actual).toMatch(/^\d{12}$/);
+      expect(actual).toSatisfy(verifyUPCCheckDigit);
     });
 
     it('should return a 12-digit UPC-A string with single digit prefix', () => {
       const prefix = '0';
-      const upc = fakeCommerceUpc(fakerCore, { prefix });
+      const actual = fakeCommerceUpc(fakerCore, { prefix });
 
-      expect(upc).toBeTruthy();
-      expect(upc).toBeTypeOf('string');
-      expect(upc, 'UPC should be exactly 12 digits').toHaveLength(12);
-      expect(upc, 'UPC should contain only digits').toMatch(/^\d{12}$/);
-      expect(
-        upc.startsWith(prefix),
-        'UPC should start with the provided prefix'
-      ).toBe(true);
-      expect(verifyUPCCheckDigit(upc), 'UPC check digit should be valid').toBe(
-        true
-      );
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toHaveLength(12);
+      expect(actual).toMatch(/^\d{12}$/);
+      expect(actual).toStartWith(prefix);
+      expect(actual).toSatisfy(verifyUPCCheckDigit);
     });
 
     it('should return a 12-digit UPC-A string with 5-digit prefix', () => {
       const prefix = '01234';
-      const upc = fakeCommerceUpc(fakerCore, { prefix });
+      const actual = fakeCommerceUpc(fakerCore, { prefix });
 
-      expect(upc).toBeTruthy();
-      expect(upc).toBeTypeOf('string');
-      expect(upc, 'UPC should be exactly 12 digits').toHaveLength(12);
-      expect(upc, 'UPC should contain only digits').toMatch(/^\d{12}$/);
-      expect(
-        upc.startsWith(prefix),
-        'UPC should start with the provided prefix'
-      ).toBe(true);
-      expect(verifyUPCCheckDigit(upc), 'UPC check digit should be valid').toBe(
-        true
-      );
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toHaveLength(12);
+      expect(actual).toMatch(/^\d{12}$/);
+      expect(actual).toStartWith(prefix);
+      expect(actual).toSatisfy(verifyUPCCheckDigit);
     });
 
     it('should return a 12-digit UPC-A string with 11-digit prefix', () => {
       const prefix = '01234567890';
-      const upc = fakeCommerceUpc(fakerCore, { prefix });
+      const actual = fakeCommerceUpc(fakerCore, { prefix });
 
-      expect(upc).toBe('012345678905');
+      expect(actual).toBe('012345678905');
     });
 
     it('should handle prefix with leading zeros', () => {
       const prefix = '00000';
-      const upc = fakeCommerceUpc(fakerCore, { prefix });
+      const actual = fakeCommerceUpc(fakerCore, { prefix });
 
-      expect(upc).toBeTruthy();
-      expect(upc, 'UPC should be exactly 12 digits').toHaveLength(12);
-      expect(upc.startsWith(prefix)).toBe(true);
-      expect(verifyUPCCheckDigit(upc)).toBe(true);
+      expect(actual).toBeTruthy();
+      expect(actual).toHaveLength(12);
+      expect(actual).toStartWith(prefix);
+      expect(actual).toSatisfy(verifyUPCCheckDigit);
     });
 
     it('should generate valid UPCs with various prefix lengths', () => {
@@ -107,22 +93,11 @@ testsFor(fakeCommerceUpc, {
 
       for (const length of prefixLengths) {
         const prefix = length > 0 ? '0'.repeat(length) : '';
-        const upc = fakeCommerceUpc(fakerCore, { prefix });
+        const actual = fakeCommerceUpc(fakerCore, { prefix });
 
-        expect(
-          upc,
-          `UPC with prefix length ${length} should be 12 digits`
-        ).toHaveLength(12);
-        expect(
-          verifyUPCCheckDigit(upc),
-          `UPC with prefix length ${length} should have valid check digit`
-        ).toBe(true);
-        if (prefix) {
-          expect(
-            upc.startsWith(prefix),
-            `UPC should start with prefix of length ${length}`
-          ).toBe(true);
-        }
+        expect(actual).toHaveLength(12);
+        expect(actual).toStartWith(prefix);
+        expect(actual).toSatisfy(verifyUPCCheckDigit);
       }
     });
 
@@ -165,14 +140,19 @@ testsFor(fakeCommerceUpc, {
     });
 
     it('should generate valid UPCs that pass check digit validation for multiple calls', () => {
-      const results = faker.helpers.multiple(() => fakeCommerceUpc(fakerCore), {
-        count: 100,
-      });
+      const actuals = fakeHelpersMultiple(
+        fakerCore,
+        () => fakeCommerceUpc(fakerCore),
+        {
+          count: 100,
+        }
+      );
 
-      for (const upc of results) {
-        expect(upc).toHaveLength(12);
-        expect(upc).toMatch(/^\d{12}$/);
-        expect(verifyUPCCheckDigit(upc)).toBe(true);
+      for (const actual of actuals) {
+        expect(actual).toBeTypeOf('string');
+        expect(actual).toHaveLength(12);
+        expect(actual).toMatch(/^\d{12}$/);
+        expect(actual).toSatisfy(verifyUPCCheckDigit);
       }
     });
   },
