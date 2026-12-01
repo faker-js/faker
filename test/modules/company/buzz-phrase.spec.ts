@@ -1,8 +1,10 @@
 import { expect, it } from 'vitest';
+import en from '../../../src/locales/en';
 import { fakeCompanyBuzzPhrase } from '../../../src/modules/company/buzz-phrase';
 import { testsFor } from '../../support/tests-for';
 
 testsFor(fakeCompanyBuzzPhrase, {
+  fakerOptions: { locale: en },
   snapshots: (registry) => {
     registry.capture('noArgs');
   },
