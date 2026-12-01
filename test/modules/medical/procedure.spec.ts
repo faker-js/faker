@@ -11,6 +11,8 @@ testsFor(fakeMedicalProcedure, {
   seeded: (fakerCore) => {
     it('should return a random value from the procedure array', () => {
       const actual = fakeMedicalProcedure(fakerCore);
+
+      expect(actual).toBeTypeOf('string');
       expect(fakerCore.locale.medical.procedure).toContain(actual);
     });
   },
