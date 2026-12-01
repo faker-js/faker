@@ -10,8 +10,10 @@ testsFor(fakeColorHuman, {
   },
   seeded: (fakerCore) => {
     it('should return random human readable color from human color array', () => {
-      const color = fakeColorHuman(fakerCore);
-      expect(fakerCore.locale.color.human).toContain(color);
+      const actual = fakeColorHuman(fakerCore);
+
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.color.human).toContain(actual);
     });
   },
 });
