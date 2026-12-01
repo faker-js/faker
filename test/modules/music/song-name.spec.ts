@@ -10,11 +10,11 @@ testsFor(fakeMusicSongName, {
   },
   seeded: (fakerCore) => {
     it('returns a random song name', () => {
-      const songName = fakeMusicSongName(fakerCore);
+      const actual = fakeMusicSongName(fakerCore);
 
-      expect(songName).toBeTruthy();
-      expect(songName).toBeTypeOf('string');
-      expect(fakerCore.locale.music.song_name).toContain(songName);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.music.song_name).toContain(actual);
     });
   },
 });

@@ -10,11 +10,11 @@ testsFor(fakeMusicAlbum, {
   },
   seeded: (fakerCore) => {
     it('should return an album name', () => {
-      const album = fakeMusicAlbum(fakerCore);
+      const actual = fakeMusicAlbum(fakerCore);
 
-      expect(album).toBeTruthy();
-      expect(album).toBeTypeOf('string');
-      expect(fakerCore.locale.music.album).toContain(album);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.music.album).toContain(actual);
     });
   },
 });

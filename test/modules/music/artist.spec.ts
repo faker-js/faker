@@ -10,11 +10,11 @@ testsFor(fakeMusicArtist, {
   },
   seeded: (fakerCore) => {
     it('should return an artist', () => {
-      const artist = fakeMusicArtist(fakerCore);
+      const actual = fakeMusicArtist(fakerCore);
 
-      expect(artist).toBeTruthy();
-      expect(artist).toBeTypeOf('string');
-      expect(fakerCore.locale.music.artist).toContain(artist);
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.music.artist).toContain(actual);
     });
   },
 });
