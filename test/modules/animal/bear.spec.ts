@@ -11,6 +11,8 @@ testsFor(fakeAnimalBear, {
   seeded: (fakerCore) => {
     it('should return random value from bear array', () => {
       const actual = fakeAnimalBear(fakerCore);
+
+      expect(actual).toBeTypeOf('string');
       expect(fakerCore.locale.animal.bear).toContain(actual);
     });
   },
