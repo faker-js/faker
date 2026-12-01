@@ -11,6 +11,8 @@ testsFor(fakeMedicalAllergen, {
   seeded: (fakerCore) => {
     it('should return a random value from the allergen array', () => {
       const actual = fakeMedicalAllergen(fakerCore);
+
+      expect(actual).toBeTypeOf('string');
       expect(fakerCore.locale.medical.allergen).toContain(actual);
     });
   },
