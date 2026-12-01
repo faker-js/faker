@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
-import { FakerError, SimpleFaker } from '../../../src';
+import { createFakerCore } from '../../../src/core';
+import { FakerError } from '../../../src/errors/faker-error';
 import { fakeNumberFloat } from '../../../src/modules/number/float';
 import { DISTRIBUTOR_MAX_VALUE } from '../../support/distributors';
 import { MERSENNE_MAX_VALUE } from '../../support/mersenne-values';
@@ -306,20 +307,24 @@ testsFor(fakeNumberFloat, {
 
       expect(results).toEqual([750, 0, 0, 0, 0, 0, 0, 0, 0, 250]);
     });
+  },
 
+  manual: () => {
     it('should be able to return 0', () => {
-      const customFaker = new SimpleFaker({
+      const fakerCore = createFakerCore({
         randomizer: RANDOMIZER_MIN_VALUE,
       });
-      const actual = customFaker.number.float();
+      const actual = fakeNumberFloat(fakerCore);
+
       expect(actual).toBe(0);
     });
 
     it('should be able to return almost 1', () => {
-      const customFaker = new SimpleFaker({
+      const fakerCore = createFakerCore({
         randomizer: RANDOMIZER_MAX_VALUE,
       });
-      const actual = customFaker.number.float();
+      const actual = fakeNumberFloat(fakerCore);
+
       expect(actual).toBe(MERSENNE_MAX_VALUE);
     });
   },

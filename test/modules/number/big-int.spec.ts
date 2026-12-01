@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
-import { FakerError, SimpleFaker, faker } from '../../../src';
+import { createFakerCore } from '../../../src/core';
+import { FakerError } from '../../../src/errors/faker-error';
 import { fakeNumberBigInt } from '../../../src/modules/number/big-int';
 import { RANDOMIZER_MAX_VALUE } from '../../support/randomizers';
 import { testsFor } from '../../support/tests-for';
@@ -21,30 +22,34 @@ testsFor(fakeNumberBigInt, {
   },
   seeded: (fakerCore) => {
     it('should generate a bigInt value', () => {
-      const generateBigInt = fakeNumberBigInt(fakerCore);
-      expect(generateBigInt).toBeTypeOf('bigint');
+      const actual = fakeNumberBigInt(fakerCore);
+
+      expect(actual).toBeTypeOf('bigint');
     });
 
     it('should generate a big bigInt value with low delta', () => {
-      const generateBigInt = fakeNumberBigInt(fakerCore, {
+      const actual = fakeNumberBigInt(fakerCore, {
         min: 999999999n,
         max: 1000000000n,
       });
-      expect(generateBigInt).toBeTypeOf('bigint');
-      expect(generateBigInt).toBeGreaterThanOrEqual(999999999n);
-      expect(generateBigInt).toBeLessThanOrEqual(1000000000n);
+
+      expect(actual).toBeTypeOf('bigint');
+      expect(actual).toBeGreaterThanOrEqual(999999999n);
+      expect(actual).toBeLessThanOrEqual(1000000000n);
     });
 
     it('should return a random bigint given a maximum value as BigInt', () => {
-      const generateBigInt = fakeNumberBigInt(fakerCore, 10n);
-      expect(generateBigInt).toBeGreaterThanOrEqual(0n);
-      expect(generateBigInt).toBeLessThanOrEqual(10n);
+      const actual = fakeNumberBigInt(fakerCore, 10n);
+
+      expect(actual).toBeGreaterThanOrEqual(0n);
+      expect(actual).toBeLessThanOrEqual(10n);
     });
 
     it('should return a random bigint given a maximum value as Object', () => {
-      const generateBigInt = fakeNumberBigInt(fakerCore, { max: 10n });
-      expect(generateBigInt).toBeGreaterThanOrEqual(0n);
-      expect(generateBigInt).toBeLessThanOrEqual(10n);
+      const actual = fakeNumberBigInt(fakerCore, { max: 10n });
+
+      expect(actual).toBeGreaterThanOrEqual(0n);
+      expect(actual).toBeLessThanOrEqual(10n);
     });
 
     it('should return a random bigint given a maximum value of 0', () => {
@@ -52,48 +57,30 @@ testsFor(fakeNumberBigInt, {
     });
 
     it('should return a random bigint given a negative bigint minimum and maximum value of 0', () => {
-      const generateBigInt = fakeNumberBigInt(fakerCore, {
+      const actual = fakeNumberBigInt(fakerCore, {
         min: -100n,
         max: 0n,
       });
-      expect(generateBigInt).toBeGreaterThanOrEqual(-100n);
-      expect(generateBigInt).toBeLessThanOrEqual(0n);
+
+      expect(actual).toBeGreaterThanOrEqual(-100n);
+      expect(actual).toBeLessThanOrEqual(0n);
     });
 
     it('should return a random bigint between a range', () => {
-      const randomBigInt = fakeNumberBigInt(fakerCore, { min: 22, max: 33 });
-      expect(randomBigInt).toBeGreaterThanOrEqual(22);
-      expect(randomBigInt).toBeLessThanOrEqual(33);
+      const actual = fakeNumberBigInt(fakerCore, { min: 22, max: 33 });
+
+      expect(actual).toBeGreaterThanOrEqual(22);
+      expect(actual).toBeLessThanOrEqual(33);
     });
 
     it('should return a random bigint for a very large range', () => {
-      const randomBigInt = fakeNumberBigInt(fakerCore, {
+      const actual = fakeNumberBigInt(fakerCore, {
         min: 0n,
         max: 10000000000000000000000n,
       });
-      expect(randomBigInt).toBeGreaterThanOrEqual(0n);
-      expect(randomBigInt).toBeLessThanOrEqual(10000000000000000000000n);
-    });
 
-    it('should return every value in a small range equally often', () => {
-      faker.seed(42);
-      const counts = Array.from({ length: 6 }, () => 0);
-      for (let i = 0; i < 6000; i++) {
-        counts[Number(fakeNumberBigInt(fakerCore, { min: 1n, max: 6n })) - 1]++;
-      }
-
-      for (const count of counts) {
-        expect(count).toBeGreaterThan(900);
-        expect(count).toBeLessThan(1100);
-      }
-    });
-
-    it('should return when the randomizer only gives high values', () => {
-      const highFaker = new SimpleFaker({
-        randomizer: RANDOMIZER_MAX_VALUE,
-      });
-
-      expect(highFaker.number.bigInt({ min: 1n, max: 6n })).toBe(6n);
+      expect(actual).toBeGreaterThanOrEqual(0n);
+      expect(actual).toBeLessThanOrEqual(10000000000000000000000n);
     });
 
     it('should not mutate the input object', () => {
@@ -121,53 +108,59 @@ testsFor(fakeNumberBigInt, {
     });
 
     it('should generate a random bigint with a given multipleOf of 1n', () => {
-      const generateBigInt = fakeNumberBigInt(fakerCore, { multipleOf: 1n });
-      expect(generateBigInt).toBeTypeOf('bigint');
+      const actual = fakeNumberBigInt(fakerCore, { multipleOf: 1n });
+
+      expect(actual).toBeTypeOf('bigint');
     });
 
     it('should generate a random bigint with a given multipleOf of 7919n', () => {
-      const generateBigInt = fakeNumberBigInt(fakerCore, { multipleOf: 7919n });
-      expect(generateBigInt).toBeTypeOf('bigint');
-      expect(generateBigInt % 7919n).toBe(0n);
+      const actual = fakeNumberBigInt(fakerCore, { multipleOf: 7919n });
+
+      expect(actual).toBeTypeOf('bigint');
+      expect(actual % 7919n).toBe(0n);
     });
 
     it('should generate a random bigint with a given max value less than multipleOf', () => {
-      const generatedBigInt = fakeNumberBigInt(fakerCore, {
+      const actual = fakeNumberBigInt(fakerCore, {
         max: 10n,
         multipleOf: 20n,
       });
-      expect(generatedBigInt).toBeTypeOf('bigint');
-      expect(generatedBigInt % 20n).toBe(0n);
+
+      expect(actual).toBeTypeOf('bigint');
+      expect(actual % 20n).toBe(0n);
     });
 
     it('should generate a suitable bigint value between negative min and max', () => {
-      const generateBigInt = fakeNumberBigInt(fakerCore, {
+      const actual = fakeNumberBigInt(fakerCore, {
         min: -9,
         max: 0,
         multipleOf: 5,
       });
-      expect(generateBigInt).toBeTypeOf('bigint');
-      expect(generateBigInt % 5n).toBe(0n);
+
+      expect(actual).toBeTypeOf('bigint');
+      expect(actual % 5n).toBe(0n);
     });
 
     it('should generate a suitable bigint value between negative min and negative max', () => {
-      const generateBigInt = fakeNumberBigInt(fakerCore, {
+      const actual = fakeNumberBigInt(fakerCore, {
         min: -9,
         max: -1,
         multipleOf: 5,
       });
-      expect(generateBigInt).toBeTypeOf('bigint');
-      expect(generateBigInt).toBe(-5n);
+
+      expect(actual).toBeTypeOf('bigint');
+      expect(actual).toBe(-5n);
     });
 
     it('should generate a suitable bigint value between negative min and negative max (edge case)', () => {
-      const generateBigInt = fakeNumberBigInt(fakerCore, {
+      const actual = fakeNumberBigInt(fakerCore, {
         min: -9,
         max: -1,
         multipleOf: 9,
       });
-      expect(generateBigInt).toBeTypeOf('bigint');
-      expect(generateBigInt).toBe(-9n);
+
+      expect(actual).toBeTypeOf('bigint');
+      expect(actual).toBe(-9n);
     });
 
     it('should return inclusive positive min/max value', () => {
@@ -252,6 +245,29 @@ testsFor(fakeNumberBigInt, {
       ).toThrow(
         new FakerError('No suitable bigint value between 1 and 1 found.')
       );
+    });
+  },
+  manual: () => {
+    it('should return every value in a small range equally often', () => {
+      const fakerCore = createFakerCore({ seed: 42 });
+      const counts = Array.from({ length: 6 }, () => 0);
+      for (let i = 0; i < 6000; i++) {
+        counts[Number(fakeNumberBigInt(fakerCore, { min: 1n, max: 6n })) - 1]++;
+      }
+
+      for (const count of counts) {
+        expect(count).toBeGreaterThan(900);
+        expect(count).toBeLessThan(1100);
+      }
+    });
+
+    it('should return when the randomizer only gives high values', () => {
+      const fakerCore = createFakerCore({
+        randomizer: RANDOMIZER_MAX_VALUE,
+      });
+      const actual = fakeNumberBigInt(fakerCore, { min: 1n, max: 6n });
+
+      expect(actual).toBe(6n);
     });
   },
 });

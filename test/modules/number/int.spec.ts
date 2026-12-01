@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
-import { FakerError, SimpleFaker } from '../../../src';
+import { createFakerCore } from '../../../src/core';
+import { FakerError } from '../../../src/errors/faker-error';
 import { fakeNumberInt } from '../../../src/modules/number/int';
 import { DISTRIBUTOR_MAX_VALUE } from '../../support/distributors';
 import {
@@ -257,20 +258,24 @@ testsFor(fakeNumberInt, {
         })
       ).toBe(Number.MAX_SAFE_INTEGER);
     });
+  },
 
+  manual: () => {
     it('should be able to return 0', () => {
-      const customFaker = new SimpleFaker({
+      const fakerCore = createFakerCore({
         randomizer: RANDOMIZER_MIN_VALUE,
       });
-      const actual = customFaker.number.int();
+      const actual = fakeNumberInt(fakerCore);
+
       expect(actual).toBe(0);
     });
 
     it('should be able to return MAX_SAFE_INTEGER', () => {
-      const customFaker = new SimpleFaker({
+      const fakerCore = createFakerCore({
         randomizer: RANDOMIZER_MAX_VALUE,
       });
-      const actual = customFaker.number.int();
+      const actual = fakeNumberInt(fakerCore);
+
       expect(actual).toBe(Number.MAX_SAFE_INTEGER);
     });
   },

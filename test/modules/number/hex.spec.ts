@@ -1,6 +1,6 @@
 import { isHexadecimal } from 'validator';
 import { expect, it } from 'vitest';
-import { FakerError } from '../../../src';
+import { FakerError } from '../../../src/errors/faker-error';
 import { fakeNumberHex } from '../../../src/modules/number/hex';
 import { testsFor } from '../../support/tests-for';
 
@@ -13,30 +13,30 @@ testsFor(fakeNumberHex, {
   },
   seeded: (fakerCore) => {
     it('generates single hex character when no additional argument was provided', () => {
-      const hex = fakeNumberHex(fakerCore);
+      const actual = fakeNumberHex(fakerCore);
 
-      expect(hex).toBeTypeOf('string');
-      expect(hex).toSatisfy(isHexadecimal);
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy(isHexadecimal);
 
-      expect(hex).toHaveLength(1);
+      expect(actual).toHaveLength(1);
     });
 
     it('generates a random hex string', () => {
-      const hex = fakeNumberHex(fakerCore, 5);
+      const actual = fakeNumberHex(fakerCore, 5);
 
-      expect(hex).toBeTypeOf('string');
-      expect(hex).toSatisfy(isHexadecimal);
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy(isHexadecimal);
     });
 
     it('generates a random hex in a specific range', () => {
-      const hex = fakeNumberHex(fakerCore, { min: 15, max: 255 });
+      const actual = fakeNumberHex(fakerCore, { min: 15, max: 255 });
 
-      expect(hex).toBeTypeOf('string');
-      expect(hex).toSatisfy(isHexadecimal);
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy(isHexadecimal);
 
-      const hexNum = Number.parseInt(hex, 16);
+      const hexNum = Number.parseInt(actual, 16);
       expect(hexNum).toBeLessThanOrEqual(255);
-      expect(hexNum).greaterThanOrEqual(15);
+      expect(hexNum).toBeGreaterThanOrEqual(15);
     });
 
     it('should throw when min > max', () => {
