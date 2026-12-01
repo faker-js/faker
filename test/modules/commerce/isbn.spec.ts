@@ -17,52 +17,58 @@ testsFor(fakeCommerceIsbn, {
   },
   seeded: (fakerCore) => {
     it('should return ISBN-13 with hyphen separators when not passing arguments', () => {
-      const isbn = fakeCommerceIsbn(fakerCore);
+      const actual = fakeCommerceIsbn(fakerCore);
 
-      expect(isbn).toBeTruthy();
-      expect(isbn).toBeTypeOf('string');
-      expect(isbn, 'The expected match should be ISBN-13 with hyphens').toMatch(
-        /^978-[01]-[\d-]{9}-\d$/
-      );
-      expect(isbn).toSatisfy((isbn: string) => isISBN(isbn, 13));
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(
+        actual,
+        'The expected match should be ISBN-13 with hyphens'
+      ).toMatch(/^978-[01]-[\d-]{9}-\d$/);
+      expect(actual).toSatisfy((isbn: string) => isISBN(isbn, 13));
     });
 
     it('should return ISBN-10 with hyphen separators when passing variant 10 as argument', () => {
-      const isbn = fakeCommerceIsbn(fakerCore, 10);
+      const actual = fakeCommerceIsbn(fakerCore, 10);
 
-      expect(isbn, 'The expected match should be ISBN-10 with hyphens').toMatch(
-        /^[01]-[\d-]{9}-[\dX]$/
-      );
-      expect(isbn).toSatisfy((isbn: string) => isISBN(isbn, 10));
+      expect(
+        actual,
+        'The expected match should be ISBN-10 with hyphens'
+      ).toMatch(/^[01]-[\d-]{9}-[\dX]$/);
+      expect(actual).toSatisfy((isbn: string) => isISBN(isbn, 10));
     });
 
     it('should return ISBN-13 with hyphen separators when passing variant 13 as argument', () => {
-      const isbn = fakeCommerceIsbn(fakerCore, 13);
+      const actual = fakeCommerceIsbn(fakerCore, 13);
 
-      expect(isbn, 'The expected match should be ISBN-13 with hyphens').toMatch(
-        /^978-[01]-[\d-]{9}-\d$/
-      );
-      expect(isbn).toSatisfy((isbn: string) => isISBN(isbn, 13));
+      expect(
+        actual,
+        'The expected match should be ISBN-13 with hyphens'
+      ).toMatch(/^978-[01]-[\d-]{9}-\d$/);
+      expect(actual).toSatisfy((isbn: string) => isISBN(isbn, 13));
     });
 
     it('should return ISBN-10 with space separators when passing variant 10 and space separators as argument', () => {
-      const isbn = fakeCommerceIsbn(fakerCore, { variant: 10, separator: ' ' });
+      const actual = fakeCommerceIsbn(fakerCore, {
+        variant: 10,
+        separator: ' ',
+      });
 
       expect(
-        isbn,
+        actual,
         'The expected match should be ISBN-10 with space separators'
       ).toMatch(/^[01] [\d ]{9} [\dX]$/);
-      expect(isbn).toSatisfy((isbn: string) => isISBN(isbn, 10));
+      expect(actual).toSatisfy((isbn: string) => isISBN(isbn, 10));
     });
 
     it('should return ISBN-13 with space separators when passing space separators as argument', () => {
-      const isbn = fakeCommerceIsbn(fakerCore, { separator: ' ' });
+      const actual = fakeCommerceIsbn(fakerCore, { separator: ' ' });
 
       expect(
-        isbn,
+        actual,
         'The expected match should be ISBN-13 with space separators'
       ).toMatch(/^978 [01] [\d ]{9} \d$/);
-      expect(isbn).toSatisfy((isbn: string) => isISBN(isbn, 13));
+      expect(actual).toSatisfy((isbn: string) => isISBN(isbn, 13));
     });
   },
 });

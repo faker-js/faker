@@ -10,8 +10,10 @@ testsFor(fakeCommerceDepartment, {
   },
   seeded: (fakerCore) => {
     it('should return random value from department array', () => {
-      const department = fakeCommerceDepartment(fakerCore);
-      expect(fakerCore.locale.commerce.department).toContain(department);
+      const actual = fakeCommerceDepartment(fakerCore);
+
+      expect(actual).toBeTypeOf('string');
+      expect(fakerCore.locale.commerce.department).toContain(actual);
     });
   },
 });

@@ -10,10 +10,12 @@ testsFor(fakeCommerceProductName, {
   },
   seeded: (fakerCore) => {
     it('should return random values from product arrays', () => {
-      const name = fakeCommerceProductName(fakerCore);
-      expect(name.split(' ').length).toBeGreaterThanOrEqual(3);
+      const actual = fakeCommerceProductName(fakerCore);
 
-      const parts = name.split(' ');
+      expect(actual).toBeTypeOf('string');
+      expect(actual.split(' ').length).toBeGreaterThanOrEqual(3);
+
+      const parts = actual.split(' ');
       expect(fakerCore.locale.commerce.product_name.adjective).toContain(
         parts[0]
       );
