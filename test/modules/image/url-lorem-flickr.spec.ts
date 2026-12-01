@@ -1,25 +1,7 @@
-import { expect, it } from 'vitest';
+import { it } from 'vitest';
 import { fakeImageUrlLoremFlickr } from '../../../src/modules/image/url-lorem-flickr';
 import { testsFor } from '../../support/tests-for';
-
-/**
- * Checks that the given address is a valid https address.
- *
- * An address is considered valid, if it:
- *
- * - is a string
- * - starts with https
- * - is a proper url
- *
- * There is a separate integretation test file for checking if the address is reachable.
- *
- * @param address The address to check.
- */
-function assertValidUrl(address: string): void {
-  expect(address).toBeTypeOf('string');
-  expect(address).toMatch(/^https:\/\//);
-  expect(() => new URL(address)).not.toThrow();
-}
+import { expectValidUrl } from './_image-test-utils';
 
 testsFor(fakeImageUrlLoremFlickr, {
   snapshots: (registry) => {
@@ -39,8 +21,8 @@ testsFor(fakeImageUrlLoremFlickr, {
     it('should return a random image url from LoremFlickr', () => {
       const actual = fakeImageUrlLoremFlickr(fakerCore);
 
-      assertValidUrl(actual);
-      expect(actual).toMatch(
+      expectValidUrl(
+        actual,
         /^https:\/\/loremflickr\.com\/\d+\/\d+\?lock=\d+$/
       );
     });
