@@ -1,23 +1,24 @@
 import { expect, it } from 'vitest';
-import { allLocales } from '../../../src';
-import en from '../../../src/locales/en';
+import { allLocales, base } from '../../../src/locales';
 import { fakeDateTimeZone } from '../../../src/modules/date/time-zone';
 import { testsFor } from '../../support/tests-for';
 
 testsFor(fakeDateTimeZone, {
-  fakerOptions: { locale: en },
+  fakerOptions: { locale: base },
   snapshots: (registry) => {
     registry.capture('noArgs');
   },
   seeded: (fakerCore) => {
     it('should return a random timezone', () => {
       const actual = fakeDateTimeZone(fakerCore);
+
       expect(fakerCore.locale.date.time_zone).toContain(actual);
     });
-
+  },
+  manual: () => {
     it('should have timezones in the base locale', () => {
-      expect(allLocales.base.date?.time_zone).toSatisfy(Array.isArray);
-      expect(allLocales.base.date?.time_zone?.length).toBeGreaterThan(0);
+      expect(base.date?.time_zone).toSatisfy(Array.isArray);
+      expect(base.date?.time_zone?.length).toBeGreaterThan(0);
     });
 
     it.each(Object.entries(allLocales).filter(([locale]) => locale !== 'base'))(

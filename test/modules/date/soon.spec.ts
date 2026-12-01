@@ -1,19 +1,13 @@
 import { expect, it } from 'vitest';
-import { FakerError, SimpleFaker } from '../../../src';
+import { createFakerCore } from '../../../src/core';
+import { FakerError } from '../../../src/errors/faker-error';
 import { fakeDateSoon } from '../../../src/modules/date/soon';
 import {
   RANDOMIZER_MAX_VALUE,
   RANDOMIZER_MIN_VALUE,
 } from '../../support/randomizers';
 import { testsFor } from '../../support/tests-for';
-
-const converterMap = [
-  (d: Date) => d,
-  (d: Date) => d.toISOString(),
-  (d: Date) => d.valueOf(),
-];
-
-const refDate = '2021-02-21T17:09:15.711Z';
+import { converterMap, refDate } from './_date-test-utils';
 
 testsFor(fakeDateSoon, {
   snapshots: (registry) => {
@@ -28,9 +22,9 @@ testsFor(fakeDateSoon, {
   },
   seeded: (fakerCore) => {
     it('should return a date N days into the future', () => {
-      const date = fakeDateSoon(fakerCore, { days: 30 });
+      const actual = fakeDateSoon(fakerCore, { days: 30 });
 
-      expect(date).greaterThanOrEqual(new Date());
+      expect(actual).greaterThanOrEqual(new Date());
     });
 
     it('should return a date between 20 and 40 days in the future', () => {
@@ -43,39 +37,13 @@ testsFor(fakeDateSoon, {
       const dayUntilMax = new Date(today);
       dayUntilMax.setDate(dayUntilMax.getDate() + daysUntilMax);
 
-      const date = fakeDateSoon(fakerCore, {
+      const actual = fakeDateSoon(fakerCore, {
         days: { min: daysUntilMin, max: daysUntilMax },
       });
 
-      expect(date).greaterThan(today);
-      expect(date).greaterThan(dayUntilMin);
-      expect(date).lessThanOrEqual(dayUntilMax);
-    });
-
-    it('should return a date between 20 and 40 days in the future (min)', () => {
-      const customFaker = new SimpleFaker({
-        randomizer: RANDOMIZER_MIN_VALUE,
-      });
-
-      const date = customFaker.date.soon({
-        days: { min: 20, max: 40 },
-        refDate: new Date(Date.UTC(2020, 2, 1)),
-      });
-
-      expect(date).toEqual(new Date(Date.UTC(2020, 2, 21, 0, 0, 1)));
-    });
-
-    it('should return a date between 20 and 40 days in the future (max)', () => {
-      const customFaker = new SimpleFaker({
-        randomizer: RANDOMIZER_MAX_VALUE,
-      });
-
-      const date = customFaker.date.soon({
-        days: { min: 20, max: 40 },
-        refDate: new Date(Date.UTC(2020, 2, 1)),
-      });
-
-      expect(date).toEqual(new Date(Date.UTC(2020, 3, 10)));
+      expect(actual).greaterThan(today);
+      expect(actual).greaterThan(dayUntilMin);
+      expect(actual).lessThanOrEqual(dayUntilMax);
     });
 
     it('should throw an error when days = 0', () => {
@@ -136,20 +104,56 @@ testsFor(fakeDateSoon, {
           refDate.getTime() + days * 24 * 60 * 60 * 1000
         );
 
-        const date = fakeDateSoon(fakerCore, {
+        const actual = fakeDateSoon(fakerCore, {
           days,
           refDate: converter(refDate),
         });
 
         expect(
-          date,
-          '`soon()` date should not be further ahead than `n` days ago'
+          actual,
+          '`soon()` date should not be further ahead than `n` days from now'
         ).lessThanOrEqual(upperBound);
         expect(
           refDate,
           '`soon()` date should not be behind the starting date reference'
-        ).lessThanOrEqual(date);
+        ).lessThanOrEqual(actual);
       }
     );
+
+    it.each(['invalid', Number.NaN, new Date(Number.NaN)] as const)(
+      'should reject invalid refDates %s',
+      (refDate) => {
+        expect(() => fakeDateSoon(fakerCore, { refDate })).toThrow(
+          new FakerError(`Invalid refDate date: ${refDate.toString()}`)
+        );
+      }
+    );
+  },
+  manual: () => {
+    it('should return a date between 20 and 40 days in the future (min)', () => {
+      const fakerCore = createFakerCore({
+        randomizer: RANDOMIZER_MIN_VALUE,
+      });
+
+      const actual = fakeDateSoon(fakerCore, {
+        days: { min: 20, max: 40 },
+        refDate: new Date(Date.UTC(2020, 2, 1)),
+      });
+
+      expect(actual).toEqual(new Date(Date.UTC(2020, 2, 21, 0, 0, 1)));
+    });
+
+    it('should return a date between 20 and 40 days in the future (max)', () => {
+      const fakerCore = createFakerCore({
+        randomizer: RANDOMIZER_MAX_VALUE,
+      });
+
+      const actual = fakeDateSoon(fakerCore, {
+        days: { min: 20, max: 40 },
+        refDate: new Date(Date.UTC(2020, 2, 1)),
+      });
+
+      expect(actual).toEqual(new Date(Date.UTC(2020, 3, 10)));
+    });
   },
 });

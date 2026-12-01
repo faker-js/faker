@@ -1,19 +1,13 @@
 import { expect, it } from 'vitest';
-import { FakerError, SimpleFaker } from '../../../src';
+import { createFakerCore } from '../../../src/core';
+import { FakerError } from '../../../src/errors/faker-error';
 import { fakeDateRecent } from '../../../src/modules/date/recent';
 import {
   RANDOMIZER_MAX_VALUE,
   RANDOMIZER_MIN_VALUE,
 } from '../../support/randomizers';
 import { testsFor } from '../../support/tests-for';
-
-const converterMap = [
-  (d: Date) => d,
-  (d: Date) => d.toISOString(),
-  (d: Date) => d.valueOf(),
-];
-
-const refDate = '2021-02-21T17:09:15.711Z';
+import { converterMap, refDate } from './_date-test-utils';
 
 testsFor(fakeDateRecent, {
   snapshots: (registry) => {
@@ -43,39 +37,13 @@ testsFor(fakeDateRecent, {
       const dayAgoMin = new Date(today);
       dayAgoMin.setDate(dayAgoMin.getDate() - daysAgoMin);
 
-      const date = fakeDateRecent(fakerCore, {
+      const actual = fakeDateRecent(fakerCore, {
         days: { min: daysAgoMin, max: daysAgoMax },
       });
 
-      expect(date).lessThan(today);
-      expect(date).lessThan(dayAgoMin);
-      expect(date).greaterThanOrEqual(dayAgoMax);
-    });
-
-    it('should return a date between 20 and 40 days in the past (min)', () => {
-      const customFaker = new SimpleFaker({
-        randomizer: RANDOMIZER_MAX_VALUE,
-      });
-
-      const date = customFaker.date.recent({
-        days: { min: 20, max: 40 },
-        refDate: new Date(Date.UTC(2020, 2, 1, 0, 0, 1)),
-      });
-
-      expect(date).toEqual(new Date(Date.UTC(2020, 1, 10)));
-    });
-
-    it('should return a date between 20 and 40 days in the past (max)', () => {
-      const customFaker = new SimpleFaker({
-        randomizer: RANDOMIZER_MIN_VALUE,
-      });
-
-      const date = customFaker.date.recent({
-        days: { min: 20, max: 40 },
-        refDate: new Date(Date.UTC(2020, 2, 1)),
-      });
-
-      expect(date).toEqual(new Date(Date.UTC(2020, 0, 21)));
+      expect(actual).lessThan(today);
+      expect(actual).lessThan(dayAgoMin);
+      expect(actual).greaterThanOrEqual(dayAgoMax);
     });
 
     it('should throw an error when days = 0', () => {
@@ -136,7 +104,7 @@ testsFor(fakeDateRecent, {
           refDate.getTime() - days * 24 * 60 * 60 * 1000
         );
 
-        const date = fakeDateRecent(fakerCore, {
+        const actual = fakeDateRecent(fakerCore, {
           days,
           refDate: converter(refDate),
         });
@@ -144,12 +112,48 @@ testsFor(fakeDateRecent, {
         expect(
           lowerBound,
           '`recent()` date should not be further back than `n` days ago'
-        ).lessThanOrEqual(date);
+        ).lessThanOrEqual(actual);
         expect(
-          date,
+          actual,
           '`recent()` date should not be ahead of the starting date reference'
         ).lessThanOrEqual(refDate);
       }
     );
+
+    it.each(['invalid', Number.NaN, new Date(Number.NaN)] as const)(
+      'should reject invalid refDates %s',
+      (refDate) => {
+        expect(() => fakeDateRecent(fakerCore, { refDate })).toThrow(
+          new FakerError(`Invalid refDate date: ${refDate.toString()}`)
+        );
+      }
+    );
+  },
+  manual: () => {
+    it('should return a date between 20 and 40 days in the past (min)', () => {
+      const fakerCore = createFakerCore({
+        randomizer: RANDOMIZER_MAX_VALUE,
+      });
+
+      const actual = fakeDateRecent(fakerCore, {
+        days: { min: 20, max: 40 },
+        refDate: new Date(Date.UTC(2020, 2, 1, 0, 0, 1)),
+      });
+
+      expect(actual).toEqual(new Date(Date.UTC(2020, 1, 10)));
+    });
+
+    it('should return a date between 20 and 40 days in the past (max)', () => {
+      const fakerCore = createFakerCore({
+        randomizer: RANDOMIZER_MIN_VALUE,
+      });
+
+      const actual = fakeDateRecent(fakerCore, {
+        days: { min: 20, max: 40 },
+        refDate: new Date(Date.UTC(2020, 2, 1)),
+      });
+
+      expect(actual).toEqual(new Date(Date.UTC(2020, 0, 21)));
+    });
   },
 });

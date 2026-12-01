@@ -1,19 +1,13 @@
 import { expect, it } from 'vitest';
-import { FakerError, SimpleFaker } from '../../../src';
+import { createFakerCore } from '../../../src/core';
+import { FakerError } from '../../../src/errors/faker-error';
 import { fakeDateFuture } from '../../../src/modules/date/future';
 import {
   RANDOMIZER_MAX_VALUE,
   RANDOMIZER_MIN_VALUE,
 } from '../../support/randomizers';
 import { testsFor } from '../../support/tests-for';
-
-const converterMap = [
-  (d: Date) => d,
-  (d: Date) => d.toISOString(),
-  (d: Date) => d.valueOf(),
-];
-
-const refDate = '2021-02-21T17:09:15.711Z';
+import { converterMap, refDate } from './_date-test-utils';
 
 testsFor(fakeDateFuture, {
   snapshots: (registry) => {
@@ -56,60 +50,6 @@ testsFor(fakeDateFuture, {
       expect(date).greaterThan(today);
       expect(date).greaterThan(yearUntilMin);
       expect(date).lessThanOrEqual(yearUntilMax);
-    });
-
-    it('should return a date between 20 and 40 years in the future (min)', () => {
-      const customFaker = new SimpleFaker({
-        randomizer: RANDOMIZER_MIN_VALUE,
-      });
-
-      const date = customFaker.date.future({
-        years: { min: 20, max: 40 },
-        refDate: new Date(Date.UTC(2020, 2, 1)),
-      });
-
-      expect(date).toEqual(new Date(Date.UTC(2040, 2, 1, 0, 0, 1)));
-    });
-
-    it('should return a date between 20 and 40 years in the future (max)', () => {
-      const customFaker = new SimpleFaker({
-        randomizer: RANDOMIZER_MAX_VALUE,
-      });
-
-      const date = customFaker.date.future({
-        years: { min: 20, max: 40 },
-        refDate: new Date(Date.UTC(2020, 2, 1)),
-      });
-
-      expect(date).toEqual(new Date(Date.UTC(2060, 2, 1)));
-    });
-
-    it('should return a date at least min years in the future when the refDate is a leap day', () => {
-      const customFaker = new SimpleFaker({
-        randomizer: RANDOMIZER_MIN_VALUE,
-      });
-
-      const date = customFaker.date.future({
-        years: { min: 1, max: 2 },
-        refDate: new Date(Date.UTC(2024, 1, 29, 12)),
-      });
-
-      // 2025-02-28 would be less than one year after 2024-02-29.
-      expect(date).toEqual(new Date(Date.UTC(2025, 2, 1, 12, 0, 1)));
-    });
-
-    it('should return a date at most max years in the future when the refDate is a leap day', () => {
-      const customFaker = new SimpleFaker({
-        randomizer: RANDOMIZER_MAX_VALUE,
-      });
-
-      const date = customFaker.date.future({
-        years: { min: 1, max: 2 },
-        refDate: new Date(Date.UTC(2024, 1, 29, 12)),
-      });
-
-      // 2026-03-01 would be more than two years after 2024-02-29.
-      expect(date).toEqual(new Date(Date.UTC(2026, 1, 28, 12)));
     });
 
     it('should throw an error when years = 0', () => {
@@ -178,5 +118,69 @@ testsFor(fakeDateFuture, {
         expect(date).lessThan(new Date());
       }
     );
+
+    it.each(['invalid', Number.NaN, new Date(Number.NaN)] as const)(
+      'should reject invalid refDates %s',
+      (refDate) => {
+        expect(() => fakeDateFuture(fakerCore, { refDate })).toThrow(
+          new FakerError(`Invalid refDate date: ${refDate.toString()}`)
+        );
+      }
+    );
+  },
+  manual: () => {
+    it('should return a date between 20 and 40 years in the future (min)', () => {
+      const fakerCore = createFakerCore({
+        randomizer: RANDOMIZER_MIN_VALUE,
+      });
+
+      const date = fakeDateFuture(fakerCore, {
+        years: { min: 20, max: 40 },
+        refDate: new Date(Date.UTC(2020, 2, 1)),
+      });
+
+      expect(date).toEqual(new Date(Date.UTC(2040, 2, 1, 0, 0, 1)));
+    });
+
+    it('should return a date between 20 and 40 years in the future (max)', () => {
+      const fakerCore = createFakerCore({
+        randomizer: RANDOMIZER_MAX_VALUE,
+      });
+
+      const date = fakeDateFuture(fakerCore, {
+        years: { min: 20, max: 40 },
+        refDate: new Date(Date.UTC(2020, 2, 1)),
+      });
+
+      expect(date).toEqual(new Date(Date.UTC(2060, 2, 1)));
+    });
+
+    it('should return a date at least min years in the future when the refDate is a leap day', () => {
+      const fakerCore = createFakerCore({
+        randomizer: RANDOMIZER_MIN_VALUE,
+      });
+
+      const date = fakeDateFuture(fakerCore, {
+        years: { min: 1, max: 2 },
+        refDate: new Date(Date.UTC(2024, 1, 29, 12)),
+      });
+
+      // 2025-02-28 would be less than one year after 2024-02-29.
+      expect(date).toEqual(new Date(Date.UTC(2025, 2, 1, 12, 0, 1)));
+    });
+
+    it('should return a date at most max years in the future when the refDate is a leap day', () => {
+      const fakerCore = createFakerCore({
+        randomizer: RANDOMIZER_MAX_VALUE,
+      });
+
+      const date = fakeDateFuture(fakerCore, {
+        years: { min: 1, max: 2 },
+        refDate: new Date(Date.UTC(2024, 1, 29, 12)),
+      });
+
+      // 2026-03-01 would be more than two years after 2024-02-29.
+      expect(date).toEqual(new Date(Date.UTC(2026, 1, 28, 12)));
+    });
   },
 });
