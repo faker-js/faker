@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { FakerError } from '../../../src';
+import { FakerError } from '../../../src/errors/faker-error';
 import { fakeNumberRomanNumeral } from '../../../src/modules/number/roman-numeral';
 import { testsFor } from '../../support/tests-for';
 
@@ -16,14 +16,16 @@ testsFor(fakeNumberRomanNumeral, {
   },
   seeded: (fakerCore) => {
     it('should generate a Roman numeral within default range', () => {
-      const roman = fakeNumberRomanNumeral(fakerCore);
-      expect(roman).toBeTypeOf('string');
-      expect(roman).toMatch(/^[IVXLCDM]+$/);
+      const actual = fakeNumberRomanNumeral(fakerCore);
+
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toMatch(/^[IVXLCDM]+$/);
     });
 
     it('should generate a Roman numeral with max value of 1000', () => {
-      const roman = fakeNumberRomanNumeral(fakerCore, 1000);
-      expect(roman).toMatch(/^[IVXLCDM]+$/);
+      const actual = fakeNumberRomanNumeral(fakerCore, 1000);
+
+      expect(actual).toMatch(/^[IVXLCDM]+$/);
     });
 
     it.each(
@@ -53,6 +55,7 @@ testsFor(fakeNumberRomanNumeral, {
           min: value,
           max: value,
         });
+
         expect(actual).toBe(expected);
       }
     );

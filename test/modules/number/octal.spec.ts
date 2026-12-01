@@ -1,6 +1,6 @@
 import { isOctal } from 'validator';
 import { expect, it } from 'vitest';
-import { FakerError } from '../../../src';
+import { FakerError } from '../../../src/errors/faker-error';
 import { fakeNumberOctal } from '../../../src/modules/number/octal';
 import { testsFor } from '../../support/tests-for';
 
@@ -13,33 +13,33 @@ testsFor(fakeNumberOctal, {
   },
   seeded: (fakerCore) => {
     it('generates single octal character when no additional argument was provided', () => {
-      const octal = fakeNumberOctal(fakerCore);
+      const actual = fakeNumberOctal(fakerCore);
 
-      expect(octal).toBeTypeOf('string');
-      expect(octal).toSatisfy(isOctal);
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy(isOctal);
 
-      expect(octal).toHaveLength(1);
+      expect(actual).toHaveLength(1);
     });
 
     it('generates a random octal string with a custom max value', () => {
-      const octal = fakeNumberOctal(fakerCore, 5);
+      const actual = fakeNumberOctal(fakerCore, 5);
 
-      expect(octal).toBeTypeOf('string');
-      expect(octal).toSatisfy(isOctal);
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy(isOctal);
 
-      const octalNum = Number.parseInt(octal, 8);
+      const octalNum = Number.parseInt(actual, 8);
       expect(octalNum).toBeLessThanOrEqual(5);
     });
 
     it('generates a random octal in a specific range', () => {
-      const octal = fakeNumberOctal(fakerCore, { min: 15, max: 255 });
+      const actual = fakeNumberOctal(fakerCore, { min: 15, max: 255 });
 
-      expect(octal).toBeTypeOf('string');
-      expect(octal).toSatisfy(isOctal);
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy(isOctal);
 
-      const octalNum = Number.parseInt(octal, 8);
+      const octalNum = Number.parseInt(actual, 8);
       expect(octalNum).toBeLessThanOrEqual(255);
-      expect(octalNum).greaterThanOrEqual(15);
+      expect(octalNum).toBeGreaterThanOrEqual(15);
     });
 
     it('should throw when min > max', () => {
