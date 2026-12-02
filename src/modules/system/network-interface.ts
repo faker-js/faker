@@ -56,7 +56,7 @@ export function fakeSystemNetworkInterface(
   } = options;
 
   let suffix: string;
-  let prefix = '';
+  let domain = '';
   switch (interfaceSchema) {
     case 'index': {
       suffix = fakeStringNumeric(fakerCore);
@@ -77,7 +77,7 @@ export function fakeSystemNetworkInterface(
     }
 
     case 'pci': {
-      prefix =
+      domain =
         fakeHelpersMaybe(fakerCore, () => `P${fakeStringNumeric(fakerCore)}`) ??
         '';
       suffix = `${fakeStringNumeric(fakerCore)}s${fakeStringNumeric(fakerCore)}${
@@ -88,5 +88,5 @@ export function fakeSystemNetworkInterface(
     }
   }
 
-  return `${prefix}${interfaceType}${commonInterfaceSchemas[interfaceSchema]}${suffix}`;
+  return `${interfaceType}${domain}${commonInterfaceSchemas[interfaceSchema]}${suffix}`;
 }
