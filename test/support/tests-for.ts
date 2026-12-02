@@ -141,6 +141,7 @@ export interface TestsForOptions<TFn extends SMFn> {
  *     it('returns a month from the locale data', () => {
  *       const actual = fakeDateMonth(fakerCore);
  *
+ *       expect(actual).toBeTypeOf('string');
  *       expect(fakerCore.locale.date.month.wide).toContain(actual);
  *     });
  *   },
