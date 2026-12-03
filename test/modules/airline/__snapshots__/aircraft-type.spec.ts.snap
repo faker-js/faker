@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeAirlineAircraftType > snapshots > seed 42 > noArgs 1`] = `"regional"`;
+
+exports[`fakeAirlineAircraftType > snapshots > seed 1211 > noArgs 1`] = `"widebody"`;
+
+exports[`fakeAirlineAircraftType > snapshots > seed 1337 > noArgs 1`] = `"narrowbody"`;
