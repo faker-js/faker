@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeAnimalInsect > snapshots > seed 42 > noArgs 1`] = `"Gouty oak gall"`;
+
+exports[`fakeAnimalInsect > snapshots > seed 1211 > noArgs 1`] = `"Western paper wasp"`;
+
+exports[`fakeAnimalInsect > snapshots > seed 1337 > noArgs 1`] = `"Erythrina gall wasp"`;

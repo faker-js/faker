@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeAnimalSnake > snapshots > seed 42 > noArgs 1`] = `"Grand Canyon rattlesnake"`;
+
+exports[`fakeAnimalSnake > snapshots > seed 1211 > noArgs 1`] = `"Urutu"`;
+
+exports[`fakeAnimalSnake > snapshots > seed 1337 > noArgs 1`] = `"Cuban wood snake"`;
