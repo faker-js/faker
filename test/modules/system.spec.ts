@@ -316,7 +316,7 @@ describe('system', () => {
             networkInterface,
             `generated network interface should be valid network interface.`
           ).toMatch(
-            /^(?:P\d)?(?:en|wl|ww)(?:o\d|s\d(?:f\d)?(?:d\d)?|x[a-f\d]{12}|p\ds\d(?:f\d)?(?:d\d)?)$/
+            /^(?:en|wl|ww)(?:o\d|s\d(?:f\d)?(?:d\d)?|x[a-f\d]{12}|(?:P\d)?p\ds\d(?:f\d)?(?:d\d)?)$/
           );
         });
 
@@ -329,7 +329,7 @@ describe('system', () => {
             networkInterface,
             `generated network interface should be valid network interface.`
           ).toMatch(
-            /^(?:P\d)?wl(?:o\d|s\d(?:f\d)?(?:d\d)?|x[a-f\d]{12}|p\ds\d(?:f\d)?(?:d\d)?)$/
+            /^wl(?:o\d|s\d(?:f\d)?(?:d\d)?|x[a-f\d]{12}|(?:P\d)?p\ds\d(?:f\d)?(?:d\d)?)$/
           );
         });
 
@@ -374,7 +374,7 @@ describe('system', () => {
           expect(
             networkInterface,
             `generated network interface should be valid network interface.`
-          ).toMatch(/^(?:P\d)?(?:en|wl|ww)p\ds\d(?:f\d)?(?:d\d)?$/);
+          ).toMatch(/^(?:en|wl|ww)(?:P\d)?p\ds\d(?:f\d)?(?:d\d)?$/);
         });
 
         it('should return a network interface with a given type and schema', () => {
