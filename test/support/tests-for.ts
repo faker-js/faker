@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { FakerCore, FakerOptions } from '../../src/core';
 import { createFakerCore } from '../../src/core';
-import { randomSeeds } from '../../src/internal/seed';
+import { randomSeed } from '../../src/internal/seed';
 import {
   collectExtraStackFrames,
   patchExtraStackFrames,
@@ -12,6 +12,17 @@ import {
 
 export const STATIC_SEEDS = [42, 1337, 1211];
 const NON_SEEDED_BASED_RUN = 5;
+
+/**
+ * Generates an array of random seeds.
+ *
+ * @internal
+ *
+ * @param count The number of random seeds to generate.
+ */
+export function randomSeeds(count: number): number[] {
+  return Array.from({ length: count }, () => randomSeed());
+}
 
 const RANDOM_SEEDS = randomSeeds(NON_SEEDED_BASED_RUN);
 
