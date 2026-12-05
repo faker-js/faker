@@ -1098,6 +1098,17 @@ describe('helpers', () => {
       });
 
       describe('mustache()', () => {
+        it('emits a deprecation warning', () => {
+          const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+          faker.helpers.mustache('', {});
+
+          expect(warnSpy).toHaveBeenCalledWith(
+            '[@faker-js/faker]: faker.helpers.mustache() is deprecated since v11.0 and will be removed in v12.0. Please use String.prototype.replaceAll() or the new resolver functions instead.'
+          );
+          warnSpy.mockRestore();
+        });
+
         it('returns empty string with no template input', () => {
           expect(faker.helpers.mustache(undefined, {})).toBe('');
         });
