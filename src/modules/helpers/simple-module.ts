@@ -275,6 +275,8 @@ export class SimpleHelpersModule extends ModuleBase {
    * }) // 'I found 57591 instances of "this word".'
    *
    * @since 2.0.1
+   *
+   * @deprecated Use `String.prototype.replaceAll()` or the new resolver functions instead.
    */
   mustache(
     text: string | undefined,
