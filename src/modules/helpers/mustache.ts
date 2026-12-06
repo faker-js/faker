@@ -18,9 +18,9 @@ import { deprecated } from '../../internal/deprecated';
  *
  * @since 11.0.0
  *
- * @experimental
- *
  * @deprecated Use `String.prototype.replaceAll()` or the new resolver functions instead.
+ *
+ * @experimental
  */
 export function fakeHelpersMustache(
   fakerCore: FakerCore,

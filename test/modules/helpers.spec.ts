@@ -1099,7 +1099,9 @@ describe('helpers', () => {
 
       describe('mustache()', () => {
         it('emits a deprecation warning', () => {
-          const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+          const warnSpy = vi
+            .spyOn(console, 'warn')
+            .mockImplementation(() => {});
 
           faker.helpers.mustache('', {});
 
