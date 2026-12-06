@@ -229,8 +229,19 @@ function resolveProperty(entrypoint: unknown, key: string): unknown {
       return resolveProperty(entrypoint, key);
     }
 
-    case 'object': {
-      return entrypoint?.[key as keyof typeof entrypoint];
+    case 'bigint':
+    case 'boolean':
+    case 'number':
+    case 'object':
+    case 'string': {
+      if (entrypoint == null) {
+        return undefined;
+      }
+
+      // This also resolves members of primitives, such as `length` or `toFixed`
+      const value: unknown = (entrypoint as Record<string, unknown>)[key];
+      // Methods are bound to their owner, so prototype methods such as `toISOString` keep their `this`
+      return typeof value === 'function' ? value.bind(entrypoint) : value;
     }
 
     default: {

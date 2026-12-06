@@ -131,6 +131,44 @@ describe('fakeEval()', () => {
     ).toContain(actual);
   });
 
+  it('supports properties of primitive results', () => {
+    const actual = fakeEval('string.alpha(10).length', faker);
+    expect(actual).toBe(10);
+  });
+
+  it('supports methods of primitive results after a function call', () => {
+    const actual = fakeEval('number.int(100).toFixed(2)', faker);
+    expect(actual).toBeTypeOf('string');
+    expect(actual).toMatch(/^\d{1,3}\.00$/);
+  });
+
+  it('supports methods of primitive results after a function reference', () => {
+    const actual = fakeEval('person.first_name.generic.toUpperCase', faker);
+    expect(actual).toBeTypeOf('string');
+    expect(
+      faker.definitions.person.first_name.generic?.map((name) =>
+        name.toUpperCase()
+      )
+    ).toContain(actual);
+  });
+
+  it('supports methods of object results', () => {
+    const actual = fakeEval('date.anytime.toISOString', faker);
+    expect(actual).toBeTypeOf('string');
+    expect(new Date(actual as string).toISOString()).toBe(actual);
+  });
+
+  it('supports methods of object results after a function call', () => {
+    const actual = fakeEval('date.anytime().getTime()', faker);
+    expect(actual).toBeTypeOf('number');
+  });
+
+  it('requires an existing member on primitive results', () => {
+    expect(() => fakeEval('string.alpha.foo', faker)).toThrow(
+      new FakerError("Cannot resolve expression 'string.alpha.foo'")
+    );
+  });
+
   it('requires a dot after a function call', () => {
     expect(() => fakeEval('airline.airline()iataCode', faker)).toThrow(
       new FakerError(
@@ -187,6 +225,8 @@ describe('fakeEval()', () => {
       'do.evil.constructor.constructor(globalThis.__fakerPwned = true)',
       'do.evil.constructor.constructor(globalThis.__fakerPwned = true)()',
       'string.constructor.constructor(globalThis.__fakerPwned = true)()',
+      'string.alpha.constructor.constructor(globalThis.__fakerPwned = true)()',
+      'date.anytime.constructor.constructor(globalThis.__fakerPwned = true)()',
     ];
 
     beforeEach(() => {
