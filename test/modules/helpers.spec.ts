@@ -1106,7 +1106,7 @@ describe('helpers', () => {
           faker.helpers.mustache('', {});
 
           expect(warnSpy).toHaveBeenCalledWith(
-            '[@faker-js/faker]: faker.helpers.mustache() is deprecated since v11.0 and will be removed in v12.0. Please use String.prototype.replaceAll() or the new resolver functions instead.'
+            '[@faker-js/faker]: faker.helpers.mustache() is deprecated since v11.0 and will be removed in v12.0. Please use String.prototype.replaceAll() instead.'
           );
           warnSpy.mockRestore();
         });

@@ -276,7 +276,7 @@ export class SimpleHelpersModule extends ModuleBase {
    *
    * @since 2.0.1
    *
-   * @deprecated Use `String.prototype.replaceAll()` or the new resolver functions instead.
+   * @deprecated Use `String.prototype.replaceAll()` instead.
    */
   mustache(
     text: string | undefined,

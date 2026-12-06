@@ -18,7 +18,7 @@ import { deprecated } from '../../internal/deprecated';
  *
  * @since 11.0.0
  *
- * @deprecated Use `String.prototype.replaceAll()` or the new resolver functions instead.
+ * @deprecated Use `String.prototype.replaceAll()` instead.
  *
  * @experimental
  */
@@ -29,7 +29,7 @@ export function fakeHelpersMustache(
 ): string {
   deprecated({
     deprecated: 'faker.helpers.mustache()',
-    proposed: 'String.prototype.replaceAll() or the new resolver functions',
+    proposed: 'String.prototype.replaceAll()',
     since: '11.0',
     until: '12.0',
   });
