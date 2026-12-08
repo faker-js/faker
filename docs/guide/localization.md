@@ -97,6 +97,7 @@ In this example there are 5 locales. Each of these is checked in order, and the 
 | [`it`](/locales/it.md)                     | Italian                        | `fakerIT`           |
 | [`ja`](/locales/ja.md)                     | Japanese                       | `fakerJA`           |
 | [`ka_GE`](/locales/ka_GE.md)               | Georgian (Georgia)             | `fakerKA_GE`        |
+| [`kk_KZ`](/locales/kk_KZ.md)               | Kazakh (Kazakhstan)            | `fakerKK_KZ`        |
 | [`ko`](/locales/ko.md)                     | Korean                         | `fakerKO`           |
 | [`ku_ckb`](/locales/ku_ckb.md)             | Kurdish (Sorani)               | `fakerKU_ckb`       |
 | [`ku_kmr_latin`](/locales/ku_kmr_latin.md) | Kurdish (Kurmanji, Latin)      | `fakerKU_kmr_latin` |

@@ -50,6 +50,7 @@ import is_IS from './is_IS';
 import it from './it';
 import ja from './ja';
 import ka_GE from './ka_GE';
+import kk_KZ from './kk_KZ';
 import ko from './ko';
 import ku_ckb from './ku_ckb';
 import ku_kmr_latin from './ku_kmr_latin';
@@ -129,6 +130,7 @@ export { default as is_IS } from './is_IS';
 export { default as it } from './it';
 export { default as ja } from './ja';
 export { default as ka_GE } from './ka_GE';
+export { default as kk_KZ } from './kk_KZ';
 export { default as ko } from './ko';
 export { default as ku_ckb } from './ku_ckb';
 export { default as ku_kmr_latin } from './ku_kmr_latin';
@@ -209,6 +211,7 @@ export const allLocales = {
   it,
   ja,
   ka_GE,
+  kk_KZ,
   ko,
   ku_ckb,
   ku_kmr_latin,
