@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFinanceCurrencyName > snapshots > seed 42 > noArgs 1`] = `"Indian Rupee"`;
+
+exports[`fakeFinanceCurrencyName > snapshots > seed 1211 > noArgs 1`] = `"CFA Franc BEAC"`;
+
+exports[`fakeFinanceCurrencyName > snapshots > seed 1337 > noArgs 1`] = `"Fiji Dollar"`;

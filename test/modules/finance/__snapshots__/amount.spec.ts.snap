@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFinanceAmount > snapshots > seed 42 > noArgs 1`] = `"374.54"`;
+
+exports[`fakeFinanceAmount > snapshots > seed 42 > with min and max option 1`] = `"24.98"`;
+
+exports[`fakeFinanceAmount > snapshots > seed 42 > with min option 1`] = `"380.79"`;
+
+exports[`fakeFinanceAmount > snapshots > seed 42 > with min, max and dec option 1`] = `"24.98160"`;
+
+exports[`fakeFinanceAmount > snapshots > seed 42 > with min, max, dec and symbol option 1`] = `"#24.98160"`;
+
+exports[`fakeFinanceAmount > snapshots > seed 42 > with min, max, dec, symbol and autoFormat option 1`] = `"#24.98160"`;
+
+exports[`fakeFinanceAmount > snapshots > seed 1211 > noArgs 1`] = `"928.52"`;
+
+exports[`fakeFinanceAmount > snapshots > seed 1211 > with min and max option 1`] = `"47.15"`;
+
+exports[`fakeFinanceAmount > snapshots > seed 1211 > with min option 1`] = `"929.24"`;
+
+exports[`fakeFinanceAmount > snapshots > seed 1211 > with min, max and dec option 1`] = `"47.14081"`;
+
+exports[`fakeFinanceAmount > snapshots > seed 1211 > with min, max, dec and symbol option 1`] = `"#47.14081"`;
+
+exports[`fakeFinanceAmount > snapshots > seed 1211 > with min, max, dec, symbol and autoFormat option 1`] = `"#47.14081"`;
+
+exports[`fakeFinanceAmount > snapshots > seed 1337 > noArgs 1`] = `"262.02"`;
+
+exports[`fakeFinanceAmount > snapshots > seed 1337 > with min and max option 1`] = `"20.48"`;
+
+exports[`fakeFinanceAmount > snapshots > seed 1337 > with min option 1`] = `"269.40"`;
+
+exports[`fakeFinanceAmount > snapshots > seed 1337 > with min, max and dec option 1`] = `"20.48098"`;
+
+exports[`fakeFinanceAmount > snapshots > seed 1337 > with min, max, dec and symbol option 1`] = `"#20.48098"`;
+
+exports[`fakeFinanceAmount > snapshots > seed 1337 > with min, max, dec, symbol and autoFormat option 1`] = `"#20.48098"`;

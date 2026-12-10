@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFinanceCreditCardIssuer > snapshots > seed 42 > noArgs 1`] = `"discover"`;
+
+exports[`fakeFinanceCreditCardIssuer > snapshots > seed 1211 > noArgs 1`] = `"visa"`;
+
+exports[`fakeFinanceCreditCardIssuer > snapshots > seed 1337 > noArgs 1`] = `"diners_club"`;
