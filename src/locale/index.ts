@@ -50,6 +50,7 @@ import { faker as fakerIS_IS } from './is_IS';
 import { faker as fakerIT } from './it';
 import { faker as fakerJA } from './ja';
 import { faker as fakerKA_GE } from './ka_GE';
+import { faker as fakerKK_KZ } from './kk_KZ';
 import { faker as fakerKO } from './ko';
 import { faker as fakerKU_ckb } from './ku_ckb';
 import { faker as fakerKU_kmr_latin } from './ku_kmr_latin';
@@ -129,6 +130,7 @@ export { faker as fakerIS_IS } from './is_IS';
 export { faker as fakerIT } from './it';
 export { faker as fakerJA } from './ja';
 export { faker as fakerKA_GE } from './ka_GE';
+export { faker as fakerKK_KZ } from './kk_KZ';
 export { faker as fakerKO } from './ko';
 export { faker as fakerKU_ckb } from './ku_ckb';
 export { faker as fakerKU_kmr_latin } from './ku_kmr_latin';
@@ -209,6 +211,7 @@ export const allFakers = {
   it: fakerIT,
   ja: fakerJA,
   ka_GE: fakerKA_GE,
+  kk_KZ: fakerKK_KZ,
   ko: fakerKO,
   ku_ckb: fakerKU_ckb,
   ku_kmr_latin: fakerKU_kmr_latin,
