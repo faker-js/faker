@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`company > CompanyModule public api 1`] = `
+[
+  "buzzAdjective",
+  "buzzNoun",
+  "buzzPhrase",
+  "buzzVerb",
+  "catchPhrase",
+  "catchPhraseAdjective",
+  "catchPhraseDescriptor",
+  "catchPhraseNoun",
+  "name",
+]
+`;
