@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeImageAvatar > snapshots > seed 42 > noArgs 1`] = `"https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/73.jpg"`;
+
+exports[`fakeImageAvatar > snapshots > seed 1211 > noArgs 1`] = `"https://avatars.githubusercontent.com/u/89347165"`;
+
+exports[`fakeImageAvatar > snapshots > seed 1337 > noArgs 1`] = `"https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/27.jpg"`;
