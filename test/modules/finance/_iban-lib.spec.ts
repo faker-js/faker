@@ -1,12 +1,11 @@
 import { isIBAN } from 'validator';
 import { describe, expect, it } from 'vitest';
-import { randomSeeds } from '../../../src/internal/seed';
 import { ibanLib } from '../../../src/modules/finance/_iban-lib';
 import {
   fakeFinanceIban,
   prettyPrintIban,
 } from '../../../src/modules/finance/iban';
-import { testsFor } from '../../support/tests-for';
+import { randomSeeds, testsFor } from '../../support/tests-for';
 
 testsFor(fakeFinanceIban, {
   seeds: randomSeeds(25),
