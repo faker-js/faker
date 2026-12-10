@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeLocationLatitude > snapshots > seed 42 > noArgs 1`] = `-22.5828`;
+
+exports[`fakeLocationLatitude > snapshots > seed 42 > with max and min option 1`] = `-2.5092`;
+
+exports[`fakeLocationLatitude > snapshots > seed 42 > with max option 1`] = `-52.546`;
+
+exports[`fakeLocationLatitude > snapshots > seed 42 > with max, min and precision option 1`] = `-2.5091976231`;
+
+exports[`fakeLocationLatitude > snapshots > seed 42 > with min option 1`] = `27.454`;
+
+exports[`fakeLocationLatitude > snapshots > seed 42 > with precision option 1`] = `-22.5827786075`;
+
+exports[`fakeLocationLatitude > snapshots > seed 1211 > noArgs 1`] = `77.1337`;
+
+exports[`fakeLocationLatitude > snapshots > seed 1211 > with max and min option 1`] = `8.5704`;
+
+exports[`fakeLocationLatitude > snapshots > seed 1211 > with max option 1`] = `2.8521`;
+
+exports[`fakeLocationLatitude > snapshots > seed 1211 > with max, min and precision option 1`] = `8.5704030781`;
+
+exports[`fakeLocationLatitude > snapshots > seed 1211 > with min option 1`] = `82.8521`;
+
+exports[`fakeLocationLatitude > snapshots > seed 1211 > with precision option 1`] = `77.1336277025`;
+
+exports[`fakeLocationLatitude > snapshots > seed 1337 > noArgs 1`] = `-42.8356`;
+
+exports[`fakeLocationLatitude > snapshots > seed 1337 > with max and min option 1`] = `-4.7595`;
+
+exports[`fakeLocationLatitude > snapshots > seed 1337 > with max option 1`] = `-63.7976`;
+
+exports[`fakeLocationLatitude > snapshots > seed 1337 > with max, min and precision option 1`] = `-4.7595064997`;
+
+exports[`fakeLocationLatitude > snapshots > seed 1337 > with min option 1`] = `16.2024`;
+
+exports[`fakeLocationLatitude > snapshots > seed 1337 > with precision option 1`] = `-42.8355584972`;
