@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`airline > AirlineModule public api 1`] = `
+[
+  "aircraftType",
+  "airline",
+  "airplane",
+  "airport",
+  "flightNumber",
+  "recordLocator",
+  "seat",
+]
+`;
