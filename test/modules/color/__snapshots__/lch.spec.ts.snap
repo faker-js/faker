@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeColorLch > snapshots > seed 42 > noArgs 1`] = `
+[
+  0.37454,
+  218.7,
+  263.5,
+]
+`;
+
+exports[`fakeColorLch > snapshots > seed 1211 > noArgs 1`] = `
+[
+  0.928521,
+  205.5,
+  81.2,
+]
+`;
+
+exports[`fakeColorLch > snapshots > seed 1337 > noArgs 1`] = `
+[
+  0.262024,
+  36.5,
+  100.1,
+]
+`;

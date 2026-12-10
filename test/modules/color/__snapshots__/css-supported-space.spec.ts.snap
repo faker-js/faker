@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeColorCssSupportedSpace > snapshots > seed 42 > noArgs 1`] = `"display-p3"`;
+
+exports[`fakeColorCssSupportedSpace > snapshots > seed 1211 > noArgs 1`] = `"prophoto-rgb"`;
+
+exports[`fakeColorCssSupportedSpace > snapshots > seed 1337 > noArgs 1`] = `"display-p3"`;
