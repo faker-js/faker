@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeNumberHex > snapshots > seed 42 > noArgs 1`] = `"5"`;
+
+exports[`fakeNumberHex > snapshots > seed 42 > with options 1`] = `"4"`;
+
+exports[`fakeNumberHex > snapshots > seed 42 > with value 1`] = `"0"`;
+
+exports[`fakeNumberHex > snapshots > seed 1211 > noArgs 1`] = `"e"`;
+
+exports[`fakeNumberHex > snapshots > seed 1211 > with options 1`] = `"a"`;
+
+exports[`fakeNumberHex > snapshots > seed 1211 > with value 1`] = `"1"`;
+
+exports[`fakeNumberHex > snapshots > seed 1337 > noArgs 1`] = `"4"`;
+
+exports[`fakeNumberHex > snapshots > seed 1337 > with options 1`] = `"2"`;
+
+exports[`fakeNumberHex > snapshots > seed 1337 > with value 1`] = `"0"`;
