@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeWordWords > snapshots > seed 42 > noArgs 1`] = `"unnaturally dreamily"`;
+
+exports[`fakeWordWords > snapshots > seed 42 > with count = 4 1`] = `"bleakly custody gee psst"`;
+
+exports[`fakeWordWords > snapshots > seed 42 > with options.count 1`] = `"bleakly custody gee psst"`;
+
+exports[`fakeWordWords > snapshots > seed 42 > with options.count range 1`] = `"unnaturally dreamily chapel mozzarella through amendment dependable brilliant indeed whenever after happily relieve although atop upon provided skyline brr"`;
+
+exports[`fakeWordWords > snapshots > seed 1211 > noArgs 1`] = `"happy unnaturally phew"`;
+
+exports[`fakeWordWords > snapshots > seed 1211 > with count = 4 1`] = `"sneaky jam-packed willow gracefully"`;
+
+exports[`fakeWordWords > snapshots > seed 1211 > with options.count 1`] = `"sneaky jam-packed willow gracefully"`;
+
+exports[`fakeWordWords > snapshots > seed 1211 > with options.count range 1`] = `"happy unnaturally phew sedately converse horn consistency pinion so elderly when thorn object muted via mythology compassionate crushing fairly parched"`;
+
+exports[`fakeWordWords > snapshots > seed 1337 > noArgs 1`] = `"wallaby"`;
+
+exports[`fakeWordWords > snapshots > seed 1337 > with count = 4 1`] = `"how yet smooth councilman"`;
+
+exports[`fakeWordWords > snapshots > seed 1337 > with options.count 1`] = `"how yet smooth councilman"`;
+
+exports[`fakeWordWords > snapshots > seed 1337 > with options.count range 1`] = `"wallaby drat deserted into aggravating yuck vol busily ouch inasmuch haze scientific everlasting or gee harmful phew now"`;
