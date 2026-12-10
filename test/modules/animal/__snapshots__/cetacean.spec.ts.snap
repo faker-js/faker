@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeAnimalCetacean > snapshots > seed 42 > noArgs 1`] = `"Fraser’s Dolphin"`;
+
+exports[`fakeAnimalCetacean > snapshots > seed 1211 > noArgs 1`] = `"Spinner Dolphin"`;
+
+exports[`fakeAnimalCetacean > snapshots > seed 1337 > noArgs 1`] = `"Clymene Dolphin"`;
