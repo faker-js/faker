@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeSystemFileType > snapshots > seed 42 > noArgs 1`] = `"font"`;
+
+exports[`fakeSystemFileType > snapshots > seed 1211 > noArgs 1`] = `"video"`;
+
+exports[`fakeSystemFileType > snapshots > seed 1337 > noArgs 1`] = `"audio"`;
