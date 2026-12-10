@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeBookSeries > snapshots > seed 42 > noArgs 1`] = `"Sherlock Holmes"`;
+
+exports[`fakeBookSeries > snapshots > seed 1211 > noArgs 1`] = `"Thursday Next Series"`;
+
+exports[`fakeBookSeries > snapshots > seed 1337 > noArgs 1`] = `"Jane Austen Murder Mysteries"`;
