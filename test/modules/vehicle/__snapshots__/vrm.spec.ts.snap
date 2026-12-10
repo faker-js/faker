@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeVehicleVrm > snapshots > seed 42 > noArgs 1`] = `"JY75EEB"`;
+
+exports[`fakeVehicleVrm > snapshots > seed 1211 > noArgs 1`] = `"YX29RRT"`;
+
+exports[`fakeVehicleVrm > snapshots > seed 1337 > noArgs 1`] = `"GE24ING"`;
