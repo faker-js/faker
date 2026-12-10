@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeStringFromCharacters > snapshots > seed 42 > with string characters 1`] = `"o"`;
+
+exports[`fakeStringFromCharacters > snapshots > seed 42 > with string characters and length 1`] = `"orabf"`;
+
+exports[`fakeStringFromCharacters > snapshots > seed 42 > with string characters and length range 1`] = `"rabfffrbafraoo"`;
+
+exports[`fakeStringFromCharacters > snapshots > seed 42 > with string[] characters 1`] = `"o"`;
+
+exports[`fakeStringFromCharacters > snapshots > seed 42 > with string[] characters and length 1`] = `"orabf"`;
+
+exports[`fakeStringFromCharacters > snapshots > seed 42 > with string[] characters and length range 1`] = `"rabfffrbafraoo"`;
+
+exports[`fakeStringFromCharacters > snapshots > seed 1211 > with string characters 1`] = `"r"`;
+
+exports[`fakeStringFromCharacters > snapshots > seed 1211 > with string characters and length 1`] = `"rrora"`;
+
+exports[`fakeStringFromCharacters > snapshots > seed 1211 > with string characters and length range 1`] = `"roraaaoaaabaorroboor"`;
+
+exports[`fakeStringFromCharacters > snapshots > seed 1211 > with string[] characters 1`] = `"r"`;
+
+exports[`fakeStringFromCharacters > snapshots > seed 1211 > with string[] characters and length 1`] = `"rrora"`;
+
+exports[`fakeStringFromCharacters > snapshots > seed 1211 > with string[] characters and length range 1`] = `"roraaaoaaabaorroboor"`;
+
+exports[`fakeStringFromCharacters > snapshots > seed 1337 > with string characters 1`] = `"o"`;
+
+exports[`fakeStringFromCharacters > snapshots > seed 1337 > with string characters and length 1`] = `"ofooo"`;
+
+exports[`fakeStringFromCharacters > snapshots > seed 1337 > with string characters and length range 1`] = `"foooborafobf"`;
+
+exports[`fakeStringFromCharacters > snapshots > seed 1337 > with string[] characters 1`] = `"o"`;
+
+exports[`fakeStringFromCharacters > snapshots > seed 1337 > with string[] characters and length 1`] = `"ofooo"`;
+
+exports[`fakeStringFromCharacters > snapshots > seed 1337 > with string[] characters and length range 1`] = `"foooborafobf"`;

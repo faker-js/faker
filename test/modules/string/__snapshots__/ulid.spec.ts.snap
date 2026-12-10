@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeStringUlid > snapshots > seed 42 > with Date refDate 1`] = `"01EZ2S259ZBYQK441VKP0ZT655"`;
+
+exports[`fakeStringUlid > snapshots > seed 42 > with number refDate 1`] = `"01EZ2S259ZBYQK441VKP0ZT655"`;
+
+exports[`fakeStringUlid > snapshots > seed 42 > with string refDate 1`] = `"01EZ2S259ZBYQK441VKP0ZT655"`;
+
+exports[`fakeStringUlid > snapshots > seed 1211 > with Date refDate 1`] = `"01EZ2S259ZXW7ZNNRBPTRMTDVV"`;
+
+exports[`fakeStringUlid > snapshots > seed 1211 > with number refDate 1`] = `"01EZ2S259ZXW7ZNNRBPTRMTDVV"`;
+
+exports[`fakeStringUlid > snapshots > seed 1211 > with string refDate 1`] = `"01EZ2S259ZXW7ZNNRBPTRMTDVV"`;
+
+exports[`fakeStringUlid > snapshots > seed 1337 > with Date refDate 1`] = `"01EZ2S259Z858EAG8ZQ3CM4ZES"`;
+
+exports[`fakeStringUlid > snapshots > seed 1337 > with number refDate 1`] = `"01EZ2S259Z858EAG8ZQ3CM4ZES"`;
+
+exports[`fakeStringUlid > snapshots > seed 1337 > with string refDate 1`] = `"01EZ2S259Z858EAG8ZQ3CM4ZES"`;
