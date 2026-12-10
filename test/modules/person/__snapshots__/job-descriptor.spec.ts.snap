@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakePersonJobDescriptor > snapshots > seed 42 > noArgs 1`] = `"National"`;
+
+exports[`fakePersonJobDescriptor > snapshots > seed 1211 > noArgs 1`] = `"Chief"`;
+
+exports[`fakePersonJobDescriptor > snapshots > seed 1337 > noArgs 1`] = `"Future"`;
