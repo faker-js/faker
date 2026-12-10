@@ -1,0 +1,49 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHelpersUniqueArray > snapshots > seed 42 > with array 1`] = `
+[
+  "l",
+  "e",
+  "r",
+]
+`;
+
+exports[`fakeHelpersUniqueArray > snapshots > seed 42 > with generator function 1`] = `
+[
+  "CyeX//&qXb",
+  ""{n412=QI<",
+  "Y-<CKj3PX%",
+]
+`;
+
+exports[`fakeHelpersUniqueArray > snapshots > seed 1211 > with array 1`] = `
+[
+  "r",
+  "H",
+  " ",
+]
+`;
+
+exports[`fakeHelpersUniqueArray > snapshots > seed 1211 > with generator function 1`] = `
+[
+  "wt5}_\`hAal",
+  "h]nIqp5W3C",
+  "|hExR{5<bQ",
+]
+`;
+
+exports[`fakeHelpersUniqueArray > snapshots > seed 1337 > with array 1`] = `
+[
+  "o",
+  " ",
+  "H",
+]
+`;
+
+exports[`fakeHelpersUniqueArray > snapshots > seed 1337 > with generator function 1`] = `
+[
+  "9/:K>Q9{e+",
+  "D[,|JjjBGW",
+  "g2;_O1G3Rn",
+]
+`;
