@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeInternetUrl > snapshots > seed 42 > noArgs 1`] = `"https://weird-rawhide.name/"`;
+
+exports[`fakeInternetUrl > snapshots > seed 42 > with slash appended 1`] = `"https://hospitable-unit.net/"`;
+
+exports[`fakeInternetUrl > snapshots > seed 42 > without slash appended and with http protocol 1`] = `"http://hospitable-unit.net"`;
+
+exports[`fakeInternetUrl > snapshots > seed 1211 > noArgs 1`] = `"https://unknown-decongestant.org"`;
+
+exports[`fakeInternetUrl > snapshots > seed 1211 > with slash appended 1`] = `"https://velvety-tarragon.com/"`;
+
+exports[`fakeInternetUrl > snapshots > seed 1211 > without slash appended and with http protocol 1`] = `"http://velvety-tarragon.com"`;
+
+exports[`fakeInternetUrl > snapshots > seed 1337 > noArgs 1`] = `"https://cumbersome-duster.info/"`;
+
+exports[`fakeInternetUrl > snapshots > seed 1337 > with slash appended 1`] = `"https://fatal-co-producer.com/"`;
+
+exports[`fakeInternetUrl > snapshots > seed 1337 > without slash appended and with http protocol 1`] = `"http://fatal-co-producer.com"`;

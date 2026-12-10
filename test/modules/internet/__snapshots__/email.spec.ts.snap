@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeInternetEmail > snapshots > seed 42 > noArgs 1`] = `"Kevin60@hotmail.com"`;
+
+exports[`fakeInternetEmail > snapshots > seed 42 > with all options 1`] = `"Jane.Doe@fakerjs.dev"`;
+
+exports[`fakeInternetEmail > snapshots > seed 42 > with allowSpecialCharacters option 1`] = `"Kevin60@hotmail.com"`;
+
+exports[`fakeInternetEmail > snapshots > seed 42 > with firstName option 1`] = `"Jane.Mitchell15@hotmail.com"`;
+
+exports[`fakeInternetEmail > snapshots > seed 42 > with lastName option 1`] = `"Kevin.Doe15@hotmail.com"`;
+
+exports[`fakeInternetEmail > snapshots > seed 42 > with provider option 1`] = `"Nikita.Cormier@fakerjs.dev"`;
+
+exports[`fakeInternetEmail > snapshots > seed 1211 > noArgs 1`] = `"Zakary69@yahoo.com"`;
+
+exports[`fakeInternetEmail > snapshots > seed 1211 > with all options 1`] = `"Jane_Doe89@fakerjs.dev"`;
+
+exports[`fakeInternetEmail > snapshots > seed 1211 > with allowSpecialCharacters option 1`] = `"Zakary69@yahoo.com"`;
+
+exports[`fakeInternetEmail > snapshots > seed 1211 > with firstName option 1`] = `"Jane68@yahoo.com"`;
+
+exports[`fakeInternetEmail > snapshots > seed 1211 > with lastName option 1`] = `"Zakary_Doe@yahoo.com"`;
+
+exports[`fakeInternetEmail > snapshots > seed 1211 > with provider option 1`] = `"Dallas35@fakerjs.dev"`;
+
+exports[`fakeInternetEmail > snapshots > seed 1337 > noArgs 1`] = `"Jennie_Gerhold73@gmail.com"`;
+
+exports[`fakeInternetEmail > snapshots > seed 1337 > with all options 1`] = `"Jane.Doe15@fakerjs.dev"`;
+
+exports[`fakeInternetEmail > snapshots > seed 1337 > with allowSpecialCharacters option 1`] = `"Jennie?Gerhold73@gmail.com"`;
+
+exports[`fakeInternetEmail > snapshots > seed 1337 > with firstName option 1`] = `"Jane.Klocko51@gmail.com"`;
+
+exports[`fakeInternetEmail > snapshots > seed 1337 > with lastName option 1`] = `"Jennie.Doe51@gmail.com"`;
+
+exports[`fakeInternetEmail > snapshots > seed 1337 > with provider option 1`] = `"Elda97@fakerjs.dev"`;
