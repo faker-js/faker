@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`git > GitModule public api 1`] = `
+[
+  "branch",
+  "commitDate",
+  "commitEntry",
+  "commitMessage",
+  "commitSha",
+]
+`;
