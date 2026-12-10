@@ -1,0 +1,160 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeDateBetweens > snapshots > seed 42 > with Date dates 1`] = `
+[
+  2021-03-15T19:30:57.115Z,
+  2021-04-05T21:40:57.332Z,
+  2021-04-18T19:23:52.947Z,
+]
+`;
+
+exports[`fakeDateBetweens > snapshots > seed 42 > with Date dates and count 1`] = `
+[
+  2021-03-02T22:04:55.366Z,
+  2021-03-15T19:30:57.115Z,
+  2021-03-29T00:52:30.236Z,
+  2021-04-05T21:40:57.332Z,
+  2021-04-18T19:23:52.947Z,
+]
+`;
+
+exports[`fakeDateBetweens > snapshots > seed 42 > with Date dates and count range 1`] = `
+[
+  2021-03-02T22:04:55.366Z,
+  2021-03-29T00:52:30.236Z,
+  2021-04-05T21:40:57.332Z,
+  2021-04-18T19:23:52.947Z,
+]
+`;
+
+exports[`fakeDateBetweens > snapshots > seed 42 > with mixed dates 1`] = `
+[
+  2021-03-15T19:30:57.115Z,
+  2021-04-05T21:40:57.332Z,
+  2021-04-18T19:23:52.947Z,
+]
+`;
+
+exports[`fakeDateBetweens > snapshots > seed 42 > with string dates 1`] = `
+[
+  2021-03-15T19:30:57.115Z,
+  2021-04-05T21:40:57.332Z,
+  2021-04-18T19:23:52.947Z,
+]
+`;
+
+exports[`fakeDateBetweens > snapshots > seed 42 > with string dates and count 1`] = `
+[
+  2021-03-02T22:04:55.366Z,
+  2021-03-15T19:30:57.115Z,
+  2021-03-29T00:52:30.236Z,
+  2021-04-05T21:40:57.332Z,
+  2021-04-18T19:23:52.947Z,
+]
+`;
+
+exports[`fakeDateBetweens > snapshots > seed 1211 > with Date dates 1`] = `
+[
+  2021-03-07T00:34:12.745Z,
+  2021-04-15T10:20:25.794Z,
+  2021-04-17T11:58:13.327Z,
+]
+`;
+
+exports[`fakeDateBetweens > snapshots > seed 1211 > with Date dates and count 1`] = `
+[
+  2021-03-07T00:34:12.745Z,
+  2021-04-02T08:42:57.721Z,
+  2021-04-15T10:20:25.794Z,
+  2021-04-17T11:58:13.327Z,
+  2021-04-21T13:18:14.822Z,
+]
+`;
+
+exports[`fakeDateBetweens > snapshots > seed 1211 > with Date dates and count range 1`] = `
+[
+  2021-03-07T00:34:12.745Z,
+  2021-04-02T08:42:57.721Z,
+  2021-04-03T02:52:39.944Z,
+  2021-04-15T10:20:25.794Z,
+  2021-04-21T13:18:14.822Z,
+]
+`;
+
+exports[`fakeDateBetweens > snapshots > seed 1211 > with mixed dates 1`] = `
+[
+  2021-03-07T00:34:12.745Z,
+  2021-04-15T10:20:25.794Z,
+  2021-04-17T11:58:13.327Z,
+]
+`;
+
+exports[`fakeDateBetweens > snapshots > seed 1211 > with string dates 1`] = `
+[
+  2021-03-07T00:34:12.745Z,
+  2021-04-15T10:20:25.794Z,
+  2021-04-17T11:58:13.327Z,
+]
+`;
+
+exports[`fakeDateBetweens > snapshots > seed 1211 > with string dates and count 1`] = `
+[
+  2021-03-07T00:34:12.745Z,
+  2021-04-02T08:42:57.721Z,
+  2021-04-15T10:20:25.794Z,
+  2021-04-17T11:58:13.327Z,
+  2021-04-21T13:18:14.822Z,
+]
+`;
+
+exports[`fakeDateBetweens > snapshots > seed 1337 > with Date dates 1`] = `
+[
+  2021-03-03T01:51:22.487Z,
+  2021-03-09T04:11:24.661Z,
+  2021-03-10T02:59:27.388Z,
+]
+`;
+
+exports[`fakeDateBetweens > snapshots > seed 1337 > with Date dates and count 1`] = `
+[
+  2021-03-03T01:51:22.487Z,
+  2021-03-09T04:11:24.661Z,
+  2021-03-10T02:59:27.388Z,
+  2021-03-12T15:42:07.228Z,
+  2021-03-20T19:33:45.512Z,
+]
+`;
+
+exports[`fakeDateBetweens > snapshots > seed 1337 > with Date dates and count range 1`] = `
+[
+  2021-03-03T01:51:22.487Z,
+  2021-03-10T02:59:27.388Z,
+  2021-03-20T19:33:45.512Z,
+]
+`;
+
+exports[`fakeDateBetweens > snapshots > seed 1337 > with mixed dates 1`] = `
+[
+  2021-03-03T01:51:22.487Z,
+  2021-03-09T04:11:24.661Z,
+  2021-03-10T02:59:27.388Z,
+]
+`;
+
+exports[`fakeDateBetweens > snapshots > seed 1337 > with string dates 1`] = `
+[
+  2021-03-03T01:51:22.487Z,
+  2021-03-09T04:11:24.661Z,
+  2021-03-10T02:59:27.388Z,
+]
+`;
+
+exports[`fakeDateBetweens > snapshots > seed 1337 > with string dates and count 1`] = `
+[
+  2021-03-03T01:51:22.487Z,
+  2021-03-09T04:11:24.661Z,
+  2021-03-10T02:59:27.388Z,
+  2021-03-12T15:42:07.228Z,
+  2021-03-20T19:33:45.512Z,
+]
+`;
