@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakePhoneImei > snapshots > seed 42 > noArgs 1`] = `"39-751108-670982-8"`;
+
+exports[`fakePhoneImei > snapshots > seed 1211 > noArgs 1`] = `"98-296673-687684-2"`;
+
+exports[`fakePhoneImei > snapshots > seed 1337 > noArgs 1`] = `"21-243529-713619-6"`;
