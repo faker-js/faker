@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeDatatypeBoolean > snapshots > seed 42 > noArgs 1`] = `true`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 42 > noArgs 2`] = `false`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 42 > noArgs 3`] = `false`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 42 > noArgs 4`] = `false`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 42 > noArgs 5`] = `true`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 42 > with probability 1`] = `true`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 42 > with probability option 1`] = `false`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 1211 > noArgs 1`] = `false`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 1211 > noArgs 2`] = `false`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 1211 > noArgs 3`] = `true`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 1211 > noArgs 4`] = `false`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 1211 > noArgs 5`] = `false`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 1211 > with probability 1`] = `false`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 1211 > with probability option 1`] = `false`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 1337 > noArgs 1`] = `true`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 1337 > noArgs 2`] = `true`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 1337 > noArgs 3`] = `true`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 1337 > noArgs 4`] = `true`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 1337 > noArgs 5`] = `true`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 1337 > with probability 1`] = `true`;
+
+exports[`fakeDatatypeBoolean > snapshots > seed 1337 > with probability option 1`] = `false`;
