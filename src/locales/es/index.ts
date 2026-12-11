@@ -12,6 +12,7 @@ import location from './location';
 import metadata from './metadata';
 import person from './person';
 import phone_number from './phone_number';
+import vehicle from './vehicle';
 
 /**
  * The locale data for the `es` locale.
@@ -29,6 +30,7 @@ const es: LocaleDefinition = {
   metadata,
   person,
   phone_number,
+  vehicle,
 };
 
 export default es;

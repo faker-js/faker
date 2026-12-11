@@ -8,6 +8,7 @@ import fuel from './fuel';
 import manufacturer from './manufacturer';
 import model from './model';
 import type_ from './type';
+import vrm_pattern from './vrm_pattern';
 
 const vehicle: VehicleDefinition = {
   bicycle_type,
@@ -15,6 +16,7 @@ const vehicle: VehicleDefinition = {
   manufacturer,
   model,
   type: type_,
+  vrm_pattern,
 };
 
 export default vehicle;

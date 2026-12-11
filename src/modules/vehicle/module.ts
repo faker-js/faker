@@ -109,10 +109,14 @@ export class VehicleModule extends ModuleBase {
   }
 
   /**
-   * Returns a vehicle registration number (Vehicle Registration Mark - VRM)
+   * Returns a vehicle registration number (Vehicle Registration Mark - VRM), also known as a license plate or registration code.
+   *
+   * The format varies by locale (defaulting to the UK format in `en`).
+   * Use a country-specific locale such as `fakerFR`, `fakerDE`, or `fakerEN_US` to generate registration numbers in that region's format.
    *
    * @example
    * faker.vehicle.vrm() // 'MF56UPA'
+   * fakerFR.vehicle.vrm() // 'JY-751-DB'
    *
    * @since 5.4.0
    */

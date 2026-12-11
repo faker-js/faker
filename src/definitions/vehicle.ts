@@ -28,4 +28,9 @@ export type VehicleDefinition = LocaleEntry<{
    * Some types of vehicles (e.g. `Minivan`).
    */
   type: string[];
+
+  /**
+   * Patterns used to generate vehicle registration numbers (Vehicle Registration Marks - VRM).
+   */
+  vrm_pattern: string[];
 }>;
