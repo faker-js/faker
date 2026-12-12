@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeAnimalDog > snapshots > seed 42 > noArgs 1`] = `"Garafian Shepherd"`;
+
+exports[`fakeAnimalDog > snapshots > seed 1211 > noArgs 1`] = `"Tibetan Terrier"`;
+
+exports[`fakeAnimalDog > snapshots > seed 1337 > noArgs 1`] = `"Chortai"`;
