@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFinanceLitecoinAddress > snapshots > seed 42 > noArgs 1`] = `"3JAaa4SAH2YQdbbiwrhB9hnsMcvA"`;
+
+exports[`fakeFinanceLitecoinAddress > snapshots > seed 1211 > noArgs 1`] = `"3eZEFLmGPLEQrSRdAcnZLoWwYeiHwmRog"`;
+
+exports[`fakeFinanceLitecoinAddress > snapshots > seed 1337 > noArgs 1`] = `"LhsjwgYJ7oC8ZrMNmqzLbhEubpcw"`;

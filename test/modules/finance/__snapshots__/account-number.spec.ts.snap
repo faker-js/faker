@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFinanceAccountNumber > snapshots > seed 42 > noArgs 1`] = `"39751108"`;
+
+exports[`fakeFinanceAccountNumber > snapshots > seed 42 > with length 1`] = `"3975110867"`;
+
+exports[`fakeFinanceAccountNumber > snapshots > seed 42 > with length option 1`] = `"3975110867"`;
+
+exports[`fakeFinanceAccountNumber > snapshots > seed 1211 > noArgs 1`] = `"98296673"`;
+
+exports[`fakeFinanceAccountNumber > snapshots > seed 1211 > with length 1`] = `"9829667368"`;
+
+exports[`fakeFinanceAccountNumber > snapshots > seed 1211 > with length option 1`] = `"9829667368"`;
+
+exports[`fakeFinanceAccountNumber > snapshots > seed 1337 > noArgs 1`] = `"21243529"`;
+
+exports[`fakeFinanceAccountNumber > snapshots > seed 1337 > with length 1`] = `"2124352971"`;
+
+exports[`fakeFinanceAccountNumber > snapshots > seed 1337 > with length option 1`] = `"2124352971"`;

@@ -1,0 +1,27 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`finance > FinanceModule public api 1`] = `
+[
+  "accountName",
+  "accountNumber",
+  "amount",
+  "bic",
+  "bitcoinAddress",
+  "creditCardCVV",
+  "creditCardIssuer",
+  "creditCardNumber",
+  "currency",
+  "currencyCode",
+  "currencyName",
+  "currencyNumericCode",
+  "currencySymbol",
+  "ethereumAddress",
+  "iban",
+  "litecoinAddress",
+  "pin",
+  "routingNumber",
+  "transactionDescription",
+  "transactionType",
+  "vatNumber",
+]
+`;

@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFinancePin > snapshots > seed 42 > noArgs 1`] = `"3975"`;
+
+exports[`fakeFinancePin > snapshots > seed 42 > with length 1`] = `"3975110867"`;
+
+exports[`fakeFinancePin > snapshots > seed 42 > with length option 1`] = `"3975110867"`;
+
+exports[`fakeFinancePin > snapshots > seed 1211 > noArgs 1`] = `"9829"`;
+
+exports[`fakeFinancePin > snapshots > seed 1211 > with length 1`] = `"9829667368"`;
+
+exports[`fakeFinancePin > snapshots > seed 1211 > with length option 1`] = `"9829667368"`;
+
+exports[`fakeFinancePin > snapshots > seed 1337 > noArgs 1`] = `"2124"`;
+
+exports[`fakeFinancePin > snapshots > seed 1337 > with length 1`] = `"2124352971"`;
+
+exports[`fakeFinancePin > snapshots > seed 1337 > with length option 1`] = `"2124352971"`;

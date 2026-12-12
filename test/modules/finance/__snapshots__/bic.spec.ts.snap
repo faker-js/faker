@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFinanceBic > snapshots > seed 42 > noArgs 1`] = `"YTPECC2VXXX"`;
+
+exports[`fakeFinanceBic > snapshots > seed 42 > with branch code 1`] = `"JYTPCD52XXX"`;
+
+exports[`fakeFinanceBic > snapshots > seed 1211 > noArgs 1`] = `"XFZROMRC"`;
+
+exports[`fakeFinanceBic > snapshots > seed 1211 > with branch code 1`] = `"YXFZNPOROTR"`;
+
+exports[`fakeFinanceBic > snapshots > seed 1337 > noArgs 1`] = `"EHLILK9ZXXX"`;
+
+exports[`fakeFinanceBic > snapshots > seed 1337 > with branch code 1`] = `"GEHLGGI9XXX"`;
