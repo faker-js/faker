@@ -1,0 +1,49 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeStringHexadecimal > snapshots > seed 42 > noArgs 1`] = `"0x8"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 42 > with casing = lower 1`] = `"0x8"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 42 > with casing = mixed 1`] = `"0x8"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 42 > with casing = upper 1`] = `"0x8"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 42 > with custom prefix 1`] = `"hex_8"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 42 > with length 1`] = `"0x8EAd33"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 42 > with length range 1`] = `"0xEAd331Ddf0FC44"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 42 > with length, casing and empty prefix 1`] = `"8ead331"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 1211 > noArgs 1`] = `"0xE"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 1211 > with casing = lower 1`] = `"0xe"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 1211 > with casing = mixed 1`] = `"0xE"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 1211 > with casing = upper 1`] = `"0xE"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 1211 > with custom prefix 1`] = `"hex_E"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 1211 > with length 1`] = `"0xED4Fef"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 1211 > with length range 1`] = `"0xD4FefA7fBAeC9DC4c48F"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 1211 > with length, casing and empty prefix 1`] = `"ed4fefa"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 1337 > noArgs 1`] = `"0x5"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 1337 > with casing = lower 1`] = `"0x5"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 1337 > with casing = mixed 1`] = `"0x5"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 1337 > with casing = upper 1`] = `"0x5"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 1337 > with custom prefix 1`] = `"hex_5"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 1337 > with length 1`] = `"0x536a7b"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 1337 > with length range 1`] = `"0x36a7b5FA28d2"`;
+
+exports[`fakeStringHexadecimal > snapshots > seed 1337 > with length, casing and empty prefix 1`] = `"536a7b5"`;
