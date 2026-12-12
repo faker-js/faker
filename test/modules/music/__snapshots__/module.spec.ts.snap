@@ -1,0 +1,10 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`music > MusicModule public api 1`] = `
+[
+  "album",
+  "artist",
+  "genre",
+  "songName",
+]
+`;
