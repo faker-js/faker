@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakePersonSexType > snapshots > seed 42 > noArgs 1`] = `"female"`;
+
+exports[`fakePersonSexType > snapshots > seed 42 > with includeGeneric=false 1`] = `"female"`;
+
+exports[`fakePersonSexType > snapshots > seed 42 > with includeGeneric=true 1`] = `"generic"`;
+
+exports[`fakePersonSexType > snapshots > seed 1211 > noArgs 1`] = `"male"`;
+
+exports[`fakePersonSexType > snapshots > seed 1211 > with includeGeneric=false 1`] = `"male"`;
+
+exports[`fakePersonSexType > snapshots > seed 1211 > with includeGeneric=true 1`] = `"male"`;
+
+exports[`fakePersonSexType > snapshots > seed 1337 > noArgs 1`] = `"female"`;
+
+exports[`fakePersonSexType > snapshots > seed 1337 > with includeGeneric=false 1`] = `"female"`;
+
+exports[`fakePersonSexType > snapshots > seed 1337 > with includeGeneric=true 1`] = `"female"`;
