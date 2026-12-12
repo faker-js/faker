@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeCommerceProductAdjective > snapshots > seed 42 > noArgs 1`] = `"Handcrafted"`;
+
+exports[`fakeCommerceProductAdjective > snapshots > seed 1211 > noArgs 1`] = `"Tasty"`;
+
+exports[`fakeCommerceProductAdjective > snapshots > seed 1337 > noArgs 1`] = `"Frozen"`;

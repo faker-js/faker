@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`commerce > CommerceModule public api 1`] = `
+[
+  "department",
+  "isbn",
+  "price",
+  "product",
+  "productAdjective",
+  "productDescription",
+  "productMaterial",
+  "productName",
+  "upc",
+]
+`;
