@@ -1,0 +1,14 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`medical > MedicalModule public api 1`] = `
+[
+  "allergen",
+  "bloodType",
+  "condition",
+  "department",
+  "drugName",
+  "procedure",
+  "specialty",
+  "symptom",
+]
+`;
