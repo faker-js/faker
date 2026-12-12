@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`database > DatabaseModule public api 1`] = `
+[
+  "collation",
+  "column",
+  "engine",
+  "mongodbObjectId",
+  "type",
+]
+`;

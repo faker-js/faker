@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeDatabaseCollation > snapshots > seed 42 > noArgs 1`] = `"cp1250_bin"`;
+
+exports[`fakeDatabaseCollation > snapshots > seed 1211 > noArgs 1`] = `"utf8_unicode_ci"`;
+
+exports[`fakeDatabaseCollation > snapshots > seed 1337 > noArgs 1`] = `"ascii_general_ci"`;
