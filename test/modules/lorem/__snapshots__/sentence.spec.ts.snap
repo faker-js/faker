@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeLoremSentence > snapshots > seed 42 > noArgs 1`] = `"Virga synagoga patruus armarium armarium."`;
+
+exports[`fakeLoremSentence > snapshots > seed 42 > with length 1`] = `"Corrupti virga synagoga patruus armarium armarium adsum usitas paulatim suggero."`;
+
+exports[`fakeLoremSentence > snapshots > seed 42 > with length range 1`] = `"Virga synagoga patruus armarium armarium adsum usitas paulatim suggero accusator volubilis tristis benevolentia attonbitus."`;
+
+exports[`fakeLoremSentence > snapshots > seed 1211 > noArgs 1`] = `"Varietas caelum vulpes spectaculum stillicidium tendo considero suasoria tonsor tenuis."`;
+
+exports[`fakeLoremSentence > snapshots > seed 1211 > with length 1`] = `"Vestrum varietas caelum vulpes spectaculum stillicidium tendo considero suasoria tonsor."`;
+
+exports[`fakeLoremSentence > snapshots > seed 1211 > with length range 1`] = `"Varietas caelum vulpes spectaculum stillicidium tendo considero suasoria tonsor tenuis sollers tripudio dapifer usque unde blanditiis officia aveho corpus votum."`;
+
+exports[`fakeLoremSentence > snapshots > seed 1337 > noArgs 1`] = `"Articulus chirographum degenero commemoro eaque."`;
+
+exports[`fakeLoremSentence > snapshots > seed 1337 > with length 1`] = `"Cedo articulus chirographum degenero commemoro eaque cedo voluptatibus tabella ancilla."`;
+
+exports[`fakeLoremSentence > snapshots > seed 1337 > with length range 1`] = `"Articulus chirographum degenero commemoro eaque cedo voluptatibus tabella ancilla creptio quisquam ante."`;

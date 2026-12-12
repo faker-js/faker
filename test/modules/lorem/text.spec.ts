@@ -1,0 +1,19 @@
+import { expect, it } from 'vitest';
+import en from '../../../src/locales/en';
+import { fakeLoremText } from '../../../src/modules/lorem/text';
+import { testsFor } from '../../support/tests-for';
+
+testsFor(fakeLoremText, {
+  fakerOptions: { locale: en },
+  snapshots: (registry) => {
+    registry.capture('noArgs');
+  },
+  seeded: (fakerCore) => {
+    it('should return text', () => {
+      const actual = fakeLoremText(fakerCore);
+
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+    });
+  },
+});
