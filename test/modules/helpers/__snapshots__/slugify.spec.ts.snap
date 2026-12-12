@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHelpersSlugify > snapshots > seed 42 > noArgs 1`] = `""`;
+
+exports[`fakeHelpersSlugify > snapshots > seed 42 > some string 1`] = `"hello-world"`;
+
+exports[`fakeHelpersSlugify > snapshots > seed 1211 > noArgs 1`] = `""`;
+
+exports[`fakeHelpersSlugify > snapshots > seed 1211 > some string 1`] = `"hello-world"`;
+
+exports[`fakeHelpersSlugify > snapshots > seed 1337 > noArgs 1`] = `""`;
+
+exports[`fakeHelpersSlugify > snapshots > seed 1337 > some string 1`] = `"hello-world"`;
