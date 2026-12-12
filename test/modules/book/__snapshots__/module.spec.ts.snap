@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`book > BookModule public api 1`] = `
+[
+  "author",
+  "format",
+  "genre",
+  "publisher",
+  "series",
+  "title",
+]
+`;
