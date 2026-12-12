@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { faker } from '../../src';
+import { Faker, faker } from '../../src';
 import { VehicleModule } from '../../src/modules/vehicle/module';
 import { vinCheckDigit } from '../../src/modules/vehicle/vin';
+import {
+  RANDOMIZER_MAX_VALUE,
+  RANDOMIZER_MIN_VALUE,
+} from '../support/randomizers';
 import { seededTests } from '../support/seeded-runs';
 import { snapshotModuleApi } from '../support/snapshot-module-api';
 import { times } from '../support/times';
@@ -21,6 +25,20 @@ describe('vehicle', () => {
     ])('calculates the check digit for %s', (vin, expected) => {
       expect(vinCheckDigit(vin)).toBe(expected);
     });
+  });
+
+  describe('vin()', () => {
+    it.each([
+      ['min', RANDOMIZER_MIN_VALUE, '1'],
+      ['max', RANDOMIZER_MAX_VALUE, 'Y'],
+    ])(
+      'should use a valid model year code with the %s randomizer',
+      (_, randomizer, expected) => {
+        const customFaker = new Faker({ randomizer });
+
+        expect(customFaker.vehicle.vin()[9]).toBe(expected);
+      }
+    );
   });
 
   seededTests(faker, 'vehicle', (t) => {
@@ -105,8 +123,9 @@ describe('vehicle', () => {
       describe('vin()', () => {
         it('returns valid vin number', () => {
           const vin = faker.vehicle.vin();
+          // 49 CFR § 565.15(d)(1), Table VII never uses U, Z or 0.
           expect(vin).toMatch(
-            /^([A-HJ-NPR-Z0-9]{10}[A-HJ-NPR-Z0-9]{1}[A-HJ-NPR-Z0-9]{1}\d{5})$/
+            /^([A-HJ-NPR-Z0-9]{9}[1-9A-HJ-NPR-TV-Y][A-HJ-NPR-Z0-9]{1}[A-HJ-NPR-Z0-9]{1}\d{5})$/
           );
         });
 
@@ -115,8 +134,9 @@ describe('vehicle', () => {
 
           expect(vin).toBeTruthy();
           expect(vin).toBeTypeOf('string');
+          // 49 CFR § 565.15(d)(1), Table VII never uses U, Z or 0.
           expect(vin).toMatch(
-            /^([A-HJ-NPR-Z0-9]{10}[A-HJ-NPR-Z0-9]{1}[A-HJ-NPR-Z0-9]{1}\d{5})$/
+            /^([A-HJ-NPR-Z0-9]{9}[1-9A-HJ-NPR-TV-Y][A-HJ-NPR-Z0-9]{1}[A-HJ-NPR-Z0-9]{1}\d{5})$/
           );
         });
 
