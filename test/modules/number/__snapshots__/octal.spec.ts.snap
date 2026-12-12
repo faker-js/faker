@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeNumberOctal > snapshots > seed 42 > noArgs 1`] = `"2"`;
+
+exports[`fakeNumberOctal > snapshots > seed 42 > with options 1`] = `"4"`;
+
+exports[`fakeNumberOctal > snapshots > seed 42 > with value 1`] = `"0"`;
+
+exports[`fakeNumberOctal > snapshots > seed 1211 > noArgs 1`] = `"7"`;
+
+exports[`fakeNumberOctal > snapshots > seed 1211 > with options 1`] = `"12"`;
+
+exports[`fakeNumberOctal > snapshots > seed 1211 > with value 1`] = `"1"`;
+
+exports[`fakeNumberOctal > snapshots > seed 1337 > noArgs 1`] = `"2"`;
+
+exports[`fakeNumberOctal > snapshots > seed 1337 > with options 1`] = `"2"`;
+
+exports[`fakeNumberOctal > snapshots > seed 1337 > with value 1`] = `"0"`;
