@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeAirlineSeat > snapshots > seed 42 > aircraftType narrowbody 1`] = `"14F"`;
+
+exports[`fakeAirlineSeat > snapshots > seed 42 > aircraftType regional 1`] = `"8D"`;
+
+exports[`fakeAirlineSeat > snapshots > seed 42 > aircraftType widebody 1`] = `"23K"`;
+
+exports[`fakeAirlineSeat > snapshots > seed 42 > noArgs 1`] = `"14F"`;
+
+exports[`fakeAirlineSeat > snapshots > seed 1211 > aircraftType narrowbody 1`] = `"33F"`;
+
+exports[`fakeAirlineSeat > snapshots > seed 1211 > aircraftType regional 1`] = `"19D"`;
+
+exports[`fakeAirlineSeat > snapshots > seed 1211 > aircraftType widebody 1`] = `"56J"`;
+
+exports[`fakeAirlineSeat > snapshots > seed 1211 > noArgs 1`] = `"33F"`;
+
+exports[`fakeAirlineSeat > snapshots > seed 1337 > aircraftType narrowbody 1`] = `"10A"`;
+
+exports[`fakeAirlineSeat > snapshots > seed 1337 > aircraftType regional 1`] = `"6A"`;
+
+exports[`fakeAirlineSeat > snapshots > seed 1337 > aircraftType widebody 1`] = `"16B"`;
+
+exports[`fakeAirlineSeat > snapshots > seed 1337 > noArgs 1`] = `"10A"`;
