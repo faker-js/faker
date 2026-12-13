@@ -110,43 +110,22 @@ Each iteration will return in the same results as the previous.
 Here, the automatically generated [test snapshots](https://vitest.dev/guide/snapshot.html) should be reviewed in depth.
 This is especially important if you refactor a method to ensure no unexpected behavior occurs.
 
-There are two ways to write these tests.
-
-Methods without arguments can be tested like this:
+If the method under test relies on locale data, pass it in via `fakerOptions` so the `fakerCore` is created with it.
 
 ```ts
-import { faker } from '../src';
-import { seededTests } from './support/seededRuns';
+import en from '../../../src/locales/en';
+import { fakeModuleMethod } from '../../../src/modules/module/method';
+import { testsFor } from '../../support/tests-for';
 
-seededTests(faker, 'someModule', (t) => {
-  t.it('someMethod');
-  // Or if multiple similar methods exist:
-  t.itEach('someMethod1', 'someMethod2', 'someMethod3');
-});
-```
-
-Methods with arguments can be tested like this:
-
-```ts
-import { faker } from '../src';
-import { seededTests } from './support/seededRuns';
-
-seededTests(faker, 'someModule', (t) => {
-  t.describe('someMethod', (t) => {
-    t.it('noArgs')
-      .it('with param1', true)
-      .it('with param1 and param2', false, 1337);
-  });
-  // Or if multiple similar methods exist:
-  t.describeEach(
-    'someMethod1',
-    'someMethod2',
-    'someMethod3'
-  )((t) => {
-    t.it('noArgs')
-      .it('with param1', true)
-      .it('with param1 and param2', false, 1337);
-  });
+testsFor(fakeModuleMethod, {
+  // Only needed if the method relies on locale data.
+  // fakerOptions: { locale: en },
+  snapshots: (registry) => {
+    registry
+      .capture('noArgs')
+      .capture('with param1', true)
+      .capture('with param1 and param2', false, 1337);
+  },
 });
 ```
 
@@ -157,28 +136,41 @@ You can update the snapshot files by running `pnpm run test -u`.
 The random seeded tests return a random result in each iteration.
 They are intended to check for edge cases and function as general result checks.
 The tests will usually use regex or preferably [validator.js](https://github.com/validatorjs/validator.js) to ensure the method returns valid results.
-We repeat these tests a few times to reduce the likelihood of flaky tests caused by the various corner cases that the implementation or the relevant locale data might have. The loop can also be used to steeply increase the test count to trigger rare issues.
+Register custom tests with the `seeded` option.
+`testsFor` runs this suite for a few automatically generated random seeds and resets the randomizer before each seed.
+We repeat these tests for multiple seeds to reduce the likelihood of flaky tests caused by the various corner cases that the implementation or the relevant locale data might have.
+The `seeds` option can override those seeds, for example to reproduce a failure.
+
+The `fakerCore` passed to `seeded` is shared across the tests for a given seed and must not be modified or reconfigured.
+If a test needs a differently configured or modified `fakerCore` (e.g. a different locale or a fixed-value randomizer), create your own instance with `createFakerCore` inside a `manual` test instead.
 
 ```ts
-import { describe, expect, it } from 'vitest';
-import { faker } from '../src';
+import { expect, it } from 'vitest';
+import { createFakerCore } from '../../../src/core';
+import { fakeModuleMethod } from '../../../src/modules/module/method';
+import { RANDOMIZER_MIN_VALUE } from '../../support/randomizers';
+import { testsFor } from '../../support/tests-for';
 
-describe('someModule', () => {
-  describe(`random seeded tests for seed ${faker.seed()}`, () => {
-    for (let i = 1; i <= NON_SEEDED_BASED_RUN; i++) {
-      describe('someMethod', () => {
-        it('Should return a valid result', () => {
-          const actual = faker.someModule.someMethod();
+testsFor(fakeModuleMethod, {
+  // fakerOptions: { locale: en },
+  // seeds: [42, 1337],
+  seeded: (fakerCore) => {
+    it('should return a valid result', () => {
+      const actual = fakeModuleMethod(fakerCore);
 
-          expect(actual).toBeTypeOf('string');
-          expect(actual).toSatisfy(validatorjs.isAlphanumeric);
-          // ...
-        });
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy(validatorjs.isAlphanumeric);
+      // ...
+    });
+  },
+  manual: () => {
+    it('should start with B when using the minimum randomizer value', () => {
+      const fakerCore = createFakerCore({ randomizer: RANDOMIZER_MIN_VALUE });
+      const actual = fakeModuleMethod(fakerCore, { exclude: 'A' });
 
-        // ...
-      });
-    }
-  });
+      expect(actual).toMatch(/^B+$/);
+    });
+  },
 });
 ```
 
