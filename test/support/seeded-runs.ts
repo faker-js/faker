@@ -1,8 +1,11 @@
 // oxlint-disable vitest/expect-expect, vitest/no-disabled-tests, vitest/no-standalone-expect, vitest/valid-title
 import { describe, expect, describe as vi_describe, it as vi_it } from 'vitest';
 import type { Faker } from '../../src/faker';
-
-export const seededRuns = [42, 1337, 1211];
+import {
+  collectExtraStackFrames,
+  patchExtraStackFrames,
+} from './extra-stack-frames';
+import { STATIC_SEEDS } from './tests-for';
 
 /**
  * A function that returns a value.
@@ -99,7 +102,7 @@ export function seededTests<
   module: TFakerModule,
   factory: (tg: TestGenerator<TFakerModule, TModule>, setup: () => void) => void
 ): void {
-  describe.each(seededRuns)('%s', (seed) => {
+  describe.each(STATIC_SEEDS)('%s', (seed) => {
     const testGenerator: TestGenerator<TFakerModule, TModule> =
       new TestGenerator(faker, seed, module);
     factory(testGenerator, () => testGenerator.setup());
@@ -326,56 +329,6 @@ class TestGenerator<
       expect(actual).toEqual(expected);
     });
   }
-}
-
-/**
- * Lazily collects the current call stack with an additional offset.
- *
- * Vitest's stacktraces only contain the stacktrace from inside `it(name, () => { here })`.
- * This method collects the location where the `it` block is created instead of executed.
- * The stack frames can then later be added to the error stack to provide a more accurate location.
- *
- * @param extraOffset The additional offset to add to the column numbers to account for the name of the test.
- */
-function collectExtraStackFrames(extraOffset: number = 0): () => string[] {
-  const stack = new Error('collect').stack;
-  if (stack == null) {
-    return () => [];
-  }
-
-  return () =>
-    stack
-      .split('\n')
-      .map((e) => e.replaceAll('\\', '/')) // Windows to Linux paths
-      .filter((e) => e.includes('/test/')) // exclude node_modules
-      .filter((e) => !e.includes('/test/support/')) // exclude this file
-      .map((e) =>
-        e.replace(/:(\d+)$/, (_, column: string) => `:${+column + extraOffset}`)
-      );
-}
-
-/**
- * Modifies the error stack to include the given additional stack frames after the last occurrence of this file.
- *
- * @param error The error to modify.
- * @param extraStackFrames The additional stack frames to add.
- */
-function patchExtraStackFrames(
-  error: unknown,
-  extraStackFrames: () => string[]
-): unknown {
-  if (error instanceof Error && error.stack != null) {
-    const stack = error.stack.split('\n');
-    const index = stack.findLastIndex((e) =>
-      e
-        .replaceAll('\\', '/') // Windows to Linux paths
-        .includes('/test/support/')
-    );
-    stack.splice(index + 1, 0, ...extraStackFrames());
-    error.stack = stack.join('\n');
-  }
-
-  return error;
 }
 
 /**
