@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeAnimalCow > snapshots > seed 42 > noArgs 1`] = `"Estonian Holstein"`;
+
+exports[`fakeAnimalCow > snapshots > seed 1211 > noArgs 1`] = `"Tux-Zillertal"`;
+
+exports[`fakeAnimalCow > snapshots > seed 1337 > noArgs 1`] = `"Butana cattle"`;

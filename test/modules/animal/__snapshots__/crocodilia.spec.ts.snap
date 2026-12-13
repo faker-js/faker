@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeAnimalCrocodilia > snapshots > seed 42 > noArgs 1`] = `"Cuvier’s Dwarf Caiman"`;
+
+exports[`fakeAnimalCrocodilia > snapshots > seed 1211 > noArgs 1`] = `"West African Crocodile"`;
+
+exports[`fakeAnimalCrocodilia > snapshots > seed 1337 > noArgs 1`] = `"Chinese Alligator"`;
