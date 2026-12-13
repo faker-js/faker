@@ -16,6 +16,7 @@ testsFor(fakeColorColorByCSSColorSpace, {
         expect(value).toBeLessThanOrEqual(1);
       }
     });
+
     describe(`colorByCSSColorSpace({ format: 'decimal' })`, () => {
       it('should return a random color for a CSS color space in decimal format', () => {
         const actual = fakeColorColorByCSSColorSpace(fakerCore, {

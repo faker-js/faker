@@ -16,6 +16,7 @@ testsFor(fakeColorCmyk, {
         expect(value).toBeLessThanOrEqual(1);
       }
     });
+
     describe(`cmyk({ format: 'decimal' })`, () => {
       it('should return a random cmyk color in decimal format', () => {
         const actual = fakeColorCmyk(fakerCore, { format: 'decimal' });
