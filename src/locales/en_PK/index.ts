@@ -5,6 +5,7 @@
 import type { LocaleDefinition } from '../../definitions';
 import metadata from './metadata';
 import person from './person';
+import phone_number from './phone_number';
 
 /**
  * The locale data for the `en_PK` locale.
@@ -15,6 +16,7 @@ import person from './person';
 const en_PK: LocaleDefinition = {
   metadata,
   person,
+  phone_number,
 };
 
 export default en_PK;
