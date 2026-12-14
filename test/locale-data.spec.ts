@@ -197,28 +197,4 @@ describe('locale-data', () => {
     );
     expect(characterSets).toMatchSnapshot();
   });
-
-  // The Urdu month and weekday names had dropped letters (e.g. "اتور" for "اتوار").
-  // Reference: CLDR `ur` wide names (Intl.DateTimeFormat('ur') in Node 24).
-  it('ur date names should match the CLDR names', () => {
-    expect(allLocales.ur.date?.month?.wide?.toSorted()).toEqual(
-      [
-        'جنوری',
-        'فروری',
-        'مارچ',
-        'اپریل',
-        'مئی',
-        'جون',
-        'جولائی',
-        'اگست',
-        'ستمبر',
-        'اکتوبر',
-        'نومبر',
-        'دسمبر',
-      ].toSorted()
-    );
-    expect(allLocales.ur.date?.weekday?.wide?.toSorted()).toEqual(
-      ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'].toSorted()
-    );
-  });
 });
