@@ -3,6 +3,7 @@
  * Run 'pnpm run generate:locales' to update.
  */
 import type { LocaleDefinition } from '../../definitions';
+import location from './location';
 import metadata from './metadata';
 import person from './person';
 import phone_number from './phone_number';
@@ -14,6 +15,7 @@ import phone_number from './phone_number';
  * - Endonym: English (Pakistan)
  */
 const en_PK: LocaleDefinition = {
+  location,
   metadata,
   person,
   phone_number,
