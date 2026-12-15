@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeCommerceIsbn > snapshots > seed 42 > noArgs 1`] = `"978-0-9751108-6-7"`;
+
+exports[`fakeCommerceIsbn > snapshots > seed 42 > with space separators 1`] = `"978 0 9751108 6 7"`;
+
+exports[`fakeCommerceIsbn > snapshots > seed 42 > with variant 10 1`] = `"0-9751108-6-1"`;
+
+exports[`fakeCommerceIsbn > snapshots > seed 42 > with variant 10 and space separators 1`] = `"0 9751108 6 1"`;
+
+exports[`fakeCommerceIsbn > snapshots > seed 42 > with variant 13 1`] = `"978-0-9751108-6-7"`;
+
+exports[`fakeCommerceIsbn > snapshots > seed 1211 > noArgs 1`] = `"978-1-82966-736-0"`;
+
+exports[`fakeCommerceIsbn > snapshots > seed 1211 > with space separators 1`] = `"978 1 82966 736 0"`;
+
+exports[`fakeCommerceIsbn > snapshots > seed 1211 > with variant 10 1`] = `"1-82966-736-X"`;
+
+exports[`fakeCommerceIsbn > snapshots > seed 1211 > with variant 10 and space separators 1`] = `"1 82966 736 X"`;
+
+exports[`fakeCommerceIsbn > snapshots > seed 1211 > with variant 13 1`] = `"978-1-82966-736-0"`;
+
+exports[`fakeCommerceIsbn > snapshots > seed 1337 > noArgs 1`] = `"978-0-12-435297-1"`;
+
+exports[`fakeCommerceIsbn > snapshots > seed 1337 > with space separators 1`] = `"978 0 12 435297 1"`;
+
+exports[`fakeCommerceIsbn > snapshots > seed 1337 > with variant 10 1`] = `"0-12-435297-9"`;
+
+exports[`fakeCommerceIsbn > snapshots > seed 1337 > with variant 10 and space separators 1`] = `"0 12 435297 9"`;
+
+exports[`fakeCommerceIsbn > snapshots > seed 1337 > with variant 13 1`] = `"978-0-12-435297-1"`;
