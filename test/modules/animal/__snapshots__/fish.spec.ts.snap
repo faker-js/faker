@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeAnimalFish > snapshots > seed 42 > noArgs 1`] = `"European anchovy"`;
+
+exports[`fakeAnimalFish > snapshots > seed 1211 > noArgs 1`] = `"Southern rough shrimp"`;
+
+exports[`fakeAnimalFish > snapshots > seed 1337 > noArgs 1`] = `"Capelin"`;

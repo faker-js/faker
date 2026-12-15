@@ -16,7 +16,7 @@ exports[`vehicle > 42 > vehicle 1`] = `"Jeep Wrangler"`;
 
 exports[`vehicle > 42 > vin 1`] = `"CYRK551V7PAZ82113"`;
 
-exports[`vehicle > 42 > vrm 1`] = `"JY75EEB"`;
+exports[`vehicle > 42 > vrm 1`] = `"JX75DDB"`;
 
 exports[`vehicle > 1211 > bicycle 1`] = `"Triathlon/Time Trial Bicycle"`;
 
@@ -34,7 +34,7 @@ exports[`vehicle > 1211 > vehicle 1`] = `"Toyota Spyder"`;
 
 exports[`vehicle > 1211 > vin 1`] = `"XW7ZNNSB8TUM84882"`;
 
-exports[`vehicle > 1211 > vrm 1`] = `"YX29RRT"`;
+exports[`vehicle > 1211 > vrm 1`] = `"XW29SSU"`;
 
 exports[`vehicle > 1337 > bicycle 1`] = `"Cyclocross Bicycle"`;
 
@@ -52,7 +52,7 @@ exports[`vehicle > 1337 > vehicle 1`] = `"Fiat Aventador"`;
 
 exports[`vehicle > 1337 > vin 1`] = `"859FAH8Z23JL19477"`;
 
-exports[`vehicle > 1337 > vrm 1`] = `"GE24ING"`;
+exports[`vehicle > 1337 > vrm 1`] = `"GD24HNG"`;
 
 exports[`vehicle > VehicleModule public api 1`] = `
 [

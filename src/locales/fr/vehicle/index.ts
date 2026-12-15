@@ -6,11 +6,13 @@ import type { VehicleDefinition } from '../../../definitions';
 import bicycle_type from './bicycle_type';
 import fuel from './fuel';
 import type_ from './type';
+import vrm_pattern from './vrm_pattern';
 
 const vehicle: VehicleDefinition = {
   bicycle_type,
   fuel,
   type: type_,
+  vrm_pattern,
 };
 
 export default vehicle;

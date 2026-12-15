@@ -11,7 +11,7 @@ import {
   TWISTER_32CO_MAX_VALUE,
   TWISTER_53CO_MAX_VALUE,
 } from '../support/mersenne-values';
-import { seededRuns } from '../support/seeded-runs';
+import { STATIC_SEEDS } from '../support/tests-for';
 import { times } from '../support/times';
 
 const NON_SEEDED_BASED_RUN = 25;
@@ -92,7 +92,7 @@ describe.each([
   });
 
   describe.each(
-    [...seededRuns, ...seededRuns.map((v) => [v, 1, 2])].map((v) => [v])
+    [...STATIC_SEEDS, ...STATIC_SEEDS.map((v) => [v, 1, 2])].map((v) => [v])
   )('seed: %j', (seed) => {
     beforeEach(() => {
       randomizer.seed(seed);

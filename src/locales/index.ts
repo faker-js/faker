@@ -28,6 +28,7 @@ import en_IE from './en_IE';
 import en_IN from './en_IN';
 import en_NG from './en_NG';
 import en_NP from './en_NP';
+import en_PK from './en_PK';
 import en_US from './en_US';
 import en_ZA from './en_ZA';
 import eo from './eo';
@@ -50,6 +51,7 @@ import is_IS from './is_IS';
 import it from './it';
 import ja from './ja';
 import ka_GE from './ka_GE';
+import kk_KZ from './kk_KZ';
 import ko from './ko';
 import ku_ckb from './ku_ckb';
 import ku_kmr_latin from './ku_kmr_latin';
@@ -107,6 +109,7 @@ export { default as en_IE } from './en_IE';
 export { default as en_IN } from './en_IN';
 export { default as en_NG } from './en_NG';
 export { default as en_NP } from './en_NP';
+export { default as en_PK } from './en_PK';
 export { default as en_US } from './en_US';
 export { default as en_ZA } from './en_ZA';
 export { default as eo } from './eo';
@@ -129,6 +132,7 @@ export { default as is_IS } from './is_IS';
 export { default as it } from './it';
 export { default as ja } from './ja';
 export { default as ka_GE } from './ka_GE';
+export { default as kk_KZ } from './kk_KZ';
 export { default as ko } from './ko';
 export { default as ku_ckb } from './ku_ckb';
 export { default as ku_kmr_latin } from './ku_kmr_latin';
@@ -187,6 +191,7 @@ export const allLocales = {
   en_IN,
   en_NG,
   en_NP,
+  en_PK,
   en_US,
   en_ZA,
   eo,
@@ -209,6 +214,7 @@ export const allLocales = {
   it,
   ja,
   ka_GE,
+  kk_KZ,
   ko,
   ku_ckb,
   ku_kmr_latin,

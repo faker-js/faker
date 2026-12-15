@@ -8,6 +8,7 @@ import location from './location';
 import metadata from './metadata';
 import person from './person';
 import phone_number from './phone_number';
+import vehicle from './vehicle';
 
 /**
  * The locale data for the `en_GB` locale.
@@ -21,6 +22,7 @@ const en_GB: LocaleDefinition = {
   metadata,
   person,
   phone_number,
+  vehicle,
 };
 
 export default en_GB;

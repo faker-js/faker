@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeDatabaseMongodbObjectId > snapshots > seed 42 > noArgs 1`] = `"8ead331ddf0fc4446b96d368"`;
+
+exports[`fakeDatabaseMongodbObjectId > snapshots > seed 1211 > noArgs 1`] = `"ed4fefa7fbaec9dc4c48fa8e"`;
+
+exports[`fakeDatabaseMongodbObjectId > snapshots > seed 1337 > noArgs 1`] = `"536a7b5fa28d2f9bb79ca46e"`;

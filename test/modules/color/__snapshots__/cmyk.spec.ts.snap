@@ -1,0 +1,28 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeColorCmyk > snapshots > seed 42 > noArgs 1`] = `
+[
+  0.37,
+  0.96,
+  0.73,
+  0.6,
+]
+`;
+
+exports[`fakeColorCmyk > snapshots > seed 1211 > noArgs 1`] = `
+[
+  0.93,
+  0.9,
+  0.22,
+  1,
+]
+`;
+
+exports[`fakeColorCmyk > snapshots > seed 1337 > noArgs 1`] = `
+[
+  0.26,
+  0.16,
+  0.28,
+  0.46,
+]
+`;
