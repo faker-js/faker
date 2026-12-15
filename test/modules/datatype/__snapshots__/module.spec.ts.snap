@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`datatype > DatatypeModule public api 1`] = `
+[
+  "boolean",
+]
+`;
