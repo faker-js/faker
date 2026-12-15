@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeCompanyCatchPhrase > snapshots > seed 42 > noArgs 1`] = `"Immersive well-modulated parallelism"`;
+
+exports[`fakeCompanyCatchPhrase > snapshots > seed 1211 > noArgs 1`] = `"Upgradable tertiary conglomeration"`;
+
+exports[`fakeCompanyCatchPhrase > snapshots > seed 1337 > noArgs 1`] = `"Extended coherent database"`;
