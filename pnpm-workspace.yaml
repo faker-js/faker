@@ -1,6 +1,3 @@
 allowBuilds:
   cypress: false
   esbuild: false
-permissions:
-  tsdown:
-    skills: false
