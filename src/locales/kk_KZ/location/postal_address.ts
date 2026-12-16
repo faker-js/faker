@@ -1,4 +1,4 @@
 export default [
-  '{{location.streetAddress}}\n{{location.secondaryAddress}}\n{{location.city}}',
-  '{{location.streetAddress}}\n{{location.city}}',
+  '{{location.streetAddress({"useFullAddress":true})}}\n{{location.zipCode}}, {{location.city}}',
+  '{{location.streetAddress}}\n{{location.zipCode}}, {{location.city}}',
 ];
