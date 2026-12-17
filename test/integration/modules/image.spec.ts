@@ -41,6 +41,7 @@ async function assertWorkingUrl(address: string): Promise<void> {
           } else if (statusCode === 200) {
             resolve(true);
           } else if (location && statusCode >= 300 && statusCode < 400) {
+            // Run inside a promise to catch any async errors
             Promise.resolve()
               .then(() => assertWorkingUrl(new URL(location, address).href))
               .then(() => resolve(true))
@@ -119,7 +120,7 @@ describe('image', () => {
     });
   });
 
-  // TODO @ST-DDT 2026-12-16: Remove fakeImageUrlLoremFlickr for v11
+  // TODO @ST-DDT 2026-12-16: Remove fakeImageUrlLoremFlickr along with this test for v11
   // oxlint-disable-next-line vitest/no-disabled-tests -- Fails every time - method deprecated for removal
   describe.skip('urlLoremFlickr', () => {
     it('should return a random image url from LoremFlickr', async () => {
