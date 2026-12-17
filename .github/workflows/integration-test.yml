@@ -2,6 +2,9 @@ name: Integration Test
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'test/integration/**'
   schedule:
     - cron: '0 3 * * 1' # weekly on Mondays at 03:00
 
