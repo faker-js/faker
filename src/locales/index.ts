@@ -34,6 +34,7 @@ import en_ZA from './en_ZA';
 import eo from './eo';
 import es from './es';
 import es_MX from './es_MX';
+import es_UY from './es_UY';
 import fa from './fa';
 import fi from './fi';
 import fr from './fr';
@@ -115,6 +116,7 @@ export { default as en_ZA } from './en_ZA';
 export { default as eo } from './eo';
 export { default as es } from './es';
 export { default as es_MX } from './es_MX';
+export { default as es_UY } from './es_UY';
 export { default as fa } from './fa';
 export { default as fi } from './fi';
 export { default as fr } from './fr';
@@ -197,6 +199,7 @@ export const allLocales = {
   eo,
   es,
   es_MX,
+  es_UY,
   fa,
   fi,
   fr,
