@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHackerPhrase > snapshots > seed 42 > noArgs 1`] = `"The SQL bandwidth is down, bypass the online alarm so we can quantify the CSS circuit!"`;
+
+exports[`fakeHackerPhrase > snapshots > seed 1211 > noArgs 1`] = `"compressing the panel won't do anything, we need to program the optical SSL program!"`;
+
+exports[`fakeHackerPhrase > snapshots > seed 1337 > noArgs 1`] = `"The FTP circuit is down, connect the primary feed so we can calculate the JBOD program!"`;

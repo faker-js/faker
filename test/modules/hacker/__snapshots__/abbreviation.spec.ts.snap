@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHackerAbbreviation > snapshots > seed 42 > noArgs 1`] = `"HTTP"`;
+
+exports[`fakeHackerAbbreviation > snapshots > seed 1211 > noArgs 1`] = `"UTF8"`;
+
+exports[`fakeHackerAbbreviation > snapshots > seed 1337 > noArgs 1`] = `"FTP"`;

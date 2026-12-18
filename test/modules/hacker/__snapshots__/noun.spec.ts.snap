@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHackerNoun > snapshots > seed 42 > noArgs 1`] = `"driver"`;
+
+exports[`fakeHackerNoun > snapshots > seed 1211 > noArgs 1`] = `"system"`;
+
+exports[`fakeHackerNoun > snapshots > seed 1337 > noArgs 1`] = `"card"`;
