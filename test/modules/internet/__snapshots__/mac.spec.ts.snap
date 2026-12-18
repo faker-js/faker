@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeInternetMac > snapshots > seed 42 > noArgs 1`] = `"5f:b9:22:0d:9b:0f"`;
+
+exports[`fakeInternetMac > snapshots > seed 42 > with separator 1`] = `"5f:b9:22:0d:9b:0f"`;
+
+exports[`fakeInternetMac > snapshots > seed 42 > with separator option 1`] = `"5f-b9-22-0d-9b-0f"`;
+
+exports[`fakeInternetMac > snapshots > seed 1211 > noArgs 1`] = `"ee:3f:aa:c5:bd:ca"`;
+
+exports[`fakeInternetMac > snapshots > seed 1211 > with separator 1`] = `"ee:3f:aa:c5:bd:ca"`;
+
+exports[`fakeInternetMac > snapshots > seed 1211 > with separator option 1`] = `"ee-3f-aa-c5-bd-ca"`;
+
+exports[`fakeInternetMac > snapshots > seed 1337 > noArgs 1`] = `"42:47:58:4f:b1:6a"`;
+
+exports[`fakeInternetMac > snapshots > seed 1337 > with separator 1`] = `"42:47:58:4f:b1:6a"`;
+
+exports[`fakeInternetMac > snapshots > seed 1337 > with separator option 1`] = `"42-47-58-4f-b1-6a"`;
