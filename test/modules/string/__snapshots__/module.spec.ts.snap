@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`string > StringModule public api 1`] = `
+[
+  "alpha",
+  "alphanumeric",
+  "binary",
+  "fromCharacters",
+  "hexadecimal",
+  "nanoid",
+  "numeric",
+  "octal",
+  "sample",
+  "symbol",
+  "ulid",
+  "uuid",
+]
+`;

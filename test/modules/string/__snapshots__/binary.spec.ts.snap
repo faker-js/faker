@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeStringBinary > snapshots > seed 42 > noArgs 1`] = `"0b0"`;
+
+exports[`fakeStringBinary > snapshots > seed 42 > with custom prefix 1`] = `"bin_0"`;
+
+exports[`fakeStringBinary > snapshots > seed 42 > with length 1`] = `"0b011100"`;
+
+exports[`fakeStringBinary > snapshots > seed 42 > with length and empty prefix 1`] = `"0111000"`;
+
+exports[`fakeStringBinary > snapshots > seed 42 > with length range 1`] = `"0b11100011101100"`;
+
+exports[`fakeStringBinary > snapshots > seed 1211 > noArgs 1`] = `"0b1"`;
+
+exports[`fakeStringBinary > snapshots > seed 1211 > with custom prefix 1`] = `"bin_1"`;
+
+exports[`fakeStringBinary > snapshots > seed 1211 > with length 1`] = `"0b110111"`;
+
+exports[`fakeStringBinary > snapshots > seed 1211 > with length and empty prefix 1`] = `"1101111"`;
+
+exports[`fakeStringBinary > snapshots > seed 1211 > with length range 1`] = `"0b10111101111101101001"`;
+
+exports[`fakeStringBinary > snapshots > seed 1337 > noArgs 1`] = `"0b0"`;
+
+exports[`fakeStringBinary > snapshots > seed 1337 > with custom prefix 1`] = `"bin_0"`;
+
+exports[`fakeStringBinary > snapshots > seed 1337 > with length 1`] = `"0b000001"`;
+
+exports[`fakeStringBinary > snapshots > seed 1337 > with length and empty prefix 1`] = `"0000010"`;
+
+exports[`fakeStringBinary > snapshots > seed 1337 > with length range 1`] = `"0b000010110010"`;
