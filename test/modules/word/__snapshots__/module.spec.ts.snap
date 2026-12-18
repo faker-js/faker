@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`word > WordModule public api 1`] = `
+[
+  "adjective",
+  "adverb",
+  "conjunction",
+  "interjection",
+  "noun",
+  "preposition",
+  "sample",
+  "verb",
+  "words",
+]
+`;
