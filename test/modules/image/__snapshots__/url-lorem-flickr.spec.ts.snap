@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeImageUrlLoremFlickr > snapshots > seed 42 > noArgs 1`] = `"https://loremflickr.com/1498/3802?lock=6593215287158609"`;
+
+exports[`fakeImageUrlLoremFlickr > snapshots > seed 42 > with all options 1`] = `"https://loremflickr.com/128/128/cats?lock=3373557479352566"`;
+
+exports[`fakeImageUrlLoremFlickr > snapshots > seed 42 > with category 1`] = `"https://loremflickr.com/1498/3802/cats?lock=6593215287158609"`;
+
+exports[`fakeImageUrlLoremFlickr > snapshots > seed 42 > with height 1`] = `"https://loremflickr.com/1498/128?lock=8563273192166996"`;
+
+exports[`fakeImageUrlLoremFlickr > snapshots > seed 42 > with width 1`] = `"https://loremflickr.com/128/1498?lock=8563273192166996"`;
+
+exports[`fakeImageUrlLoremFlickr > snapshots > seed 42 > with width and height 1`] = `"https://loremflickr.com/128/128?lock=3373557479352566"`;
+
+exports[`fakeImageUrlLoremFlickr > snapshots > seed 1211 > noArgs 1`] = `"https://loremflickr.com/3714/3573?lock=2031760796090808"`;
+
+exports[`fakeImageUrlLoremFlickr > snapshots > seed 1211 > with all options 1`] = `"https://loremflickr.com/128/128/cats?lock=8363366038243348"`;
+
+exports[`fakeImageUrlLoremFlickr > snapshots > seed 1211 > with category 1`] = `"https://loremflickr.com/3714/3573/cats?lock=2031760796090808"`;
+
+exports[`fakeImageUrlLoremFlickr > snapshots > seed 1211 > with height 1`] = `"https://loremflickr.com/3714/128?lock=8047677172150962"`;
+
+exports[`fakeImageUrlLoremFlickr > snapshots > seed 1211 > with width 1`] = `"https://loremflickr.com/128/3714?lock=8047677172150962"`;
+
+exports[`fakeImageUrlLoremFlickr > snapshots > seed 1211 > with width and height 1`] = `"https://loremflickr.com/128/128?lock=8363366038243348"`;
+
+exports[`fakeImageUrlLoremFlickr > snapshots > seed 1337 > noArgs 1`] = `"https://loremflickr.com/1048/635?lock=2505140979113303"`;
+
+exports[`fakeImageUrlLoremFlickr > snapshots > seed 1337 > with all options 1`] = `"https://loremflickr.com/128/128/cats?lock=2360108457524098"`;
+
+exports[`fakeImageUrlLoremFlickr > snapshots > seed 1337 > with category 1`] = `"https://loremflickr.com/1048/635/cats?lock=2505140979113303"`;
+
+exports[`fakeImageUrlLoremFlickr > snapshots > seed 1337 > with height 1`] = `"https://loremflickr.com/1048/128?lock=1429298155729043"`;
+
+exports[`fakeImageUrlLoremFlickr > snapshots > seed 1337 > with width 1`] = `"https://loremflickr.com/128/1048?lock=1429298155729043"`;
+
+exports[`fakeImageUrlLoremFlickr > snapshots > seed 1337 > with width and height 1`] = `"https://loremflickr.com/128/128?lock=2360108457524098"`;

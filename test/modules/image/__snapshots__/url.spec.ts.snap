@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeImageUrl > snapshots > seed 42 > noArgs 1`] = `"https://picsum.photos/seed/B993RBH1Y/1498/3802"`;
+
+exports[`fakeImageUrl > snapshots > seed 42 > with height 1`] = `"https://picsum.photos/seed/JB993RBH1Y/1498/128"`;
+
+exports[`fakeImageUrl > snapshots > seed 42 > with width 1`] = `"https://picsum.photos/seed/JB993RBH1Y/128/1498"`;
+
+exports[`fakeImageUrl > snapshots > seed 42 > with width and height 1`] = `"https://picsum.photos/seed/WJB993R/128/128"`;
+
+exports[`fakeImageUrl > snapshots > seed 1211 > noArgs 1`] = `"https://picsum.photos/seed/ZFGLlH/3714/3573"`;
+
+exports[`fakeImageUrl > snapshots > seed 1211 > with height 1`] = `"https://picsum.photos/seed/dZFGLlHOLE/3714/128"`;
+
+exports[`fakeImageUrl > snapshots > seed 1211 > with width 1`] = `"https://picsum.photos/seed/dZFGLlHOLE/128/3714"`;
+
+exports[`fakeImageUrl > snapshots > seed 1211 > with width and height 1`] = `"https://picsum.photos/seed/TdZFGLlHOL/128/128"`;
+
+exports[`fakeImageUrl > snapshots > seed 1337 > noArgs 1`] = `"https://picsum.photos/seed/sjwgYJ/1048/635"`;
+
+exports[`fakeImageUrl > snapshots > seed 1337 > with height 1`] = `"https://picsum.photos/seed/hsjwg/1048/128"`;
+
+exports[`fakeImageUrl > snapshots > seed 1337 > with width 1`] = `"https://picsum.photos/seed/hsjwg/128/1048"`;
+
+exports[`fakeImageUrl > snapshots > seed 1337 > with width and height 1`] = `"https://picsum.photos/seed/9hsjwg/128/128"`;
