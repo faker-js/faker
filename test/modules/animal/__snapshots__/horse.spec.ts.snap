@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeAnimalHorse > snapshots > seed 42 > noArgs 1`] = `"Furioso-North Star"`;
+
+exports[`fakeAnimalHorse > snapshots > seed 1211 > noArgs 1`] = `"Ukrainian Riding Horse"`;
+
+exports[`fakeAnimalHorse > snapshots > seed 1337 > noArgs 1`] = `"Colorado Ranger"`;

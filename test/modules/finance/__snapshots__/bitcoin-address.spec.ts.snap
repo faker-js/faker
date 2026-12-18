@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFinanceBitcoinAddress > snapshots > seed 42 > noArgs 1`] = `"3JAaa4SAH2YQdbbiwrhB9hnsMcvA3Ba4XY"`;
+
+exports[`fakeFinanceBitcoinAddress > snapshots > seed 42 > with type and network option 1`] = `"1XJAaa4SAH2YQdbbiwrhB9hnsMcvA"`;
+
+exports[`fakeFinanceBitcoinAddress > snapshots > seed 42 > with type option 1`] = `"1XJAaa4SAH2YQdbbiwrhB9hnsMcvA"`;
+
+exports[`fakeFinanceBitcoinAddress > snapshots > seed 1211 > noArgs 1`] = `"bc1pw8zppsdqusnufvv7l7dzsexkz8aqjdve9a6kq5qh8f7vlh2q6q9sjg7mv4"`;
+
+exports[`fakeFinanceBitcoinAddress > snapshots > seed 1211 > with type and network option 1`] = `"1TeZEFLmGPLEQrSRdAcnZLoWwYeiHwmRog"`;
+
+exports[`fakeFinanceBitcoinAddress > snapshots > seed 1211 > with type option 1`] = `"1TeZEFLmGPLEQrSRdAcnZLoWwYeiHwmRog"`;
+
+exports[`fakeFinanceBitcoinAddress > snapshots > seed 1337 > noArgs 1`] = `"3hsjwgYJ7oC8ZrMNmqzLbhEubpc"`;
+
+exports[`fakeFinanceBitcoinAddress > snapshots > seed 1337 > with type and network option 1`] = `"1ahsjwgYJ7oC8ZrMNmqzLbhEubpc"`;
+
+exports[`fakeFinanceBitcoinAddress > snapshots > seed 1337 > with type option 1`] = `"1ahsjwgYJ7oC8ZrMNmqzLbhEubpc"`;

@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeCommerceProductDescription > snapshots > seed 42 > noArgs 1`] = `"New salmon Pants with ergonomic design for crushing comfort"`;
+
+exports[`fakeCommerceProductDescription > snapshots > seed 1211 > noArgs 1`] = `"Soft Cheese designed with Wooden for right performance"`;
+
+exports[`fakeCommerceProductDescription > snapshots > seed 1337 > noArgs 1`] = `"Innovative Car featuring lawful technology and Concrete construction"`;

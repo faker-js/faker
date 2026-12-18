@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFinanceRoutingNumber > snapshots > seed 42 > noArgs 1`] = `"062197511"`;
+
+exports[`fakeFinanceRoutingNumber > snapshots > seed 1211 > noArgs 1`] = `"122482962"`;
+
+exports[`fakeFinanceRoutingNumber > snapshots > seed 1337 > noArgs 1`] = `"051412430"`;
