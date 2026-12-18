@@ -22,9 +22,9 @@ testsFor(fakeDateRecent, {
   },
   seeded: (fakerCore) => {
     it('should return a date N days from the recent past', () => {
-      const date = fakeDateRecent(fakerCore, { days: 30 });
+      const actual = fakeDateRecent(fakerCore, { days: 30 });
 
-      expect(date).lessThanOrEqual(new Date());
+      expect(actual).lessThanOrEqual(new Date());
     });
 
     it('should return a date between 20 and 40 days in the past', () => {

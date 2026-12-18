@@ -27,10 +27,10 @@ testsFor(fakeDateFuture, {
       const yearUntilMax = new Date(today);
       yearUntilMax.setFullYear(yearUntilMax.getFullYear() + yearsUntilMax);
 
-      const date = fakeDateFuture(fakerCore, { years: yearsUntilMax });
+      const actual = fakeDateFuture(fakerCore, { years: yearsUntilMax });
 
-      expect(date).greaterThan(today);
-      expect(date).lessThanOrEqual(yearUntilMax);
+      expect(actual).greaterThan(today);
+      expect(actual).lessThanOrEqual(yearUntilMax);
     });
 
     it('should return a date between 20 and 40 years in the future', () => {
@@ -43,13 +43,13 @@ testsFor(fakeDateFuture, {
       const yearUntilMax = new Date(today);
       yearUntilMax.setFullYear(yearUntilMax.getFullYear() + yearsUntilMax);
 
-      const date = fakeDateFuture(fakerCore, {
+      const actual = fakeDateFuture(fakerCore, {
         years: { min: yearsUntilMin, max: yearsUntilMax },
       });
 
-      expect(date).greaterThan(today);
-      expect(date).greaterThan(yearUntilMin);
-      expect(date).lessThanOrEqual(yearUntilMax);
+      expect(actual).greaterThan(today);
+      expect(actual).greaterThan(yearUntilMin);
+      expect(actual).lessThanOrEqual(yearUntilMax);
     });
 
     it('should throw an error when years = 0', () => {
@@ -108,14 +108,14 @@ testsFor(fakeDateFuture, {
       (converter) => {
         const refDate = new Date(1880, 11, 9, 10, 0, 0, 0); // set the date beyond the usual calculation (to make sure this is working correctly)
 
-        const date = fakeDateFuture(fakerCore, {
+        const actual = fakeDateFuture(fakerCore, {
           years: 75,
           refDate: converter(refDate),
         });
 
         // date should be after the date given, but before the current time
-        expect(date).greaterThan(refDate);
-        expect(date).lessThan(new Date());
+        expect(actual).greaterThan(refDate);
+        expect(actual).lessThan(new Date());
       }
     );
 
@@ -134,12 +134,12 @@ testsFor(fakeDateFuture, {
         randomizer: RANDOMIZER_MIN_VALUE,
       });
 
-      const date = fakeDateFuture(fakerCore, {
+      const actual = fakeDateFuture(fakerCore, {
         years: { min: 20, max: 40 },
         refDate: new Date(Date.UTC(2020, 2, 1)),
       });
 
-      expect(date).toEqual(new Date(Date.UTC(2040, 2, 1, 0, 0, 1)));
+      expect(actual).toEqual(new Date(Date.UTC(2040, 2, 1, 0, 0, 1)));
     });
 
     it('should return a date between 20 and 40 years in the future (max)', () => {
@@ -147,12 +147,12 @@ testsFor(fakeDateFuture, {
         randomizer: RANDOMIZER_MAX_VALUE,
       });
 
-      const date = fakeDateFuture(fakerCore, {
+      const actual = fakeDateFuture(fakerCore, {
         years: { min: 20, max: 40 },
         refDate: new Date(Date.UTC(2020, 2, 1)),
       });
 
-      expect(date).toEqual(new Date(Date.UTC(2060, 2, 1)));
+      expect(actual).toEqual(new Date(Date.UTC(2060, 2, 1)));
     });
 
     it('should return a date at least min years in the future when the refDate is a leap day', () => {
@@ -160,13 +160,13 @@ testsFor(fakeDateFuture, {
         randomizer: RANDOMIZER_MIN_VALUE,
       });
 
-      const date = fakeDateFuture(fakerCore, {
+      const actual = fakeDateFuture(fakerCore, {
         years: { min: 1, max: 2 },
         refDate: new Date(Date.UTC(2024, 1, 29, 12)),
       });
 
       // 2025-02-28 would be less than one year after 2024-02-29.
-      expect(date).toEqual(new Date(Date.UTC(2025, 2, 1, 12, 0, 1)));
+      expect(actual).toEqual(new Date(Date.UTC(2025, 2, 1, 12, 0, 1)));
     });
 
     it('should return a date at most max years in the future when the refDate is a leap day', () => {
@@ -174,13 +174,13 @@ testsFor(fakeDateFuture, {
         randomizer: RANDOMIZER_MAX_VALUE,
       });
 
-      const date = fakeDateFuture(fakerCore, {
+      const actual = fakeDateFuture(fakerCore, {
         years: { min: 1, max: 2 },
         refDate: new Date(Date.UTC(2024, 1, 29, 12)),
       });
 
       // 2026-03-01 would be more than two years after 2024-02-29.
-      expect(date).toEqual(new Date(Date.UTC(2026, 1, 28, 12)));
+      expect(actual).toEqual(new Date(Date.UTC(2026, 1, 28, 12)));
     });
   },
 });
