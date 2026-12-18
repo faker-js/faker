@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitest/config';
-import config from './vitest.config';
+import config from './vitest.config.ts';
 
 delete config.test?.coverage;
 delete config.test?.typecheck;

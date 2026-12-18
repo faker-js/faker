@@ -39,6 +39,9 @@ jobs:
             exit 1
           fi
 
+      - name: Purge snapshots
+        run: find test -type d -name '__snapshots__' -prune -exec rm -rf {} +
+
       - name: Generate code
         id: generate
         run: |
