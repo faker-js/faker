@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeMedicalProcedure > snapshots > seed 42 > noArgs 1`] = `"Heart Transplant"`;
+
+exports[`fakeMedicalProcedure > snapshots > seed 1211 > noArgs 1`] = `"Tympanoplasty"`;
+
+exports[`fakeMedicalProcedure > snapshots > seed 1337 > noArgs 1`] = `"Defibrillator Implantation"`;
