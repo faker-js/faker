@@ -1,0 +1,34 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`location > LocationModule public api 1`] = `
+[
+  "buildingNumber",
+  "cardinalDirection",
+  "city",
+  "continent",
+  "country",
+  "countryCode",
+  "county",
+  "direction",
+  "language",
+  "latitude",
+  "longitude",
+  "nearbyGPSCoordinate",
+  "ordinalDirection",
+  "postalAddress",
+  "secondaryAddress",
+  "state",
+  "street",
+  "streetAddress",
+  "timeZone",
+  "zipCode",
+]
+`;
+
+exports[`location > SimpleLocationModule public api 1`] = `
+[
+  "latitude",
+  "longitude",
+  "nearbyGPSCoordinate",
+]
+`;
