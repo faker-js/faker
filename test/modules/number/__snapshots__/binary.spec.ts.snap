@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeNumberBinary > snapshots > seed 42 > noArgs 1`] = `"0"`;
+
+exports[`fakeNumberBinary > snapshots > seed 42 > with options 1`] = `"100"`;
+
+exports[`fakeNumberBinary > snapshots > seed 42 > with value 1`] = `"0"`;
+
+exports[`fakeNumberBinary > snapshots > seed 1211 > noArgs 1`] = `"1"`;
+
+exports[`fakeNumberBinary > snapshots > seed 1211 > with options 1`] = `"1010"`;
+
+exports[`fakeNumberBinary > snapshots > seed 1211 > with value 1`] = `"1"`;
+
+exports[`fakeNumberBinary > snapshots > seed 1337 > noArgs 1`] = `"0"`;
+
+exports[`fakeNumberBinary > snapshots > seed 1337 > with options 1`] = `"10"`;
+
+exports[`fakeNumberBinary > snapshots > seed 1337 > with value 1`] = `"0"`;

@@ -1,0 +1,49 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeNumberBigInt > snapshots > seed 42 > noArgs 1`] = `374540118847362n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 42 > with big options 1`] = `19556777749482489605814694n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 42 > with bigint value 1`] = `46n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 42 > with boolean value 1`] = `0n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 42 > with multipleOf 1`] = `374540118848147n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 42 > with number value 1`] = `16n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 42 > with options 1`] = `-1n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 42 > with string value 1`] = `26n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 1211 > noArgs 1`] = `928520153902584n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 1211 > with big options 1`] = `25442250580110979794946298n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 1211 > with bigint value 1`] = `115n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 1211 > with boolean value 1`] = `1n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 1211 > with multipleOf 1`] = `928520153903060n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 1211 > with number value 1`] = `39n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 1211 > with options 1`] = `61n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 1211 > with string value 1`] = `64n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 1337 > noArgs 1`] = `262024675015581n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 1337 > with big options 1`] = `27379244885156992800029992n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 1337 > with bigint value 1`] = `32n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 1337 > with boolean value 1`] = `0n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 1337 > with multipleOf 1`] = `262024675010357n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 1337 > with number value 1`] = `11n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 1337 > with options 1`] = `-13n`;
+
+exports[`fakeNumberBigInt > snapshots > seed 1337 > with string value 1`] = `18n`;
