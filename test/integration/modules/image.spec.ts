@@ -2,9 +2,16 @@
  * Integration tests for the image methods ensuring that the returned urls work.
  */
 import https from 'node:https';
-import { resolve as urlResolve } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { faker } from '../../../src/locale/en';
+import { createFakerCore } from '../../../src/core';
+import {
+  fakeImageAvatar,
+  fakeImageAvatarGitHub,
+  fakeImagePersonPortrait,
+  fakeImageUrl,
+  fakeImageUrlLoremFlickr,
+  fakeImageUrlPicsumPhotos,
+} from '../../../src/modules/image';
 
 /**
  * Checks that the given address is a working https address.
@@ -34,8 +41,9 @@ async function assertWorkingUrl(address: string): Promise<void> {
           } else if (statusCode === 200) {
             resolve(true);
           } else if (location && statusCode >= 300 && statusCode < 400) {
-            const newAddress = urlResolve(address, location);
-            assertWorkingUrl(newAddress)
+            // Run inside a promise to catch any async errors
+            Promise.resolve()
+              .then(() => assertWorkingUrl(new URL(location, address).href))
               .then(() => resolve(true))
               .catch((error: unknown) => {
                 reject(
@@ -59,60 +67,73 @@ async function assertWorkingUrl(address: string): Promise<void> {
   ).resolves.toBe(true);
 }
 
+const fakerCore = createFakerCore();
+
 describe('image', () => {
   describe('avatar', () => {
     it('should return a random avatar url', async () => {
-      const actual = faker.image.avatar();
+      const actual = fakeImageAvatar(fakerCore);
+
       await assertWorkingUrl(actual);
     });
   });
 
   describe('avatarGitHub', () => {
     it('should return a random avatar url from GitHub', async () => {
-      const actual = faker.image.avatarGitHub();
+      const actual = fakeImageAvatarGitHub(fakerCore);
+
       await assertWorkingUrl(actual);
     });
   });
 
   describe('personPortrait', () => {
     it('should return a random asset url', async () => {
-      const actual = faker.image.personPortrait();
+      const actual = fakeImagePersonPortrait(fakerCore);
+
       await assertWorkingUrl(actual);
     });
   });
 
   describe('url', () => {
     it('should return a random image url', async () => {
-      const actual = faker.image.url();
+      const actual = fakeImageUrl(fakerCore);
+
       await assertWorkingUrl(actual);
     });
 
     it('should return a random image url with a width', async () => {
-      const actual = faker.image.url({ width: 100 });
+      const actual = fakeImageUrl(fakerCore, { width: 100 });
+
       await assertWorkingUrl(actual);
     });
 
     it('should return a random image url with a height', async () => {
-      const actual = faker.image.url({ height: 100 });
+      const actual = fakeImageUrl(fakerCore, { height: 100 });
+
       await assertWorkingUrl(actual);
     });
 
     it('should return a random image url with a width and height', async () => {
-      const actual = faker.image.url({ width: 128, height: 64 });
+      const actual = fakeImageUrl(fakerCore, { width: 128, height: 64 });
+
       await assertWorkingUrl(actual);
     });
   });
 
-  describe('urlLoremFlickr', () => {
+  // TODO @ST-DDT 2026-12-16: Remove fakeImageUrlLoremFlickr along with this test for v11
+  // oxlint-disable-next-line vitest/no-disabled-tests -- Fails every time - method deprecated for removal
+  describe.skip('urlLoremFlickr', () => {
     it('should return a random image url from LoremFlickr', async () => {
-      const actual = faker.image.urlLoremFlickr();
+      const actual = fakeImageUrlLoremFlickr(fakerCore);
+
       await assertWorkingUrl(actual);
     });
   });
 
   describe('urlPicsumPhotos', () => {
     it('should return a random image url from PicsumPhotos', async () => {
-      const actual = faker.image.urlPicsumPhotos();
+      const actual = fakeImageUrlPicsumPhotos(fakerCore);
+
       await assertWorkingUrl(actual);
     });
   });
