@@ -34,6 +34,7 @@ import { faker as fakerEN_ZA } from './en_ZA';
 import { faker as fakerEO } from './eo';
 import { faker as fakerES } from './es';
 import { faker as fakerES_MX } from './es_MX';
+import { faker as fakerES_UY } from './es_UY';
 import { faker as fakerFA } from './fa';
 import { faker as fakerFI } from './fi';
 import { faker as fakerFR } from './fr';
@@ -115,6 +116,7 @@ export { faker as fakerEN_ZA } from './en_ZA';
 export { faker as fakerEO } from './eo';
 export { faker as fakerES } from './es';
 export { faker as fakerES_MX } from './es_MX';
+export { faker as fakerES_UY } from './es_UY';
 export { faker as fakerFA } from './fa';
 export { faker as fakerFI } from './fi';
 export { faker as fakerFR } from './fr';
@@ -197,6 +199,7 @@ export const allFakers = {
   eo: fakerEO,
   es: fakerES,
   es_MX: fakerES_MX,
+  es_UY: fakerES_UY,
   fa: fakerFA,
   fi: fakerFI,
   fr: fakerFR,

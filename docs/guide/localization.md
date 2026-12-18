@@ -81,6 +81,7 @@ In this example there are 5 locales. Each of these is checked in order, and the 
 | [`eo`](/locales/eo.md)                     | Esperanto                      | `fakerEO`           |
 | [`es`](/locales/es.md)                     | Spanish                        | `fakerES`           |
 | [`es_MX`](/locales/es_MX.md)               | Spanish (Mexico)               | `fakerES_MX`        |
+| [`es_UY`](/locales/es_UY.md)               | Spanish (Uruguay)              | `fakerES_UY`        |
 | [`fa`](/locales/fa.md)                     | Farsi/Persian                  | `fakerFA`           |
 | [`fi`](/locales/fi.md)                     | Finnish                        | `fakerFI`           |
 | [`fr`](/locales/fr.md)                     | French                         | `fakerFR`           |
