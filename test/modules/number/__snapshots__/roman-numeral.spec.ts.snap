@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 42 > noArgs 1`] = `"MCDXCVIII"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 42 > with max as 3999 1`] = `"MCDXCVIII"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 42 > with min and max 1`] = `"CCL"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 42 > with min as 1 1`] = `"MCDXCVIII"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 42 > with number value 1`] = `"CCCLXXV"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 42 > with only max 1`] = `"LXII"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 42 > with only min 1`] = `"MDI"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 1211 > noArgs 1`] = `"MMMDCCXIV"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 1211 > with max as 3999 1`] = `"MMMDCCXIV"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 1211 > with min and max 1`] = `"CDLXXIV"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 1211 > with min as 1 1`] = `"MMMDCCXIV"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 1211 > with number value 1`] = `"CMXXIX"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 1211 > with only max 1`] = `"CLIV"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 1211 > with only min 1`] = `"MMMDCCXIV"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 1337 > noArgs 1`] = `"MXLVIII"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 1337 > with max as 3999 1`] = `"MXLVIII"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 1337 > with min and max 1`] = `"CCV"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 1337 > with min as 1 1`] = `"MXLVIII"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 1337 > with number value 1`] = `"CCLXIII"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 1337 > with only max 1`] = `"XLIV"`;
+
+exports[`fakeNumberRomanNumeral > snapshots > seed 1337 > with only min 1`] = `"MLI"`;
