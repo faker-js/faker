@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakePersonFullName > snapshots > seed 42 > noArgs 1`] = `"Nikita Cormier"`;
+
+exports[`fakePersonFullName > snapshots > seed 42 > with all (sex) 1`] = `"John Doe"`;
+
+exports[`fakePersonFullName > snapshots > seed 42 > with firstName 1`] = `"John Reynolds-Mitchell"`;
+
+exports[`fakePersonFullName > snapshots > seed 42 > with lastName 1`] = `"Nikita Doe"`;
+
+exports[`fakePersonFullName > snapshots > seed 42 > with sex 1`] = `"Valentina Mitchell"`;
+
+exports[`fakePersonFullName > snapshots > seed 1211 > noArgs 1`] = `"Dallas Parisian-Pfannerstill"`;
+
+exports[`fakePersonFullName > snapshots > seed 1211 > with all (sex) 1`] = `"John Doe PhD"`;
+
+exports[`fakePersonFullName > snapshots > seed 1211 > with firstName 1`] = `"Mr. John Ernser MD"`;
+
+exports[`fakePersonFullName > snapshots > seed 1211 > with lastName 1`] = `"Mr. Dallas Doe MD"`;
+
+exports[`fakePersonFullName > snapshots > seed 1211 > with sex 1`] = `"Schuyler Zieme"`;
+
+exports[`fakePersonFullName > snapshots > seed 1337 > noArgs 1`] = `"Elda Hamilton"`;
+
+exports[`fakePersonFullName > snapshots > seed 1337 > with all (sex) 1`] = `"John Doe"`;
+
+exports[`fakePersonFullName > snapshots > seed 1337 > with firstName 1`] = `"John Gorczany"`;
+
+exports[`fakePersonFullName > snapshots > seed 1337 > with lastName 1`] = `"Elda Doe"`;
+
+exports[`fakePersonFullName > snapshots > seed 1337 > with sex 1`] = `"Candace Klocko"`;
