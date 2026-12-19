@@ -1,4 +1,5 @@
 import type { FakerCore } from '../../core';
+import { deprecated } from '../../internal/deprecated';
 
 /**
  * Replaces the `{{placeholder}}` patterns in the given string mustache style.
@@ -17,6 +18,8 @@ import type { FakerCore } from '../../core';
  *
  * @since 11.0.0
  *
+ * @deprecated Use `String.prototype.replaceAll()` instead.
+ *
  * @experimental
  */
 export function fakeHelpersMustache(
@@ -24,6 +27,13 @@ export function fakeHelpersMustache(
   text: string | undefined,
   data: Record<string, string | Parameters<string['replace']>[1]>
 ): string {
+  deprecated({
+    deprecated: 'faker.helpers.mustache()',
+    proposed: 'String.prototype.replaceAll()',
+    since: '11.0',
+    until: '12.0',
+  });
+
   if (text == null) {
     return '';
   }
