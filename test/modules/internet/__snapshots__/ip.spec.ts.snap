@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeInternetIp > snapshots > seed 42 > noArgs 1`] = `"243.98.3.69"`;
+
+exports[`fakeInternetIp > snapshots > seed 1211 > noArgs 1`] = `"d4fe:fa7f:baec:9dc4:c48f:a8eb:f46f:b7c8"`;
+
+exports[`fakeInternetIp > snapshots > seed 1337 > noArgs 1`] = `"40.159.131.70"`;

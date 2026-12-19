@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeInternetHttpStatusCode > snapshots > seed 42 > noArgs 1`] = `226`;
+
+exports[`fakeInternetHttpStatusCode > snapshots > seed 42 > with options 1`] = `410`;
+
+exports[`fakeInternetHttpStatusCode > snapshots > seed 1211 > noArgs 1`] = `510`;
+
+exports[`fakeInternetHttpStatusCode > snapshots > seed 1211 > with options 1`] = `429`;
+
+exports[`fakeInternetHttpStatusCode > snapshots > seed 1337 > noArgs 1`] = `201`;
+
+exports[`fakeInternetHttpStatusCode > snapshots > seed 1337 > with options 1`] = `407`;

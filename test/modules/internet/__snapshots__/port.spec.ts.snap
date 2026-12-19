@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeInternetPort > snapshots > seed 42 > noArgs 1`] = `24546`;
+
+exports[`fakeInternetPort > snapshots > seed 1211 > noArgs 1`] = `60851`;
+
+exports[`fakeInternetPort > snapshots > seed 1337 > noArgs 1`] = `17172`;

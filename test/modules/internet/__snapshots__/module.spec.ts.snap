@@ -1,0 +1,27 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`internet > InternetModule public api 1`] = `
+[
+  "displayName",
+  "domainName",
+  "domainSuffix",
+  "domainWord",
+  "email",
+  "emoji",
+  "exampleEmail",
+  "httpMethod",
+  "httpStatusCode",
+  "ip",
+  "ipv4",
+  "ipv6",
+  "jwt",
+  "jwtAlgorithm",
+  "mac",
+  "password",
+  "port",
+  "protocol",
+  "url",
+  "userAgent",
+  "username",
+]
+`;
