@@ -1,0 +1,169 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 42 > near origin 1`] = `
+[
+  0.09716177782431099,
+  -0.0966009319947716,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 42 > noArgs 1`] = `
+[
+  -22.5828,
+  162.2572,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 42 > only isMetric 1`] = `
+[
+  -22.5828,
+  162.2572,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 42 > only radius 1`] = `
+[
+  -22.5828,
+  162.2572,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 42 > with origin and isMetric 1`] = `
+[
+  37.06038001199696,
+  -13.060031481137685,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 42 > with origin and radius 1`] = `
+[
+  37.14574901717946,
+  -13.144907711778615,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 42 > with origin, radius and isMetric 1`] = `
+[
+  37.09056366755245,
+  -13.090040907920184,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 42 > with radius and isMetric 1`] = `
+[
+  -22.5828,
+  162.2572,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 1211 > near origin 1`] = `
+[
+  -0.0559064403336199,
+  0.11599406649133925,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 1211 > noArgs 1`] = `
+[
+  77.1337,
+  141.6498,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 1211 > only isMetric 1`] = `
+[
+  77.1337,
+  141.6498,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 1211 > only radius 1`] = `
+[
+  77.1337,
+  141.6498,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 1211 > with origin and isMetric 1`] = `
+[
+  36.96526016799632,
+  -12.927922179282291,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 1211 > with origin and radius 1`] = `
+[
+  36.91613839546868,
+  -12.826004866809171,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 1211 > with origin, radius and isMetric 1`] = `
+[
+  36.94789219602537,
+  -12.891887302377313,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 1211 > with radius and isMetric 1`] = `
+[
+  77.1337,
+  141.6498,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 1337 > near origin 1`] = `
+[
+  0.022796893471297014,
+  -0.00172567387755862,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 1337 > noArgs 1`] = `
+[
+  -42.8356,
+  -122.8738,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 1337 > only isMetric 1`] = `
+[
+  -42.8356,
+  -122.8738,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 1337 > only radius 1`] = `
+[
+  -42.8356,
+  -122.8738,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 1337 > with origin and isMetric 1`] = `
+[
+  37.014162112434576,
+  -13.001072040254485,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 1337 > with origin and radius 1`] = `
+[
+  37.034199804933436,
+  -13.002588848786104,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 1337 > with origin, radius and isMetric 1`] = `
+[
+  37.02125209810485,
+  -13.001608736321373,
+]
+`;
+
+exports[`fakeLocationNearbyGPSCoordinate > snapshots > seed 1337 > with radius and isMetric 1`] = `
+[
+  -42.8356,
+  -122.8738,
+]
+`;
