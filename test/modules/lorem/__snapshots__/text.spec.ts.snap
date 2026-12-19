@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeLoremText > snapshots > seed 42 > noArgs 1`] = `"Patruus armarium armarium adsum usitas paulatim suggero accusator. Tristis benevolentia attonbitus auctus cognomen esse custodia clamo perspiciatis apud. Copiose defleo territo aveho doloribus. Adipiscor pectus assumenda advoco vinum vociferor titulus. Alter stella decerno animus deputo. Verbera caute somniculosus."`;
+
+exports[`fakeLoremText > snapshots > seed 1211 > noArgs 1`] = `
+"Vulpes spectaculum stillicidium tendo.
+Suasoria tonsor tenuis sollers tripudio.
+Usque unde blanditiis officia aveho corpus.
+Tener crux video expedita voluptas caelestis coepi suffragium eligendi conscendo.
+Crastinus celer color atque laboriosam suasoria apud subseco depromo."
+`;
+
+exports[`fakeLoremText > snapshots > seed 1337 > noArgs 1`] = `"Degenero commemoro eaque cedo voluptatibus. Ancilla creptio quisquam ante vorago decipio testimonium thalassinus."`;
