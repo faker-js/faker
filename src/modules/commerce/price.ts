@@ -1,31 +1,47 @@
 import type { FakerCore } from '../../core';
+import { FakerError } from '../../errors/faker-error';
 import { fakeHelpersWeightedArrayElement } from '../helpers/weighted-array-element';
 import { fakeNumberFloat } from '../number/float';
 import { fakeNumberInt } from '../number/int';
 
 /**
+ * Returns a weighted random last digit for price generation.
+ *
+ * @param fakerCore The FakerCore instance to use for generating the last digit.
+ */
+function lastDigit(fakerCore: FakerCore): number | null {
+  return fakeHelpersWeightedArrayElement(fakerCore, [
+    { weight: 5, value: 9 },
+    { weight: 3, value: 5 },
+    { weight: 2, value: null }, // Keep as is
+  ]);
+}
+
+/**
  * Generates a price between min and max (inclusive).
- *
- * To better represent real-world prices, when `options.dec` is greater than `0`, the final decimal digit in the returned string will be generated as follows:
- *
- * - 50% of the time: `9`
- * - 30% of the time: `5`
- * - 10% of the time: `0`
- * - 10% of the time: a random digit from `0` to `9`
+ * Prices are likely to end in a sequence of 9s or a single 5.
  *
  * @param fakerCore The FakerCore to use.
  * @param options An options object.
  * @param options.min The minimum price. Defaults to `1`.
  * @param options.max The maximum price. Defaults to `1000`.
- * @param options.dec The number of decimal places. Defaults to `2`.
- * @param options.symbol The currency value to use. Defaults to `''`.
+ * @param options.significantDigits The number of significant digits.
+ * This can be used to avoid overly precise prices.
+ * e.g. something costing a million would not need all the decimal precision.
+ * Must be an integer between 1 and 10.
+ * Defaults to `5`.
+ *
+ * @throws {FakerError} When `min` is greater than `max`.
+ * @throws {FakerError} When `significantDigits` is not an integer between 1 and 10.
  *
  * @example
- * fakeCommercePrice(fakerCore) // '828.07'
- * fakeCommercePrice(fakerCore, { min: 100 }) // '904.19'
- * fakeCommercePrice(fakerCore, { min: 100, max: 200 }) // '154.55'
- * fakeCommercePrice(fakerCore, { min: 100, max: 200, dec: 0 }) // '133'
- * fakeCommercePrice(fakerCore, { min: 100, max: 200, dec: 0, symbol: '$' }) // '$114'
+ * fakeCommercePrice(fakerCore) // 828.07
+ * fakeCommercePrice(fakerCore, { min: 100 }) // 904.19
+ * fakeCommercePrice(fakerCore, { min: 100, max: 200 }) // 154.55
+ * fakeCommercePrice(fakerCore, { min: 100, max: 200, significantDigits: 1 }) // 100
+ * fakeCommercePrice(fakerCore, { min: 100, max: 200, significantDigits: 2 }) // 190
+ * fakeCommercePrice(fakerCore, { min: 100, max: 200, significantDigits: 3 }) // 125
+ * fakeCommercePrice(fakerCore, { min: 100, max: 200, significantDigits: 5 }) // 199.99
  *
  * @since 11.0.0
  *
@@ -47,58 +63,62 @@ export function fakeCommercePrice(
      */
     max?: number;
     /**
-     * The number of decimal places.
+     * The number of significant digits.
+     * This can be used to avoid overly precise prices.
+     * e.g. something costing a million would not need all the decimal precision.
+     * Must be an integer between 1 and 10.
      *
-     * @default 2
+     * @default 5
      */
-    dec?: number;
-    /**
-     * The currency value to use.
-     *
-     * @default ''
-     */
-    symbol?: string;
+    significantDigits?: number;
   } = {}
-): string {
-  const { dec = 2, max = 1000, min = 1, symbol = '' } = options;
+): number {
+  const { min = 1, max = 1000, significantDigits = 5 } = options;
 
-  if (min < 0 || max < 0) {
-    return `${symbol}0`;
+  if (
+    !Number.isSafeInteger(significantDigits) ||
+    significantDigits < 1 ||
+    significantDigits > 10
+  ) {
+    throw new FakerError(
+      'significantDigits must be an integer between 1 and 10.'
+    );
   }
 
-  if (min === max) {
-    return `${symbol}${min.toFixed(dec)}`;
+  const value = fakeNumberFloat(fakerCore, { min, max });
+
+  if (value === 0) {
+    return 0;
   }
 
-  const generated = fakeNumberFloat(fakerCore, {
-    min,
-    max,
-    fractionDigits: dec,
-  });
+  const exponent =
+    Math.floor(Math.log10(Math.abs(value))) - significantDigits + 1;
+  const factor = 10 ** exponent;
 
-  if (dec === 0) {
-    return `${symbol}${generated.toFixed(dec)}`;
+  const sign = Math.sign(value);
+  const scaledDigits = Math.floor(Math.abs(value) / factor);
+
+  let finalDigitsScale = 10;
+  let finalDigits = significantDigits > 1 ? lastDigit(fakerCore) : null;
+  if (finalDigits === 9) {
+    const repeat = fakeNumberInt(fakerCore, {
+      min: 0,
+      max: significantDigits - 2,
+    });
+    for (let i = 0; i < repeat; i++) {
+      finalDigits = finalDigits * 10 + 9;
+      finalDigitsScale *= 10;
+    }
   }
 
-  const oldLastDigit = (generated * 10 ** dec) % 10;
-  const newLastDigit = fakeHelpersWeightedArrayElement(fakerCore, [
-    { weight: 5, value: 9 },
-    { weight: 3, value: 5 },
-    { weight: 1, value: 0 },
-    {
-      weight: 1,
-      value: fakeNumberInt(fakerCore, { min: 0, max: 9 }),
-    },
-  ]);
+  const fixedDigits =
+    finalDigits == null
+      ? scaledDigits // Keep as is
+      : Math.floor(scaledDigits / finalDigitsScale) * finalDigitsScale +
+        finalDigits;
 
-  const fraction = (1 / 10) ** dec;
-  const oldLastDigitValue = oldLastDigit * fraction;
-  const newLastDigitValue = newLastDigit * fraction;
-  const combined = generated - oldLastDigitValue + newLastDigitValue;
+  const decimalPlaces = Math.max(0, -exponent);
+  const result = Number((sign * fixedDigits * factor).toFixed(decimalPlaces));
 
-  if (min <= combined && combined <= max) {
-    return `${symbol}${combined.toFixed(dec)}`;
-  }
-
-  return `${symbol}${generated.toFixed(dec)}`;
+  return Math.min(max, Math.max(min, result));
 }

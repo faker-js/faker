@@ -54,28 +54,30 @@ export class CommerceModule extends ModuleBase {
 
   /**
    * Generates a price between min and max (inclusive).
-   *
-   * To better represent real-world prices, when `options.dec` is greater than `0`, the final decimal digit in the returned string will be generated as follows:
-   *
-   * - 50% of the time: `9`
-   * - 30% of the time: `5`
-   * - 10% of the time: `0`
-   * - 10% of the time: a random digit from `0` to `9`
+   * Prices are likely to end in a sequence of 9s or a single 5.
    *
    * @param options An options object.
    * @param options.min The minimum price. Defaults to `1`.
    * @param options.max The maximum price. Defaults to `1000`.
-   * @param options.dec The number of decimal places. Defaults to `2`.
-   * @param options.symbol The currency value to use. Defaults to `''`.
+   * @param options.significantDigits The number of significant digits.
+   * This can be used to avoid overly precise prices.
+   * e.g. something costing a million would not need all the decimal precision.
+   * Must be an integer between 1 and 10.
+   * Defaults to `5`.
+   *
+   * @throws {FakerError} When `min` is greater than `max`.
+   * @throws {FakerError} When `significantDigits` is not an integer between 1 and 10.
    *
    * @example
-   * faker.commerce.price() // '828.07'
-   * faker.commerce.price({ min: 100 }) // '904.19'
-   * faker.commerce.price({ min: 100, max: 200 }) // '154.55'
-   * faker.commerce.price({ min: 100, max: 200, dec: 0 }) // '133'
-   * faker.commerce.price({ min: 100, max: 200, dec: 0, symbol: '$' }) // '$114'
+   * faker.commerce.price() // 828.07
+   * faker.commerce.price({ min: 100 }) // 904.19
+   * faker.commerce.price({ min: 100, max: 200 }) // 154.55
+   * faker.commerce.price({ min: 100, max: 200, significantDigits: 1 }) // 100
+   * faker.commerce.price({ min: 100, max: 200, significantDigits: 2 }) // 190
+   * faker.commerce.price({ min: 100, max: 200, significantDigits: 3 }) // 125
+   * faker.commerce.price({ min: 100, max: 200, significantDigits: 5 }) // 199.99
    *
-   * @since 3.0.0
+   * @since 11.0.0
    */
   price(
     options: {
@@ -92,19 +94,16 @@ export class CommerceModule extends ModuleBase {
        */
       max?: number;
       /**
-       * The number of decimal places.
+       * The number of significant digits.
+       * This can be used to avoid overly precise prices.
+       * e.g. something costing a million would not need all the decimal precision.
+       * Must be an integer between 1 and 10.
        *
-       * @default 2
+       * @default 5
        */
-      dec?: number;
-      /**
-       * The currency value to use.
-       *
-       * @default ''
-       */
-      symbol?: string;
+      significantDigits?: number;
     } = {}
-  ): string {
+  ): number {
     return fakeCommercePrice(this.fakerCore, options);
   }
 
