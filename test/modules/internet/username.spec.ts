@@ -58,6 +58,7 @@ testsFor(fakeInternetUsername, {
         firstName: 'Adèle',
         lastName: 'Smith',
       });
+
       expect(actual).includes('Adele');
       expect(actual).includes('Smith');
     });
@@ -67,6 +68,7 @@ testsFor(fakeInternetUsername, {
         firstName: 'Амос',
         lastName: 'Васильев',
       });
+
       expect(actual).includes('Amos');
     });
 
@@ -75,6 +77,7 @@ testsFor(fakeInternetUsername, {
         firstName: '大羽',
         lastName: '陳',
       });
+
       expect(actual).includes('hlzp8d');
     });
 
@@ -83,6 +86,7 @@ testsFor(fakeInternetUsername, {
         firstName: '🐼',
         lastName: '❤️',
       });
+
       expect(actual).includes('2qt8');
     });
   },
