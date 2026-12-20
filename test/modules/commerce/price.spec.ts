@@ -66,6 +66,12 @@ testsFor(fakeCommercePrice, {
       }
     );
 
+    it('should return 0 when min and max are 0', () => {
+      const actual = fakeCommercePrice(fakerCore, { min: 0, max: 0 });
+
+      expect(actual).toBe(0);
+    });
+
     it('should handle significantDigits when min and max are equal', () => {
       const actual = fakeCommercePrice(fakerCore, {
         min: 100,
