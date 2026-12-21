@@ -1,0 +1,49 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHelpersArraySamples > snapshots > seed 42 > with array and count 1`] = `
+[
+  "o",
+  "!",
+  "r",
+]
+`;
+
+exports[`fakeHelpersArraySamples > snapshots > seed 42 > with array and count range 1`] = `
+[
+  "!",
+  "r",
+]
+`;
+
+exports[`fakeHelpersArraySamples > snapshots > seed 1211 > with array and count 1`] = `
+[
+  "!",
+  "d",
+  "l",
+]
+`;
+
+exports[`fakeHelpersArraySamples > snapshots > seed 1211 > with array and count range 1`] = `
+[
+  "d",
+  "l",
+  "!",
+  "r",
+  "r",
+]
+`;
+
+exports[`fakeHelpersArraySamples > snapshots > seed 1337 > with array and count 1`] = `
+[
+  "l",
+  "e",
+  "l",
+]
+`;
+
+exports[`fakeHelpersArraySamples > snapshots > seed 1337 > with array and count range 1`] = `
+[
+  "e",
+  "l",
+]
+`;
