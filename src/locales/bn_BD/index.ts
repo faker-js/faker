@@ -6,6 +6,7 @@ import type { LocaleDefinition } from '../../definitions';
 import date from './date';
 import location from './location';
 import metadata from './metadata';
+import person from './person';
 
 /**
  * The locale data for the `bn_BD` locale.
@@ -17,6 +18,7 @@ const bn_BD: LocaleDefinition = {
   date,
   location,
   metadata,
+  person,
 };
 
 export default bn_BD;
