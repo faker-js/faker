@@ -75,11 +75,13 @@ In this example there are 5 locales. Each of these is checked in order, and the 
 | [`en_IN`](/locales/en_IN.md)               | English (India)                | `fakerEN_IN`        |
 | [`en_NG`](/locales/en_NG.md)               | English (Nigeria)              | `fakerEN_NG`        |
 | [`en_NP`](/locales/en_NP.md)               | English (Nepal)                | `fakerEN_NP`        |
+| [`en_PK`](/locales/en_PK.md)               | English (Pakistan)             | `fakerEN_PK`        |
 | [`en_US`](/locales/en_US.md)               | English (United States)        | `fakerEN_US`        |
 | [`en_ZA`](/locales/en_ZA.md)               | English (South Africa)         | `fakerEN_ZA`        |
 | [`eo`](/locales/eo.md)                     | Esperanto                      | `fakerEO`           |
 | [`es`](/locales/es.md)                     | Spanish                        | `fakerES`           |
 | [`es_MX`](/locales/es_MX.md)               | Spanish (Mexico)               | `fakerES_MX`        |
+| [`es_UY`](/locales/es_UY.md)               | Spanish (Uruguay)              | `fakerES_UY`        |
 | [`fa`](/locales/fa.md)                     | Farsi/Persian                  | `fakerFA`           |
 | [`fi`](/locales/fi.md)                     | Finnish                        | `fakerFI`           |
 | [`fr`](/locales/fr.md)                     | French                         | `fakerFR`           |
@@ -97,6 +99,7 @@ In this example there are 5 locales. Each of these is checked in order, and the 
 | [`it`](/locales/it.md)                     | Italian                        | `fakerIT`           |
 | [`ja`](/locales/ja.md)                     | Japanese                       | `fakerJA`           |
 | [`ka_GE`](/locales/ka_GE.md)               | Georgian (Georgia)             | `fakerKA_GE`        |
+| [`kk_KZ`](/locales/kk_KZ.md)               | Kazakh (Kazakhstan)            | `fakerKK_KZ`        |
 | [`ko`](/locales/ko.md)                     | Korean                         | `fakerKO`           |
 | [`ku_ckb`](/locales/ku_ckb.md)             | Kurdish (Sorani)               | `fakerKU_ckb`       |
 | [`ku_kmr_latin`](/locales/ku_kmr_latin.md) | Kurdish (Kurmanji, Latin)      | `fakerKU_kmr_latin` |

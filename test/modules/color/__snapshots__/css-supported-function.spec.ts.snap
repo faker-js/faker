@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeColorCssSupportedFunction > snapshots > seed 42 > noArgs 1`] = `"hsla"`;
+
+exports[`fakeColorCssSupportedFunction > snapshots > seed 1211 > noArgs 1`] = `"color"`;
+
+exports[`fakeColorCssSupportedFunction > snapshots > seed 1337 > noArgs 1`] = `"hsl"`;

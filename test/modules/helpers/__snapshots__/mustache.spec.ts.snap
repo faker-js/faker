@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHelpersMustache > snapshots > seed 42 > template with method 1`] = `"Hello John!"`;
+
+exports[`fakeHelpersMustache > snapshots > seed 42 > template with string 1`] = `"Hello John!"`;
+
+exports[`fakeHelpersMustache > snapshots > seed 1211 > template with method 1`] = `"Hello John!"`;
+
+exports[`fakeHelpersMustache > snapshots > seed 1211 > template with string 1`] = `"Hello John!"`;
+
+exports[`fakeHelpersMustache > snapshots > seed 1337 > template with method 1`] = `"Hello John!"`;
+
+exports[`fakeHelpersMustache > snapshots > seed 1337 > template with string 1`] = `"Hello John!"`;

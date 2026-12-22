@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeCommerceProductName > snapshots > seed 42 > noArgs 1`] = `"Handcrafted Wooden Sausages"`;
+
+exports[`fakeCommerceProductName > snapshots > seed 1211 > noArgs 1`] = `"Tasty Steel Cheese"`;
+
+exports[`fakeCommerceProductName > snapshots > seed 1337 > noArgs 1`] = `"Frozen Bronze Chicken"`;

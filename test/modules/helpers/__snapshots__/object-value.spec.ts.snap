@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHelpersObjectValue > snapshots > seed 42 > simple 1`] = `2`;
+
+exports[`fakeHelpersObjectValue > snapshots > seed 1211 > simple 1`] = `3`;
+
+exports[`fakeHelpersObjectValue > snapshots > seed 1337 > simple 1`] = `1`;

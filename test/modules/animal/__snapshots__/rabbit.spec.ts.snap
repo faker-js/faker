@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeAnimalRabbit > snapshots > seed 42 > noArgs 1`] = `"English Spot"`;
+
+exports[`fakeAnimalRabbit > snapshots > seed 1211 > noArgs 1`] = `"Silver Marten"`;
+
+exports[`fakeAnimalRabbit > snapshots > seed 1337 > noArgs 1`] = `"Cinnamon"`;

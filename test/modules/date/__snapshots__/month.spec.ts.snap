@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeDateMonth > snapshots > seed 42 > noArgs 1`] = `"January"`;
+
+exports[`fakeDateMonth > snapshots > seed 42 > with abbreviated = true 1`] = `"Jan"`;
+
+exports[`fakeDateMonth > snapshots > seed 42 > with abbreviated = true and context = true 1`] = `"Jan"`;
+
+exports[`fakeDateMonth > snapshots > seed 42 > with context = true 1`] = `"January"`;
+
+exports[`fakeDateMonth > snapshots > seed 1211 > noArgs 1`] = `"September"`;
+
+exports[`fakeDateMonth > snapshots > seed 1211 > with abbreviated = true 1`] = `"Sep"`;
+
+exports[`fakeDateMonth > snapshots > seed 1211 > with abbreviated = true and context = true 1`] = `"Sep"`;
+
+exports[`fakeDateMonth > snapshots > seed 1211 > with context = true 1`] = `"September"`;
+
+exports[`fakeDateMonth > snapshots > seed 1337 > noArgs 1`] = `"February"`;
+
+exports[`fakeDateMonth > snapshots > seed 1337 > with abbreviated = true 1`] = `"Feb"`;
+
+exports[`fakeDateMonth > snapshots > seed 1337 > with abbreviated = true and context = true 1`] = `"Feb"`;
+
+exports[`fakeDateMonth > snapshots > seed 1337 > with context = true 1`] = `"February"`;

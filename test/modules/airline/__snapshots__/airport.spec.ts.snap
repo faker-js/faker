@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeAirlineAirport > snapshots > seed 42 > noArgs 1`] = `
+{
+  "iataCode": "ATL",
+  "name": "Hartsfield-Jackson Atlanta International Airport",
+}
+`;
+
+exports[`fakeAirlineAirport > snapshots > seed 1211 > noArgs 1`] = `
+{
+  "iataCode": "TUN",
+  "name": "Tunis Carthage International Airport",
+}
+`;
+
+exports[`fakeAirlineAirport > snapshots > seed 1337 > noArgs 1`] = `
+{
+  "iataCode": "DEN",
+  "name": "Denver International Airport",
+}
+`;
