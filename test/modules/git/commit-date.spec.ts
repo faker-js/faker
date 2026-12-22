@@ -15,12 +15,12 @@ testsFor(fakeGitCommitDate, {
   },
   seeded: (fakerCore) => {
     it('should return a random commitDate', () => {
-      const commitDate = fakeGitCommitDate(fakerCore);
+      const actual = fakeGitCommitDate(fakerCore);
 
-      expect(commitDate).toBeTruthy();
-      expect(commitDate).toBeTypeOf('string');
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
 
-      const parts = commitDate.split(' ');
+      const parts = actual.split(' ');
       expect(parts).toHaveLength(6);
     });
   },
