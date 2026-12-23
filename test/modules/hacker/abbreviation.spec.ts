@@ -10,11 +10,11 @@ testsFor(fakeHackerAbbreviation, {
   },
   seeded: (fakerCore) => {
     it('should return a random abbreviation from array', () => {
-      const abbreviation = fakeHackerAbbreviation(fakerCore);
+      const actual = fakeHackerAbbreviation(fakerCore);
 
-      expect(abbreviation).toBeTypeOf('string');
-      expect(abbreviation.length).toBeGreaterThan(0);
-      expect(fakerCore.locale.hacker.abbreviation).toContain(abbreviation);
+      expect(actual).toBeTypeOf('string');
+      expect(actual.length).toBeGreaterThan(0);
+      expect(fakerCore.locale.hacker.abbreviation).toContain(actual);
     });
   },
 });

@@ -10,11 +10,11 @@ testsFor(fakeHackerAdjective, {
   },
   seeded: (fakerCore) => {
     it('should return a random adjective from array', () => {
-      const adjective = fakeHackerAdjective(fakerCore);
+      const actual = fakeHackerAdjective(fakerCore);
 
-      expect(adjective).toBeTypeOf('string');
-      expect(adjective.length).toBeGreaterThan(0);
-      expect(fakerCore.locale.hacker.adjective).toContain(adjective);
+      expect(actual).toBeTypeOf('string');
+      expect(actual.length).toBeGreaterThan(0);
+      expect(fakerCore.locale.hacker.adjective).toContain(actual);
     });
   },
 });

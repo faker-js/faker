@@ -10,11 +10,11 @@ testsFor(fakeHackerVerb, {
   },
   seeded: (fakerCore) => {
     it('should return a random verb from array', () => {
-      const verb = fakeHackerVerb(fakerCore);
+      const actual = fakeHackerVerb(fakerCore);
 
-      expect(verb).toBeTypeOf('string');
-      expect(verb.length).toBeGreaterThan(0);
-      expect(fakerCore.locale.hacker.verb).toContain(verb);
+      expect(actual).toBeTypeOf('string');
+      expect(actual.length).toBeGreaterThan(0);
+      expect(fakerCore.locale.hacker.verb).toContain(actual);
     });
   },
 });
