@@ -23,5 +23,14 @@ testsFor(fakeGitCommitDate, {
       const parts = actual.split(' ');
       expect(parts).toHaveLength(6);
     });
+
+    it('should return a commitDate within one day before refDate', () => {
+      const actual = new Date(fakeGitCommitDate(fakerCore, { refDate }));
+
+      expect(actual.getTime()).toBeLessThanOrEqual(Date.parse(refDate));
+      expect(actual.getTime()).toBeGreaterThanOrEqual(
+        Date.parse(refDate) - 24 * 60 * 60 * 1000
+      );
+    });
   },
 });
