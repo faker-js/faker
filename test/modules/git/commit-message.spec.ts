@@ -16,6 +16,7 @@ testsFor(fakeGitCommitMessage, {
       expect(actual).toBeTypeOf('string');
 
       const parts = actual.split(' ');
+
       expect(parts.length).toBeGreaterThanOrEqual(3);
     });
   },

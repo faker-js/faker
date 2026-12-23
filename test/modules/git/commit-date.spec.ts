@@ -21,6 +21,7 @@ testsFor(fakeGitCommitDate, {
       expect(actual).toBeTypeOf('string');
 
       const parts = actual.split(' ');
+
       expect(parts).toHaveLength(6);
     });
   },
