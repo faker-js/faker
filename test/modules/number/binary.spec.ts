@@ -31,6 +31,7 @@ testsFor(fakeNumberBinary, {
       expect(actual).toSatisfy(isBinary);
 
       const binaryNum = Number.parseInt(actual, 2);
+
       expect(binaryNum).toBeLessThanOrEqual(5);
     });
 
@@ -41,6 +42,7 @@ testsFor(fakeNumberBinary, {
       expect(actual).toSatisfy(isBinary);
 
       const binaryNum = Number.parseInt(actual, 2);
+
       expect(binaryNum).toBeLessThanOrEqual(255);
       expect(binaryNum).toBeGreaterThanOrEqual(15);
     });

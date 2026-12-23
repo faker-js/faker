@@ -49,6 +49,7 @@ testsFor(fakeNumberInt, {
           )
         ),
       ].toSorted();
+
       expect(results).toEqual([20, 30]);
     });
 
@@ -64,6 +65,7 @@ testsFor(fakeNumberInt, {
           )
         ),
       ].toSorted();
+
       expect(results).toEqual([10, 20, 30, 40, 50]);
     });
 

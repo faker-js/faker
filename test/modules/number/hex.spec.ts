@@ -35,6 +35,7 @@ testsFor(fakeNumberHex, {
       expect(actual).toSatisfy(isHexadecimal);
 
       const hexNum = Number.parseInt(actual, 16);
+
       expect(hexNum).toBeLessThanOrEqual(255);
       expect(hexNum).toBeGreaterThanOrEqual(15);
     });

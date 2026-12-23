@@ -28,6 +28,7 @@ testsFor(fakeNumberOctal, {
       expect(actual).toSatisfy(isOctal);
 
       const octalNum = Number.parseInt(actual, 8);
+
       expect(octalNum).toBeLessThanOrEqual(5);
     });
 
@@ -38,6 +39,7 @@ testsFor(fakeNumberOctal, {
       expect(actual).toSatisfy(isOctal);
 
       const octalNum = Number.parseInt(actual, 8);
+
       expect(octalNum).toBeLessThanOrEqual(255);
       expect(octalNum).toBeGreaterThanOrEqual(15);
     });

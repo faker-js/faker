@@ -181,6 +181,7 @@ testsFor(fakeNumberFloat, {
           max: 0.99,
           fractionDigits: 2,
         });
+
         expect(actual).toBe(Number(actual.toFixed(2)));
       }
     );
