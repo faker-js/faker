@@ -61,9 +61,11 @@ testsFor(fakeSystemCron, {
       try {
         const { fakeSystemCron } =
           await import('../../../src/modules/system/cron');
-        const fields = fakeSystemCron(fakerCore).split(' ');
+        const actual = fakeSystemCron(fakerCore);
+        const fields = actual.split(' ');
         const day = fields[2];
         const dayOfWeek = fields[4];
+
         expect(day).toBe('?');
         expect(dayOfWeek).not.toBe('?');
       } finally {
@@ -74,8 +76,10 @@ testsFor(fakeSystemCron, {
 
     it('should be able to return non-standard cron expressions', () => {
       const validResults = new Set('0123456789*@');
+      const actual = fakeSystemCron(fakerCore, { includeNonStandard: true });
+
       expect(
-        fakeSystemCron(fakerCore, { includeNonStandard: true })[0],
+        actual[0],
         'generated cron, string should contain standard or non-standard cron labels'
       ).toSatisfy((value: string) => validResults.has(value));
     });
