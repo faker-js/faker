@@ -66,71 +66,72 @@ testsFor(fakeStringAlphanumeric, {
 
     it('should be able to ban all alphabetic characters', () => {
       const exclude = [...'abcdefghijklmnopqrstuvwxyz'];
-      const alphaText = fakeStringAlphanumeric(fakerCore, {
+      const actual = fakeStringAlphanumeric(fakerCore, {
         length: 5,
         casing: 'lower',
         exclude,
       });
 
-      expect(alphaText).toHaveLength(5);
+      expect(actual).toHaveLength(5);
       for (const excludedChar of exclude) {
-        expect(alphaText).not.toContain(excludedChar);
+        expect(actual).not.toContain(excludedChar);
       }
     });
 
     it('should be able to ban all alphabetic characters via string', () => {
       const exclude = 'abcdefghijklmnopqrstuvwxyz';
-      const alphaText = fakeStringAlphanumeric(fakerCore, {
+      const actual = fakeStringAlphanumeric(fakerCore, {
         length: 5,
         casing: 'lower',
         exclude,
       });
 
-      expect(alphaText).toHaveLength(5);
+      expect(actual).toHaveLength(5);
       for (const excludedChar of exclude) {
-        expect(alphaText).not.toContain(excludedChar);
+        expect(actual).not.toContain(excludedChar);
       }
     });
 
     it('should be able to ban all numeric characters', () => {
       const exclude = [...'0123456789'];
-      const alphaText = fakeStringAlphanumeric(fakerCore, {
+      const actual = fakeStringAlphanumeric(fakerCore, {
         length: 5,
         exclude,
       });
 
-      expect(alphaText).toHaveLength(5);
+      expect(actual).toHaveLength(5);
       for (const excludedChar of exclude) {
-        expect(alphaText).not.toContain(excludedChar);
+        expect(actual).not.toContain(excludedChar);
       }
     });
 
     it('should be able to ban all numeric characters via string', () => {
       const exclude = '0123456789';
-      const alphaText = fakeStringAlphanumeric(fakerCore, {
+      const actual = fakeStringAlphanumeric(fakerCore, {
         length: 5,
         exclude,
       });
 
-      expect(alphaText).toHaveLength(5);
+      expect(actual).toHaveLength(5);
       for (const excludedChar of exclude) {
-        expect(alphaText).not.toContain(excludedChar);
+        expect(actual).not.toContain(excludedChar);
       }
     });
 
     it('should be able to handle mistake in excluded characters array', () => {
-      const alphaText = fakeStringAlphanumeric(fakerCore, {
+      const actual = fakeStringAlphanumeric(fakerCore, {
         length: 5,
         casing: 'lower',
         exclude: ['a', 'p', 'a'],
       });
 
-      expect(alphaText).toHaveLength(5);
-      expect(alphaText).toMatch(/^[0-9b-oq-z]{5}$/);
+      expect(actual).toHaveLength(5);
+      expect(actual).toMatch(/^[0-9b-oq-z]{5}$/);
     });
 
     it('should throw if all possible characters being excluded (string)', () => {
       const exclude = 'abcdefghijklmnopqrstuvwxyz0123456789';
+
       expect(() =>
         fakeStringAlphanumeric(fakerCore, {
           length: 5,
@@ -146,6 +147,7 @@ testsFor(fakeStringAlphanumeric, {
 
     it('should throw if all possible characters being excluded (string[])', () => {
       const exclude = [...'abcdefghijklmnopqrstuvwxyz0123456789'];
+
       expect(() =>
         fakeStringAlphanumeric(fakerCore, {
           length: 5,

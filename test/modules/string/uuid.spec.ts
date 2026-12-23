@@ -34,8 +34,9 @@ testsFor(fakeStringUuid, {
   seeded: (fakerCore) => {
     describe('version 4', () => {
       it('generates a valid UUID', () => {
-        const uuid = fakeStringUuid(fakerCore, { version: 4 });
-        expect(uuid).toSatisfy(isUuidV4);
+        const actual = fakeStringUuid(fakerCore, { version: 4 });
+
+        expect(actual).toSatisfy(isUuidV4);
       });
     });
 

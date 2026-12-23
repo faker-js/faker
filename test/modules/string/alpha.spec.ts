@@ -93,18 +93,19 @@ testsFor(fakeStringAlpha, {
     });
 
     it('should be able handle mistake in excluded characters array', () => {
-      const alphaText = fakeStringAlpha(fakerCore, {
+      const actual = fakeStringAlpha(fakerCore, {
         length: 5,
         casing: 'lower',
         exclude: ['a', 'a', 'p'],
       });
 
-      expect(alphaText).toHaveLength(5);
-      expect(alphaText).toMatch(/^[b-oq-z]{5}$/);
+      expect(actual).toHaveLength(5);
+      expect(actual).toMatch(/^[b-oq-z]{5}$/);
     });
 
     it('should throw if all possible characters being excluded (string)', () => {
       const exclude = 'abcdefghijklmnopqrstuvwxyz';
+
       expect(() =>
         fakeStringAlpha(fakerCore, {
           length: 5,
@@ -120,6 +121,7 @@ testsFor(fakeStringAlpha, {
 
     it('should throw if all possible characters being excluded (string[])', () => {
       const exclude = [...'abcdefghijklmnopqrstuvwxyz'];
+
       expect(() =>
         fakeStringAlpha(fakerCore, {
           length: 5,
