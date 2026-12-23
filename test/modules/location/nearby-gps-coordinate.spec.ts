@@ -79,6 +79,7 @@ testsFor(fakeLocationNearbyGPSCoordinate, {
         expect(actual[1]).toBeTypeOf('number');
 
         const [latitude, longitude] = actual;
+
         expect(latitude).toBeGreaterThanOrEqual(-90.0);
         expect(latitude).toBeLessThanOrEqual(90.0);
 
@@ -92,6 +93,7 @@ testsFor(fakeLocationNearbyGPSCoordinate, {
           longitude,
           isMetric
         );
+
         expect(actualDistance).toBeLessThanOrEqual(radius);
       }
     );

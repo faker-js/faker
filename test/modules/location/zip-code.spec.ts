@@ -15,19 +15,18 @@ testsFor(fakeLocationZipCode, {
   },
   seeded: (fakerCore) => {
     it('returns random zipCode', () => {
-      const zipCode = fakeLocationZipCode(fakerCore);
+      const actual = fakeLocationZipCode(fakerCore);
 
-      expect(zipCode).toBeTypeOf('string');
+      expect(actual).toBeTypeOf('string');
     });
-    it('returns random zipCode - user specified format', () => {
-      const zipCode1 = fakeLocationZipCode(fakerCore, { format: '?#? #?#' });
 
-      expect(zipCode1).toMatch(/^[A-Za-z]\d[A-Za-z]\s\d[A-Za-z]\d$/);
+    it.each([
+      ['?#? #?#', /^[A-Za-z]\d[A-Za-z]\s\d[A-Za-z]\d$/],
+      ['###-###', /^\d{3}-\d{3}$/],
+    ])('returns random zipCode - user specified format', (format, regex) => {
+      const actual = fakeLocationZipCode(fakerCore, { format });
 
-      // try another format
-      const zipCode2 = fakeLocationZipCode(fakerCore, { format: '###-###' });
-
-      expect(zipCode2).toMatch(/^\d{3}-\d{3}$/);
+      expect(actual).toMatch(regex);
     });
 
     it('should throw when definitions.location.postcode_by_state not set', () => {
@@ -115,9 +114,11 @@ testsFor(fakeLocationZipCode, {
         const actual = fakeLocationZipCode(fakerCore);
 
         expect(actual).toMatch(/^\d{5}$/);
+
         const department = Number(actual.slice(0, 2));
         const isMetropolitan = department >= 1 && department <= 95;
         const isOverseas = overseas.has(Number(actual.slice(0, 3)));
+
         expect(isMetropolitan || isOverseas).toBe(true);
       }
     });
