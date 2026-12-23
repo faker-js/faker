@@ -16,7 +16,9 @@ testsFor(fakeColorLch, {
       const actual = fakeColorLch(fakerCore);
 
       expect(actual).toHaveLength(3);
+
       const [lightness, chroma, hue] = actual;
+
       expect(lightness).toBeGreaterThanOrEqual(0);
       expect(lightness).toBeLessThanOrEqual(1);
       expect(chroma).toBeGreaterThanOrEqual(0);
@@ -51,7 +53,9 @@ testsFor(fakeColorLch, {
         const actual = fakeColorLch(fakerCore, { format: 'decimal' });
 
         expect(actual).toHaveLength(3);
+
         const [lightness, chroma, hue] = actual;
+
         expect(lightness).toBeGreaterThanOrEqual(0);
         expect(lightness).toBeLessThanOrEqual(1);
         expect(chroma).toBeGreaterThanOrEqual(0);
