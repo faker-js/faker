@@ -35,11 +35,13 @@ testsFor(fakePhoneNumber, {
       const fakerCore = createFakerCore({ locale: pt_BR });
 
       const actualNational = fakePhoneNumber(fakerCore, { style: 'national' });
+
       expect(actualNational).toMatch(
         new RegExp(`^\\(${areaCode}\\) (9\\d{4}|[2-5]\\d{3})-\\d{4}$`)
       );
 
       const actualMobile = fakePhoneNumber(fakerCore, { style: 'mobile' });
+
       expect(actualMobile).toMatch(new RegExp(`^${areaCode}9\\d{8}$`));
     });
 
@@ -52,6 +54,7 @@ testsFor(fakePhoneNumber, {
       const fakerCore = createFakerCore({ locale: zh_CN });
 
       const actualNational = fakePhoneNumber(fakerCore, { style: 'national' });
+
       expect(actualNational).toMatch(
         new RegExp(
           `^(0${areaCode} [2-9]{2}\\d{2}|${mobilePrefix} \\d{4}) \\d{4}$`
@@ -61,11 +64,13 @@ testsFor(fakePhoneNumber, {
       const actualInternational = fakePhoneNumber(fakerCore, {
         style: 'international',
       });
+
       expect(actualInternational).toMatch(
         new RegExp(`^\\+86(${areaCode}[2-9]{2}\\d{6}|${mobilePrefix}\\d{8})$`)
       );
 
       const actualMobile = fakePhoneNumber(fakerCore, { style: 'mobile' });
+
       expect(actualMobile).toMatch(new RegExp(`^${mobilePrefix}\\d{8}$`));
     });
   },

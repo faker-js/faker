@@ -9,18 +9,21 @@ testsFor(fakePhoneImei, {
   },
   seeded: (fakerCore) => {
     it('should return a string', () => {
-      const imei = fakePhoneImei(fakerCore);
-      expect(imei).toBeTypeOf('string');
+      const actual = fakePhoneImei(fakerCore);
+
+      expect(actual).toBeTypeOf('string');
     });
 
     it('should have a length of 18', () => {
-      const imei = fakePhoneImei(fakerCore);
-      expect(imei).toHaveLength(18);
+      const actual = fakePhoneImei(fakerCore);
+
+      expect(actual).toHaveLength(18);
     });
 
     it('should be Luhn-valid', () => {
-      const imei = fakePhoneImei(fakerCore);
-      expect(imei).toSatisfy(luhnCheck);
+      const actual = fakePhoneImei(fakerCore);
+
+      expect(actual).toSatisfy(luhnCheck);
     });
   },
 });
