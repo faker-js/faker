@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeLocationCountryCode > snapshots > seed 42 > noArgs 1`] = `"GY"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 42 > with string alpha-2 1`] = `"GY"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 42 > with string alpha-3 1`] = `"GUY"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 42 > with string numeric 1`] = `"328"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 42 > with variant option alpha-2 1`] = `"GY"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 42 > with variant option alpha-3 1`] = `"GUY"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 42 > with variant option numeric 1`] = `"328"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 1211 > noArgs 1`] = `"UM"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 1211 > with string alpha-2 1`] = `"UM"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 1211 > with string alpha-3 1`] = `"UMI"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 1211 > with string numeric 1`] = `"581"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 1211 > with variant option alpha-2 1`] = `"UM"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 1211 > with variant option alpha-3 1`] = `"UMI"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 1211 > with variant option numeric 1`] = `"581"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 1337 > noArgs 1`] = `"EH"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 1337 > with string alpha-2 1`] = `"EH"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 1337 > with string alpha-3 1`] = `"ESH"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 1337 > with string numeric 1`] = `"732"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 1337 > with variant option alpha-2 1`] = `"EH"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 1337 > with variant option alpha-3 1`] = `"ESH"`;
+
+exports[`fakeLocationCountryCode > snapshots > seed 1337 > with variant option numeric 1`] = `"732"`;

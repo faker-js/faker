@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeLocationSecondaryAddress > snapshots > seed 42 > noArgs 1`] = `"Apt. 975"`;
+
+exports[`fakeLocationSecondaryAddress > snapshots > seed 1211 > noArgs 1`] = `"Suite 929"`;
+
+exports[`fakeLocationSecondaryAddress > snapshots > seed 1337 > noArgs 1`] = `"Apt. 224"`;
