@@ -199,10 +199,10 @@ export class HelpersModule extends SimpleHelpersModule {
     // skip any }} that closes nested JSON objects inside the method parameters
     let next = end;
     while (next !== -1) {
-      // parentheses inside JSON strings do not count
+      // parentheses and braces inside JSON strings do not count, even if the string is still open
       const code = pattern
         .substring(start + 2, next)
-        .replaceAll(/"(?:\\.|[^"\\])*"/g, '');
+        .replaceAll(/"(?:\\.|[^"\\])*("|$)/g, '');
       // another placeholder starts, so the closing parenthesis is missing
       if (code.includes('{{')) {
         break;
@@ -218,7 +218,7 @@ export class HelpersModule extends SimpleHelpersModule {
 
     // extract method name from between the {{ }} that we found
     // for example: {{person.firstName}}
-    const method = pattern.substring(start + 2, end).replace('{{', '');
+    const method = pattern.substring(start + 2, end);
 
     const result = fakeEval(method, this.faker);
     const stringified = String(result);

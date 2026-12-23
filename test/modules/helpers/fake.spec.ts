@@ -83,6 +83,27 @@ testsFor(fakeHelpersFake, {
       expect(actual).toMatch(/^\d{5}$/);
     });
 
+    it('replaces nested tokens inside a JSON string array parameter', () => {
+      const actual = faker.helpers.fake(
+        '{{helpers.arrayElement(["{{person.firstName}}", "{{person.lastName}}"])}}'
+      );
+      expect(actual).toBeTruthy();
+      expect(actual).not.toMatch(/[{}()[\]"]/);
+    });
+
+    it('replaces a nested token inside a JSON string parameter', () => {
+      const actual = faker.helpers.fake(
+        '{{helpers.fake("{{person.firstName}}")}}'
+      );
+      expect(actual).toBeTruthy();
+      expect(actual).not.toMatch(/[{}()[\]"]/);
+    });
+
+    it('ignores closing parentheses and braces inside a JSON string parameter', () => {
+      const actual = faker.helpers.fake('{{helpers.arrayElement(["a)}}b"])}}');
+      expect(actual).toBe('a)}}b');
+    });
+
     it('should throw if the closing parenthesis is missing before another token', () => {
       expect(() =>
         faker.helpers.fake('{{string.alpha(5}} {{string.alpha(5)}}')
