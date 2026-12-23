@@ -53,10 +53,9 @@ testsFor(fakeDateFuture, {
     });
 
     it('should throw an error when years = 0', () => {
-      const refDate = new Date();
-      expect(() =>
-        fakeDateFuture(fakerCore, { years: 0, refDate: refDate.toISOString() })
-      ).toThrow(new FakerError('Years must be greater than 0.'));
+      expect(() => fakeDateFuture(fakerCore, { years: 0 })).toThrow(
+        new FakerError('Years must be greater than 0.')
+      );
     });
 
     it.each([
@@ -76,12 +75,8 @@ testsFor(fakeDateFuture, {
     );
 
     it('should throw an error when years.min > years.max', () => {
-      const refDate = new Date();
       expect(() =>
-        fakeDateFuture(fakerCore, {
-          years: { min: 3, max: 2 },
-          refDate: refDate.toISOString(),
-        })
+        fakeDateFuture(fakerCore, { years: { min: 3, max: 2 } })
       ).toThrow(
         new FakerError(
           'The maximum amount of years must be greater than the minimum amount of years.'
@@ -90,12 +85,8 @@ testsFor(fakeDateFuture, {
     });
 
     it('should throw an error when years.min = years.max', () => {
-      const refDate = new Date();
       expect(() =>
-        fakeDateFuture(fakerCore, {
-          years: { min: 6, max: 6 },
-          refDate: refDate.toISOString(),
-        })
+        fakeDateFuture(fakerCore, { years: { min: 6, max: 6 } })
       ).toThrow(
         new FakerError(
           'The maximum amount of years must be greater than the minimum amount of years.'
