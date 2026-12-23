@@ -19,31 +19,34 @@ testsFor(fakeHelpersUniqueArray, {
     it('custom array returns unique array', () => {
       const input = ['a', 'a', 'a', 'a,', 'a', 'a', 'a', 'a', 'b'];
       const length = 2;
-      const unique = fakeHelpersUniqueArray(fakerCore, input, length);
-      expect(unique).not.toContainDuplicates();
-      expect(unique).toHaveLength(length);
+      const actual = fakeHelpersUniqueArray(fakerCore, input, length);
+
+      expect(actual).not.toContainDuplicates();
+      expect(actual).toHaveLength(length);
     });
 
     it('definition array returns unique array', () => {
       const length = fakeNumberInt(fakerCore, { min: 1, max: 6 });
-      const unique = fakeHelpersUniqueArray(
+      const actual = fakeHelpersUniqueArray(
         fakerCore,
         fakerCore.locale.hacker.noun,
         length
       );
-      expect(unique).not.toContainDuplicates();
-      expect(unique).toHaveLength(length);
+
+      expect(actual).not.toContainDuplicates();
+      expect(actual).toHaveLength(length);
     });
 
     it('function returns unique array (independent function)', () => {
       const length = fakeNumberInt(fakerCore, { min: 1, max: 6 });
-      const unique = fakeHelpersUniqueArray(
+      const actual = fakeHelpersUniqueArray(
         fakerCore,
         () => fakeLoremWord(fakerCore),
         length
       );
-      expect(unique).not.toContainDuplicates();
-      expect(unique).toHaveLength(length);
+
+      expect(actual).not.toContainDuplicates();
+      expect(actual).toHaveLength(length);
     });
 
     it('function returns unique array (SMF)', () => {

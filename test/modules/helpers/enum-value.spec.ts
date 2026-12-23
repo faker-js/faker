@@ -66,6 +66,7 @@ testsFor(fakeHelpersEnumValue, {
 
     it('should return a value from a numeric enum', () => {
       const actual = fakeHelpersEnumValue(fakerCore, ColorValueEnum);
+
       expect([0, 1, 2]).toContain(actual);
     });
 
@@ -74,16 +75,19 @@ testsFor(fakeHelpersEnumValue, {
         fakerCore,
         ColorValueWithStartIndexEnum
       );
+
       expect([3, 4, 5]).toContain(actual);
     });
 
     it('should return a value from a string enum', () => {
       const actual = fakeHelpersEnumValue(fakerCore, ColorStringEnum);
+
       expect(['RED', 'GREEN', 'BLUE']).toContain(actual);
     });
 
     it('should return a value from a mixed enum', () => {
       const actual = fakeHelpersEnumValue(fakerCore, FooMixedEnum);
+
       expect([0, 1, 'FOO', 'BAR']).toContain(actual);
     });
   },

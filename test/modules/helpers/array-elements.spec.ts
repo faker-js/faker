@@ -15,92 +15,93 @@ testsFor(fakeHelpersArrayElements, {
   seeded: (fakerCore) => {
     it('should return a subset with random elements in the array', () => {
       const testArray = ['hello', 'to', 'you', 'my', 'friend'];
-      const subset = fakeHelpersArrayElements(fakerCore, testArray);
+      const actual = fakeHelpersArrayElements(fakerCore, testArray);
 
       // Check length
-      expect(subset.length).toBeGreaterThanOrEqual(1);
-      expect(subset.length).toBeLessThanOrEqual(testArray.length);
+      expect(actual.length).toBeGreaterThanOrEqual(1);
+      expect(actual.length).toBeLessThanOrEqual(testArray.length);
 
       // Check elements
-      for (const element of subset) {
+      for (const element of actual) {
         expect(testArray).toContain(element);
       }
 
       // Check uniqueness
-      expect(subset).not.toContainDuplicates();
+      expect(actual).not.toContainDuplicates();
     });
 
     it('should return a subset of fixed length with random elements in the array', () => {
       const testArray = ['hello', 'to', 'you', 'my', 'friend'];
-      const subset = fakeHelpersArrayElements(fakerCore, testArray, 3);
+      const actual = fakeHelpersArrayElements(fakerCore, testArray, 3);
 
       // Check length
-      expect(subset).toHaveLength(3);
+      expect(actual).toHaveLength(3);
 
       // Check elements
-      for (const element of subset) {
+      for (const element of actual) {
         expect(testArray).toContain(element);
       }
 
       // Check uniqueness
-      expect(subset).toHaveLength(new Set(subset).size);
+      expect(actual).toHaveLength(new Set(actual).size);
     });
 
     it('should return a subset with random elements in the array for a length range', () => {
       const testArray = ['hello', 'to', 'you', 'my', 'friend'];
-      const subset = fakeHelpersArrayElements(fakerCore, testArray, {
+      const actual = fakeHelpersArrayElements(fakerCore, testArray, {
         min: 2,
         max: 4,
       });
 
       // Check length
-      expect(subset.length).toBeGreaterThanOrEqual(2);
-      expect(subset.length).toBeLessThanOrEqual(4);
+      expect(actual.length).toBeGreaterThanOrEqual(2);
+      expect(actual.length).toBeLessThanOrEqual(4);
 
       // Check elements
-      for (const element of subset) {
+      for (const element of actual) {
         expect(testArray).toContain(element);
       }
 
       // Check uniqueness
-      expect(subset).not.toContainDuplicates();
+      expect(actual).not.toContainDuplicates();
     });
 
     it('should return an array with all elements when count > array length', () => {
       const testArray = ['hello', 'to', 'you', 'my', 'friend'];
-      const subset = fakeHelpersArrayElements(fakerCore, testArray, 6);
+      const actual = fakeHelpersArrayElements(fakerCore, testArray, 6);
 
       // Check length
-      expect(subset).toHaveLength(5);
+      expect(actual).toHaveLength(5);
 
       // Check elements
-      for (const element of subset) {
+      for (const element of actual) {
         expect(testArray).toContain(element);
       }
     });
 
     it('should return an empty array when array length > 0 and count = 0', () => {
       const testArray = ['hello', 'to', 'you', 'my', 'friend'];
-      const result = fakeHelpersArrayElements(fakerCore, testArray, 0);
+      const actual = fakeHelpersArrayElements(fakerCore, testArray, 0);
 
-      expect(result).toHaveLength(0);
+      expect(actual).toHaveLength(0);
     });
 
     it('should return an empty array when receiving an empty array', () => {
-      const result = fakeHelpersArrayElements(fakerCore, []);
+      const actual = fakeHelpersArrayElements(fakerCore, []);
 
-      expect(result).toHaveLength(0);
+      expect(actual).toHaveLength(0);
     });
 
     it('should return an empty array when receiving an empty array and count > 0', () => {
-      const result = fakeHelpersArrayElements(fakerCore, [], 3);
+      const actual = fakeHelpersArrayElements(fakerCore, [], 3);
 
-      expect(result).toHaveLength(0);
+      expect(actual).toHaveLength(0);
     });
 
     it('should return the only element in the array when there is only 1', () => {
       const testArray = ['hello'];
       const actual = fakeHelpersArrayElements(fakerCore, testArray);
+
       expect(actual).toEqual(testArray);
     });
 
@@ -109,8 +110,8 @@ testsFor(fakeHelpersArrayElements, {
       const occurrences = Array.from({ length: 2 }, () => 0);
 
       for (let i = 0; i < 1000; i++) {
-        const [result] = fakeHelpersArrayElements(fakerCore, input, 1);
-        occurrences[result]++;
+        const [actual] = fakeHelpersArrayElements(fakerCore, input, 1);
+        occurrences[actual]++;
       }
 
       for (const occurrence of occurrences) {
@@ -126,8 +127,8 @@ testsFor(fakeHelpersArrayElements, {
         const occurrences = Array.from({ length: 10 }, () => 0);
 
         for (let i = 0; i < 1000; i++) {
-          const [result] = fakeHelpersArrayElements(fakerCore, input, 1);
-          occurrences[result]++;
+          const [actual] = fakeHelpersArrayElements(fakerCore, input, 1);
+          occurrences[actual]++;
         }
 
         for (const occurrence of occurrences) {

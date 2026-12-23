@@ -25,6 +25,7 @@ testsFor(fakeHelpersFromRegExp, {
     describe('single character patterns', () => {
       it('handles case sensitive characters', () => {
         const actual = fakeHelpersFromRegExp(fakerCore, /w/);
+
         expect(actual).toHaveLength(1);
         expect(actual).not.toContain('W');
         expect(actual).toBe('w');
@@ -35,6 +36,7 @@ testsFor(fakeHelpersFromRegExp, {
         const set = new Set<string>();
         for (let i = 0; i < 100; i++) {
           const actual = fakeHelpersFromRegExp(fakerCore, /w/i);
+
           expect(actual).toHaveLength(1);
           expect(actual).toMatch(/^W$/i);
           set.add(actual);
@@ -45,6 +47,7 @@ testsFor(fakeHelpersFromRegExp, {
 
       it('handles case insensitive symbols', () => {
         const actual = fakeHelpersFromRegExp(fakerCore, /%/i);
+
         expect(actual).toHaveLength(1);
         expect(actual).toBe('%');
         expect(actual).toMatch(/^%$/i);
@@ -54,6 +57,7 @@ testsFor(fakeHelpersFromRegExp, {
         const set = new Set<string>();
         for (let i = 0; i < 100; i++) {
           const actual = fakeHelpersFromRegExp(fakerCore, /./);
+
           expect(actual).toHaveLength(1);
           expect(actual).toMatch(/^.$/);
           set.add(actual);
@@ -64,6 +68,7 @@ testsFor(fakeHelpersFromRegExp, {
 
       it('handles repeated wildcard characters', () => {
         const actual = fakeHelpersFromRegExp(fakerCore, /../);
+
         expect(actual).toHaveLength(2);
         expect(actual).toMatch(/^..$/);
         expect(actual).not.toBe('..');
@@ -73,6 +78,7 @@ testsFor(fakeHelpersFromRegExp, {
         const set = new Set<string>();
         for (let i = 0; i < 100; i++) {
           const actual = fakeHelpersFromRegExp(fakerCore, /ww/i);
+
           expect(actual).toHaveLength(2);
           expect(actual).toMatch(/^ww$/i);
           set.add(actual);
@@ -85,6 +91,7 @@ testsFor(fakeHelpersFromRegExp, {
     describe('fixed length patterns', () => {
       it('handles case sensitive characters', () => {
         const actual = fakeHelpersFromRegExp(fakerCore, /w{100}/);
+
         expect(actual).toHaveLength(100);
         expect(actual).not.toContain('W');
         expect(actual).toContain('w');
@@ -94,6 +101,7 @@ testsFor(fakeHelpersFromRegExp, {
 
       it('handles case insensitive characters', () => {
         const actual = fakeHelpersFromRegExp(fakerCore, /w{100}/i);
+
         expect(actual).toHaveLength(100);
         expect(actual).toContain('W');
         expect(actual).toContain('w');
@@ -102,6 +110,7 @@ testsFor(fakeHelpersFromRegExp, {
 
       it('handles case insensitive symbols', () => {
         const actual = fakeHelpersFromRegExp(fakerCore, /%{100}/i);
+
         expect(actual).toHaveLength(100);
         expect(actual).toBe('%'.repeat(100));
         expect(actual).toMatch(/^%{100}$/);
@@ -109,9 +118,12 @@ testsFor(fakeHelpersFromRegExp, {
 
       it('handles the wildcard character', () => {
         const actual = fakeHelpersFromRegExp(fakerCore, /.{100}/);
+
         expect(actual).toHaveLength(100);
         expect(actual).toMatch(/^.{100}$/);
+
         const set = new Set(actual);
+
         expect(set.size).toBeGreaterThan(5);
       });
     });
@@ -119,6 +131,7 @@ testsFor(fakeHelpersFromRegExp, {
     describe('length range patterns', () => {
       it('handles case sensitive characters', () => {
         const actual = fakeHelpersFromRegExp(fakerCore, /w{5,10}/);
+
         expect(actual.length).toBeGreaterThanOrEqual(5);
         expect(actual.length).toBeLessThanOrEqual(10);
         expect(actual).not.toContain('W');
@@ -128,6 +141,7 @@ testsFor(fakeHelpersFromRegExp, {
 
       it('handles case insensitive characters', () => {
         const actual = fakeHelpersFromRegExp(fakerCore, /w{50,100}/i);
+
         expect(actual.length).toBeGreaterThanOrEqual(50);
         expect(actual.length).toBeLessThanOrEqual(100);
         expect(actual).toContain('W');
@@ -137,6 +151,7 @@ testsFor(fakeHelpersFromRegExp, {
 
       it('handles case insensitive symbols', () => {
         const actual = fakeHelpersFromRegExp(fakerCore, /%{50,100}/i);
+
         expect(actual.length).toBeGreaterThanOrEqual(50);
         expect(actual.length).toBeLessThanOrEqual(100);
         expect(actual).toMatch(/^%{50,100}$/);
@@ -144,16 +159,20 @@ testsFor(fakeHelpersFromRegExp, {
 
       it('handles the wildcard character', () => {
         const actual = fakeHelpersFromRegExp(fakerCore, /.{50,100}/);
+
         expect(actual.length).toBeGreaterThanOrEqual(50);
         expect(actual.length).toBeLessThanOrEqual(100);
         expect(actual).toMatch(/^.{50,100}$/);
+
         const set = new Set(actual);
+
         expect(set.size).toBeGreaterThan(5);
       });
     });
 
     it('creates a numerical range', () => {
       const actual = fakeHelpersFromRegExp(fakerCore, 'Hello[0-9]');
+
       expect(actual).toMatch(/^Hello[0-9]$/);
     });
 
@@ -162,6 +181,7 @@ testsFor(fakeHelpersFromRegExp, {
         fakerCore,
         'Test#{5}%{2,5}Testing*[1-5]{10}END'
       );
+
       expect(actual).toMatch(/^Test#{5}%{2,5}Testing*[1-5]{10}END$/);
     });
 
@@ -180,22 +200,26 @@ testsFor(fakeHelpersFromRegExp, {
         fakerCore,
         /[A-D0-9]{4}-[A-D0-9]{4}/
       );
+
       expect(actual).toMatch(/^[A-D0-9]{4}-[A-D0-9]{4}$/);
     });
 
     it('doesnt include negated characters', () => {
       const actual = fakeHelpersFromRegExp(fakerCore, /[^a-t0-9]{4}/i);
+
       expect(actual).toHaveLength(4);
       expect(actual).toMatch(/[^a-t0-9]{4}/);
     });
 
     it('doesnt include negated dashes', () => {
       const actual = fakeHelpersFromRegExp(fakerCore, '[^-0-9]{100}');
+
       expect(actual).toMatch(/^[a-zA-Z]{100}$/);
     });
 
     it('doesnt include negated characters in either case with the case insensitive flag', () => {
       const actual = fakeHelpersFromRegExp(fakerCore, /[^a-z]{100}/i);
+
       expect(actual).toMatch(/^[0-9]{100}$/);
     });
 
@@ -204,12 +228,14 @@ testsFor(fakeHelpersFromRegExp, {
         fakerCore,
         /[A-D0-9]{4}-[A-D0-9]{4}/i
       );
+
       expect(actual).toHaveLength(9);
       expect(actual).toMatch(/^[A-D0-9]{4}-[A-D0-9]{4}$/i);
     });
 
     it('hides regex wrapper characters', () => {
       const actual = fakeHelpersFromRegExp(fakerCore, /^^foo$$/i);
+
       expect(actual).toHaveLength(3);
       expect(actual).toMatch(/^foo$/i);
     });

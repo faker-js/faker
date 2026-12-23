@@ -15,6 +15,7 @@ testsFor(fakeHelpersRangeToNumber, {
 
     it('should return a number in a range', () => {
       const actual = fakeHelpersRangeToNumber(fakerCore, { min: 1, max: 10 });
+
       expect(actual).toBeGreaterThanOrEqual(1);
       expect(actual).toBeLessThanOrEqual(10);
     });

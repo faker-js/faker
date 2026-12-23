@@ -48,6 +48,7 @@ testsFor(fakeHelpersMultiple, {
           count: 5,
         }
       );
+
       expect(actual).toBeTypeOf('object');
       expect(Array.isArray(actual)).toBe(true);
       expect(actual).toHaveLength(5);
@@ -61,6 +62,7 @@ testsFor(fakeHelpersMultiple, {
           count: { min: 1, max: 10 },
         }
       );
+
       expect(actual).toBeTypeOf('object');
       expect(Array.isArray(actual)).toBe(true);
       expect(actual.length).toBeGreaterThanOrEqual(1);
@@ -73,6 +75,7 @@ testsFor(fakeHelpersMultiple, {
       const actual = fakeHelpersMultiple(fakerCore, generator, {
         count: 3,
       });
+
       expect(actual).toBeTypeOf('object');
       expect(Array.isArray(actual)).toBe(true);
       expect(actual).toHaveLength(3);
@@ -86,6 +89,7 @@ testsFor(fakeHelpersMultiple, {
       const actual = fakeHelpersMultiple(fakerCore, (_, i) => i * 2, {
         count: 3,
       });
+
       expect(actual).toBeTypeOf('object');
       expect(Array.isArray(actual)).toBe(true);
       expect(actual).toHaveLength(3);

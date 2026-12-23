@@ -5,6 +5,7 @@ describe('shuffle', () => {
   describe('inplace: true', () => {
     it('const generic single element', () => {
       const actual = faker.helpers.shuffle([1], { inplace: true });
+
       expectTypeOf(actual).toEqualTypeOf<Array<1>>();
     });
 
@@ -12,6 +13,7 @@ describe('shuffle', () => {
       const actual = faker.helpers.shuffle([1, 'a', false], {
         inplace: true,
       });
+
       expectTypeOf(actual).toEqualTypeOf<Array<1 | 'a' | false>>();
     });
   });
@@ -19,6 +21,7 @@ describe('shuffle', () => {
   describe('inplace: false', () => {
     it('const generic single element', () => {
       const actual = faker.helpers.shuffle([1], { inplace: false });
+
       expectTypeOf(actual).toEqualTypeOf<Array<1>>();
     });
 
@@ -26,6 +29,7 @@ describe('shuffle', () => {
       const actual = faker.helpers.shuffle([1, 'a', false], {
         inplace: false,
       });
+
       expectTypeOf(actual).toEqualTypeOf<Array<1 | 'a' | false>>();
     });
   });

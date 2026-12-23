@@ -11,13 +11,16 @@ testsFor(fakeHelpersReplaceSymbols, {
   },
   seeded: (fakerCore) => {
     it('returns empty string with no arguments', () => {
-      expect(fakeHelpersReplaceSymbols(fakerCore)).toBe('');
+      const actual = fakeHelpersReplaceSymbols(fakerCore);
+
+      expect(actual).toBe('');
     });
 
     describe("when '*' passed", () => {
       it('replaces it with alphanumeric', () => {
-        const num = fakeHelpersReplaceSymbols(fakerCore, '*AB');
-        expect(num).toMatch(/\wAB/);
+        const actual = fakeHelpersReplaceSymbols(fakerCore, '*AB');
+
+        expect(actual).toMatch(/\wAB/);
       });
     });
   },
