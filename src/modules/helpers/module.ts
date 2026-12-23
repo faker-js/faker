@@ -189,17 +189,36 @@ export class HelpersModule extends SimpleHelpersModule {
 
     // find first matching {{ and }}
     const start = pattern.search(/{{[a-z]/);
-    const end = pattern.indexOf('}}', start);
+    let end = pattern.indexOf('}}', start);
 
     // if no {{ and }} is found, we are done
     if (start === -1 || end === -1) {
       return pattern;
     }
 
+    // skip any }} that closes nested JSON objects inside the method parameters
+    let next = end;
+    while (next !== -1) {
+      // parentheses inside JSON strings do not count
+      const code = pattern
+        .substring(start + 2, next)
+        .replaceAll(/"(?:\\.|[^"\\])*"/g, '');
+      // another placeholder starts, so the closing parenthesis is missing
+      if (code.includes('{{')) {
+        break;
+      }
+
+      if (!code.includes('(') || code.includes(')')) {
+        end = next;
+        break;
+      }
+
+      next = pattern.indexOf('}}', next + 1);
+    }
+
     // extract method name from between the {{ }} that we found
     // for example: {{person.firstName}}
-    const token = pattern.substring(start + 2, end + 2);
-    const method = token.replace('}}', '').replace('{{', '');
+    const method = pattern.substring(start + 2, end).replace('{{', '');
 
     const result = fakeEval(method, this.faker);
     const stringified = String(result);

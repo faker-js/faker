@@ -69,11 +69,24 @@ testsFor(fakeHelpersFake, {
       expect(actual).toMatch(/^[a-z]{3}$/i);
     });
 
+    it('replaces a token with a random value for a method with a nested object parameter', () => {
+      const actual = faker.helpers.fake(
+        '{{string.alpha({"length":{"min":2,"max":4}})}} {{string.alpha({"exclude":[")"],"length":{"min":2,"max":4}})}}'
+      );
+      expect(actual).toMatch(/^[a-z]{2,4} [a-z]{2,4}$/i);
+    });
+
     it('replaces a token with a random value for a method with multiple parameters', () => {
       const actual = faker.helpers.fake(
         '{{string.numeric(5, {"allowLeadingZeros": true})}}'
       );
       expect(actual).toMatch(/^\d{5}$/);
+    });
+
+    it('should throw if the closing parenthesis is missing before another token', () => {
+      expect(() =>
+        faker.helpers.fake('{{string.alpha(5}} {{string.alpha(5)}}')
+      ).toThrow(new FakerError(`Missing closing parenthesis in '(5'`));
     });
 
     it('should throw with empty array parameters', () => {
