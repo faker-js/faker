@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`hacker > HackerModule public api 1`] = `
+[
+  "abbreviation",
+  "adjective",
+  "ingverb",
+  "noun",
+  "phrase",
+  "verb",
+]
+`;

@@ -420,6 +420,24 @@ describe('internet', () => {
           expect(username).includes('Amos');
         });
 
+        it('should transliterate Georgian', () => {
+          const username = faker.internet.username({
+            firstName: 'გიორგი',
+            lastName: 'ბერიძე',
+          });
+          expect(username).toMatch(/^giorgi[._]beridze\d*$/);
+        });
+
+        it('should transliterate every letter of the Georgian alphabet', () => {
+          const username = faker.internet.username({
+            firstName: 'აბგდევზთიკლმნოპჟრ',
+            lastName: 'სტუფქღყშჩცძწჭხჯჰ',
+          });
+          expect(username).toMatch(
+            /^abgdevztiklmnopzhr[._]stupkghqshchtsdztschkhjh\d*$/
+          );
+        });
+
         it('should provide a fallback for Chinese etc', () => {
           const username = faker.internet.username({
             firstName: '大羽',
