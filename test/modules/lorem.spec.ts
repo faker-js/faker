@@ -1,6 +1,6 @@
 import { isSlug } from 'validator';
 import { describe, expect, it } from 'vitest';
-import { faker } from '../../src';
+import { Faker, faker } from '../../src';
 import { LoremModule } from '../../src/modules/lorem/module';
 import { seededTests } from '../support/seeded-runs';
 import { snapshotModuleApi } from '../support/snapshot-module-api';
@@ -10,6 +10,28 @@ const NON_SEEDED_BASED_RUN = 5;
 
 describe('lorem', () => {
   snapshotModuleApi({ LoremModule });
+
+  describe('slug() with localized words', () => {
+    it.each([
+      ['Adèle!', 'Adele'],
+      ['some_word.123', 'some_word.123'],
+      ['синий!', 'синий'],
+      ['まっぷ!', 'まっぷ'],
+      ['한글!', '한글'],
+      ['שָׁלוֹם!', 'שָׁלוֹם'],
+      ['آتي!', 'آتي'],
+      ['किताब!', 'किताब'],
+      ['café猫!', 'cafe猫'],
+    ])('preserves the word %s when removing punctuation', (word, expected) => {
+      const localizedFaker = new Faker({
+        locale: [{ lorem: { word: [word] } }],
+      });
+
+      expect(localizedFaker.lorem.slug(3)).toBe(
+        `${expected}-${expected}-${expected}`
+      );
+    });
+  });
 
   seededTests(faker, 'lorem', (t) => {
     t.describe('word', (t) => {
