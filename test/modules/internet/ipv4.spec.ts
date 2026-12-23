@@ -52,6 +52,7 @@ testsFor(fakeInternetIpv4, {
       expect(actual).toSatisfy((value: string) => isIP(value, 4));
 
       const [first, second, third, fourth] = actual.split('.').map(Number);
+
       expect(first).toBe(192);
       expect(second).toBe(168);
       expect(third).toBeGreaterThanOrEqual(0);

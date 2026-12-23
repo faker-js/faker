@@ -73,19 +73,21 @@ testsFor(fakeInternetUsername, {
     });
 
     it('should transliterate Georgian', () => {
-      const username = fakeInternetUsername(fakerCore, {
+      const actual = fakeInternetUsername(fakerCore, {
         firstName: 'გიორგი',
         lastName: 'ბერიძე',
       });
-      expect(username).toMatch(/^giorgi[._]beridze\d*$/);
+
+      expect(actual).toMatch(/^giorgi[._]beridze\d*$/);
     });
 
     it('should transliterate every letter of the Georgian alphabet', () => {
-      const username = fakeInternetUsername(fakerCore, {
+      const actual = fakeInternetUsername(fakerCore, {
         firstName: 'აბგდევზთიკლმნოპჟრ',
         lastName: 'სტუფქღყშჩცძწჭხჯჰ',
       });
-      expect(username).toMatch(
+
+      expect(actual).toMatch(
         /^abgdevztiklmnopzhr[._]stupkghqshchtsdztschkhjh\d*$/
       );
     });

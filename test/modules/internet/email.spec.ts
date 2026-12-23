@@ -32,6 +32,7 @@ testsFor(fakeInternetEmail, {
       expect(actual).toSatisfy(isEmail);
 
       const [, suffix] = actual.split('@', 2);
+
       expect(fakerCore.locale.internet.free_email).toContain(suffix);
     });
 
@@ -64,6 +65,7 @@ testsFor(fakeInternetEmail, {
       expect(actual).toSatisfy(isEmail);
 
       const [prefix] = actual.split('@', 1);
+
       expect(prefix).not.toMatch(/^\./);
       expect(prefix).not.toMatch(/\.$/);
     });
@@ -76,6 +78,7 @@ testsFor(fakeInternetEmail, {
       expect(actual).toSatisfy(isEmail);
 
       const [prefix] = actual.split('@', 1);
+
       //expect it not to contain multiple .s
       expect(prefix).not.toMatch(/\.{2,}/);
     });
@@ -108,7 +111,9 @@ testsFor(fakeInternetEmail, {
       // should truncate to 50 chars
       // e.g. ElizabethAlexandraMaryJaneAnnabelVictoria.SmithJon@yahoo.com
       expect(actual).toSatisfy(isEmail);
+
       const localPart = actual.split('@', 1)[0];
+
       expect(localPart.length).toBeLessThanOrEqual(50);
     });
 
@@ -147,11 +152,11 @@ testsFor(fakeInternetEmail, {
           return;
         }
 
-        const email = fakeInternetEmail(fakerCore);
+        const actual = fakeInternetEmail(fakerCore);
 
-        expect(email).toBeTruthy();
-        expect(email).toBeTypeOf('string');
-        expect(email).toSatisfy(isEmail);
+        expect(actual).toBeTruthy();
+        expect(actual).toBeTypeOf('string');
+        expect(actual).toSatisfy(isEmail);
       }
     );
   },

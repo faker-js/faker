@@ -61,6 +61,7 @@ testsFor(fakeInternetExampleEmail, {
       expect(actual).toSatisfy(isEmail);
 
       const [prefix, suffix] = actual.split('@', 2);
+
       expect(prefix).includes('Aiden');
       expect(prefix).includes('Harann');
 

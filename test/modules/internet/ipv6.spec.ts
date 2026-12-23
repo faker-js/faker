@@ -7,8 +7,10 @@ import {
   IPv6Network,
   fakeInternetIpv6,
 } from '../../../src/modules/internet/ipv6';
-import { MERSENNE_MAX_VALUE } from '../../support/mersenne-values';
-import { createFixedValueRandomizer } from '../../support/randomizers';
+import {
+  RANDOMIZER_MAX_VALUE,
+  RANDOMIZER_MIN_VALUE,
+} from '../../support/randomizers';
 import { testsFor } from '../../support/tests-for';
 
 testsFor(fakeInternetIpv6, {
@@ -96,21 +98,6 @@ testsFor(fakeInternetIpv6, {
     );
 
     it.each([
-      [0, '2001:0db8:1234:5800:0000:0000:0000:0000'],
-      [MERSENNE_MAX_VALUE, '2001:0db8:1234:5fff:ffff:ffff:ffff:ffff'],
-    ])(
-      'should include the subnet endpoint for random value %s',
-      (value, expected) => {
-        const core = createFakerCore({
-          randomizer: createFixedValueRandomizer(value),
-        });
-        expect(
-          fakeInternetIpv6(core, { cidrBlock: '2001:db8:1234:5abc::/53' })
-        ).toBe(expected);
-      }
-    );
-
-    it.each([
       '',
       '/64',
       '::',
@@ -160,18 +147,32 @@ testsFor(fakeInternetIpv6, {
     });
 
     it('should return a random IPv6 address with eight parts', () => {
-      const ipv6 = fakeInternetIpv6(fakerCore);
+      const actual = fakeInternetIpv6(fakerCore);
 
-      expect(ipv6).toBeTruthy();
-      expect(ipv6).toBeTypeOf('string');
-      expect(ipv6).toSatisfy((value: string) => isIP(value, 6));
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
+      expect(actual).toSatisfy((value: string) => isIP(value, 6));
 
-      const parts = ipv6.split(':');
+      const parts = actual.split(':');
 
       expect(parts).toHaveLength(8);
     });
   },
   manual: () => {
+    it.each([
+      ['min', RANDOMIZER_MIN_VALUE, '2001:0db8:1234:5800:0000:0000:0000:0000'],
+      ['max', RANDOMIZER_MAX_VALUE, '2001:0db8:1234:5fff:ffff:ffff:ffff:ffff'],
+    ])(
+      'should include the subnet endpoint for random value %s',
+      (_label, randomizer, expected) => {
+        const fakerCore = createFakerCore({ randomizer });
+
+        expect(
+          fakeInternetIpv6(fakerCore, { cidrBlock: '2001:db8:1234:5abc::/53' })
+        ).toBe(expected);
+      }
+    );
+
     it.each([
       ['2001:db8:1234:ffff::/48', '2001:db8:1234::/48'],
       ['2001:db8:1234:5fff:ffff:ffff:ffff:ffff/53', '2001:db8:1234:5800::/53'],
