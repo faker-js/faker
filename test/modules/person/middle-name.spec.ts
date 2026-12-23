@@ -26,15 +26,19 @@ testsFor(fakePersonMiddleName, {
       } = fakerCore.locale.person.middle_name;
 
       const actual = fakePersonMiddleName(fakerCore);
+
       expect([...generic, ...female, ...male]).toContain(actual);
 
       const actualGeneric = fakePersonMiddleName(fakerCore, 'generic');
+
       expect(generic).toContain(actualGeneric);
 
       const actualFemale = fakePersonMiddleName(fakerCore, 'female');
+
       expect([...generic, ...female]).toContain(actualFemale);
 
       const actualMale = fakePersonMiddleName(fakerCore, 'male');
+
       expect([...generic, ...male]).toContain(actualMale);
     });
   },
@@ -50,9 +54,11 @@ testsFor(fakePersonMiddleName, {
       expect(generic).toBeUndefined();
 
       const actualFemale = fakePersonMiddleName(fakerCore, 'female');
+
       expect(female).toContain(actualFemale);
 
       const actualMale = fakePersonMiddleName(fakerCore, 'male');
+
       expect(male).toContain(actualMale);
     });
   },

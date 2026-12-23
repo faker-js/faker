@@ -24,15 +24,19 @@ testsFor(fakePersonPrefix, {
       } = fakerCore.locale.person.prefix;
 
       const actual = fakePersonPrefix(fakerCore);
+
       expect([...generic, ...female, ...male]).toContain(actual);
 
       const actualGeneric = fakePersonPrefix(fakerCore, 'generic');
+
       expect(generic).toContain(actualGeneric);
 
       const actualFemale = fakePersonPrefix(fakerCore, 'female');
+
       expect([...generic, ...female]).toContain(actualFemale);
 
       const actualMale = fakePersonPrefix(fakerCore, 'male');
+
       expect([...generic, ...male]).toContain(actualMale);
     });
   },
