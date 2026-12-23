@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`system > SystemModule public api 1`] = `
+[
+  "commonFileExt",
+  "commonFileName",
+  "commonFileType",
+  "cron",
+  "directoryPath",
+  "fileExt",
+  "fileName",
+  "filePath",
+  "fileType",
+  "mimeType",
+  "networkInterface",
+  "semver",
+]
+`;
