@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeSystemFileExt > snapshots > seed 42 > noArgs 1`] = `"docx"`;
+
+exports[`fakeSystemFileExt > snapshots > seed 42 > with mimeType 1`] = `"json"`;
+
+exports[`fakeSystemFileExt > snapshots > seed 1211 > noArgs 1`] = `"mp4"`;
+
+exports[`fakeSystemFileExt > snapshots > seed 1211 > with mimeType 1`] = `"map"`;
+
+exports[`fakeSystemFileExt > snapshots > seed 1337 > noArgs 1`] = `"xul"`;
+
+exports[`fakeSystemFileExt > snapshots > seed 1337 > with mimeType 1`] = `"json"`;

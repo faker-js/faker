@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeWordAdjective > snapshots > seed 42 > noArgs 1`] = `"hospitable"`;
+
+exports[`fakeWordAdjective > snapshots > seed 42 > with length = 4 1`] = `"last"`;
+
+exports[`fakeWordAdjective > snapshots > seed 42 > with options.length 1`] = `"last"`;
+
+exports[`fakeWordAdjective > snapshots > seed 42 > with options.length and options.strategy 1`] = `"inconsequential"`;
+
+exports[`fakeWordAdjective > snapshots > seed 42 > with options.strategy 1`] = `"hot"`;
+
+exports[`fakeWordAdjective > snapshots > seed 1211 > noArgs 1`] = `"velvety"`;
+
+exports[`fakeWordAdjective > snapshots > seed 1211 > with length = 4 1`] = `"vain"`;
+
+exports[`fakeWordAdjective > snapshots > seed 1211 > with options.length 1`] = `"vain"`;
+
+exports[`fakeWordAdjective > snapshots > seed 1211 > with options.length and options.strategy 1`] = `"well-documented"`;
+
+exports[`fakeWordAdjective > snapshots > seed 1211 > with options.strategy 1`] = `"wee"`;
+
+exports[`fakeWordAdjective > snapshots > seed 1337 > noArgs 1`] = `"fatal"`;
+
+exports[`fakeWordAdjective > snapshots > seed 1337 > with length = 4 1`] = `"fake"`;
+
+exports[`fakeWordAdjective > snapshots > seed 1337 > with options.length 1`] = `"fake"`;
+
+exports[`fakeWordAdjective > snapshots > seed 1337 > with options.length and options.strategy 1`] = `"black-and-white"`;
+
+exports[`fakeWordAdjective > snapshots > seed 1337 > with options.strategy 1`] = `"far"`;

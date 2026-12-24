@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeWordInterjection > snapshots > seed 42 > noArgs 1`] = `"yahoo"`;
+
+exports[`fakeWordInterjection > snapshots > seed 42 > with length = 4 1`] = `"pfft"`;
+
+exports[`fakeWordInterjection > snapshots > seed 42 > with options.length 1`] = `"pfft"`;
+
+exports[`fakeWordInterjection > snapshots > seed 42 > with options.length and options.strategy 1`] = `"gadzooks"`;
+
+exports[`fakeWordInterjection > snapshots > seed 42 > with options.strategy 1`] = `"ah"`;
+
+exports[`fakeWordInterjection > snapshots > seed 1211 > noArgs 1`] = `"er"`;
+
+exports[`fakeWordInterjection > snapshots > seed 1211 > with length = 4 1`] = `"pish"`;
+
+exports[`fakeWordInterjection > snapshots > seed 1211 > with options.length 1`] = `"pish"`;
+
+exports[`fakeWordInterjection > snapshots > seed 1211 > with options.length and options.strategy 1`] = `"gadzooks"`;
+
+exports[`fakeWordInterjection > snapshots > seed 1211 > with options.strategy 1`] = `"um"`;
+
+exports[`fakeWordInterjection > snapshots > seed 1337 > noArgs 1`] = `"ew"`;
+
+exports[`fakeWordInterjection > snapshots > seed 1337 > with length = 4 1`] = `"geez"`;
+
+exports[`fakeWordInterjection > snapshots > seed 1337 > with options.length 1`] = `"geez"`;
+
+exports[`fakeWordInterjection > snapshots > seed 1337 > with options.length and options.strategy 1`] = `"gadzooks"`;
+
+exports[`fakeWordInterjection > snapshots > seed 1337 > with options.strategy 1`] = `"ah"`;

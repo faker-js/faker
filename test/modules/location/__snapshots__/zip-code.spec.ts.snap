@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeLocationZipCode > snapshots > seed 42 > noArgs 1`] = `"97511"`;
+
+exports[`fakeLocationZipCode > snapshots > seed 42 > with format option 1`] = `"397-511"`;
+
+exports[`fakeLocationZipCode > snapshots > seed 42 > with string 1`] = `"397"`;
+
+exports[`fakeLocationZipCode > snapshots > seed 1211 > noArgs 1`] = `"82966-7368"`;
+
+exports[`fakeLocationZipCode > snapshots > seed 1211 > with format option 1`] = `"982-966"`;
+
+exports[`fakeLocationZipCode > snapshots > seed 1211 > with string 1`] = `"982"`;
+
+exports[`fakeLocationZipCode > snapshots > seed 1337 > noArgs 1`] = `"12435"`;
+
+exports[`fakeLocationZipCode > snapshots > seed 1337 > with format option 1`] = `"212-435"`;
+
+exports[`fakeLocationZipCode > snapshots > seed 1337 > with string 1`] = `"212"`;

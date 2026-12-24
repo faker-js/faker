@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeSystemFilePath > snapshots > seed 42 > noArgs 1`] = `"/net/supposing_dreamily_embarrassment.xlsx"`;
+
+exports[`fakeSystemFilePath > snapshots > seed 1211 > noArgs 1`] = `"/var/log/record_tired_gripper.mpg4"`;
+
+exports[`fakeSystemFilePath > snapshots > seed 1337 > noArgs 1`] = `"/home/mmm.distz"`;
