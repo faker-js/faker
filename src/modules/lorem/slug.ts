@@ -1,5 +1,6 @@
 import type { FakerCore } from '../../core';
 import type { NumberOrRange } from '../../utils/types';
+import { fakeHelpersSlugify } from '../helpers/slugify';
 import { fakeLoremWords } from './words';
 
 /**
@@ -24,13 +25,5 @@ export function fakeLoremSlug(
   wordCount: NumberOrRange = 3
 ): string {
   const words = fakeLoremWords(fakerCore, wordCount);
-  return (
-    words
-      .normalize('NFKD')
-      // Preserve the existing transliteration of Latin accents while keeping other scripts.
-      .replaceAll(/([A-Za-z])[\u0300-\u036F]+/g, '$1')
-      .normalize('NFC')
-      .replaceAll(' ', '-')
-      .replaceAll(/[^\p{L}\p{M}\p{N}_.-]+/gu, '')
-  );
+  return fakeHelpersSlugify(fakerCore, words, { allowUnicode: true });
 }

@@ -31,19 +31,32 @@ export class SimpleHelpersModule extends ModuleBase {
 
   /**
    * Slugifies the given string.
-   * For that all spaces (` `) are replaced by hyphens (`-`)
-   * and most non word characters except for dots and hyphens will be removed.
+   * Replaces spaces with hyphens and strips punctuation except for dots, hyphens and underscores.
+   * By default, only ASCII letters and digits are kept alongside these characters.
    *
    * @param string The input to slugify. Defaults to `''`.
+   * @param options The options to use.
+   * @param options.allowUnicode Whether to keep Unicode letters, marks and numbers while still removing Latin accents. Defaults to `false`.
    *
    * @example
    * faker.helpers.slugify() // ''
    * faker.helpers.slugify("Hello world!") // 'Hello-world'
+   * faker.helpers.slugify('café 猫!', { allowUnicode: true }) // 'cafe-猫'
    *
    * @since 2.0.1
    */
-  slugify(string: string = ''): string {
-    return fakeHelpersSlugify(this.fakerCore, string);
+  slugify(
+    string: string = '',
+    options: {
+      /**
+       * Whether to keep Unicode letters, marks and numbers while still removing Latin accents.
+       *
+       * @default false
+       */
+      allowUnicode?: boolean;
+    } = {}
+  ): string {
+    return fakeHelpersSlugify(this.fakerCore, string, options);
   }
 
   /**
