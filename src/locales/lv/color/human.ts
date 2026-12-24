@@ -21,5 +21,4 @@ export default [
   'zelta',
   'zeltaina',
   'zila',
-  'красно-пурпурный',
 ];
