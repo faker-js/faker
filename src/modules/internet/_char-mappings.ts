@@ -341,6 +341,39 @@ const georgianMapping: { [key: string]: string } = Object.fromEntries([
   ['ჯ', 'j'],
   ['ჰ', 'h'],
 ]);
+// Latin letters that NFKD normalization does not decompose.
+// The comments list the locales whose names use the letter and common alternatives.
+const latinMapping: { [key: string]: string } = Object.fromEntries([
+  // da, nb_NO
+  ['Æ', 'Ae'],
+  ['æ', 'ae'],
+  // is_IS
+  ['Ð', 'D'],
+  ['ð', 'd'],
+  // hr, sr_RS_latin, vi (alternative for hr and sr_RS_latin: dj)
+  ['Đ', 'D'],
+  ['đ', 'd'],
+  // az (alternative: a)
+  ['Ə', 'E'],
+  ['ə', 'e'],
+  // en_GH
+  ['Ɛ', 'E'],
+  ['ɛ', 'e'],
+  // az, ku_kmr_latin, tr
+  ['ı', 'i'],
+  // pl
+  ['Ł', 'L'],
+  ['ł', 'l'],
+  // da, nb_NO (alternative: oe, preferred in da)
+  ['Ø', 'O'],
+  ['ø', 'o'],
+  // en_GH
+  ['Ɔ', 'O'],
+  ['ɔ', 'o'],
+  // is_IS
+  ['Þ', 'Th'],
+  ['þ', 'th'],
+]);
 export const charMapping: { [key: string]: string } = {
   ...cyrillicMapping,
   ...greekMapping,
@@ -349,4 +382,5 @@ export const charMapping: { [key: string]: string } = {
   ...armenianMapping,
   ...hebrewMapping,
   ...georgianMapping,
+  ...latinMapping,
 };

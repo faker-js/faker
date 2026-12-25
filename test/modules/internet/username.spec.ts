@@ -92,6 +92,15 @@ testsFor(fakeInternetUsername, {
       );
     });
 
+    it('should transliterate Latin letters without a Unicode decomposition', () => {
+      const actual = fakeInternetUsername(fakerCore, {
+        firstName: 'ÆæÐðĐđØøÞþŁłı',
+        lastName: 'ƏəƆɔƐɛ',
+      });
+
+      expect(actual).toMatch(/^AeaeDdDdOoThthLli[._]EeOoEe\d*$/);
+    });
+
     it('should provide a fallback for Chinese etc', () => {
       const actual = fakeInternetUsername(fakerCore, {
         firstName: '大羽',
