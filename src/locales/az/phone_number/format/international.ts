@@ -1,6 +1,3 @@
-import mobile from './mobile';
+import national from './national';
 
-export default [
-  '+99412#######',
-  ...mobile.map((format) => `+994${format.slice(1)}`),
-];
+export default national.map((format) => `+994${format.slice(1)}`);
