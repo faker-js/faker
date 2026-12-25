@@ -1,6 +1,7 @@
 import type { FakerCore } from '../../core';
 import type { NumberOrRange } from '../../utils/types';
 import { fakeHelpersMultiple } from '../helpers/multiple';
+import { transliterate } from '../internet/_transliterate';
 import { fakeWordWords } from '../word/words';
 import { fakeSystemFileExt } from './file-ext';
 
@@ -33,9 +34,12 @@ export function fakeSystemFileName(
 ): string {
   const { extensionCount = 1 } = options;
 
-  const baseName = fakeWordWords(fakerCore)
-    .toLowerCase()
-    .replaceAll(/\W/g, '_');
+  // Replace punctuation etc first, so that only letters, marks and numbers are transliterated
+  const words = fakeWordWords(fakerCore).replaceAll(
+    /[^\p{L}\p{M}\p{N}_]/gu,
+    '_'
+  );
+  const baseName = transliterate(words).toLowerCase().replaceAll(/\W/g, '_');
 
   const extensionsSuffix = fakeHelpersMultiple(
     fakerCore,

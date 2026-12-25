@@ -3,7 +3,7 @@ import { fakeHelpersArrayElement } from '../helpers/array-element';
 import { fakeNumberInt } from '../number/int';
 import { fakePersonFirstName } from '../person/first-name';
 import { fakePersonLastName } from '../person/last-name';
-import { charMapping } from './_char-mappings';
+import { transliterate } from './_transliterate';
 
 /**
  * Generates a username using the given person's name as base.
@@ -68,29 +68,7 @@ export function fakeInternetUsername(
   let result = fakeHelpersArrayElement(fakerCore, strategies)();
 
   // There may still be non-ascii characters in the result.
-  // First remove simple accents etc
-  result = result
-    .normalize('NFKD') //for example è decomposes to as e +  ̀
-    .replaceAll(/[\u0300-\u036F]/g, ''); // removes combining marks
-
-  result = [...result]
-    .map((char) => {
-      // If we have a mapping for this character, (for Cyrillic, Greek etc) use it
-      if (charMapping[char]) {
-        return charMapping[char];
-      }
-
-      const charCode = char.codePointAt(0) ?? Number.NaN;
-
-      if (charCode < 0x80) {
-        // Keep ASCII characters
-        return char;
-      }
-
-      // Final fallback return the Unicode char code value for Chinese, Japanese, Korean etc, base-36 encoded
-      return charCode.toString(36);
-    })
-    .join('');
+  result = transliterate(result);
   result = result.replaceAll("'", '');
   result = result.replaceAll(' ', '');
 
