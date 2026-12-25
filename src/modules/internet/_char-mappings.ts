@@ -342,7 +342,7 @@ const georgianMapping: { [key: string]: string } = Object.fromEntries([
   ['ჰ', 'h'],
 ]);
 // Latin letters that NFKD normalization does not decompose.
-// The comments list the locales whose names use the letter and common alternatives.
+// The comments list the locales whose names (or words, if noted) use the letter and common alternatives.
 const latinMapping: { [key: string]: string } = Object.fromEntries([
   // da, nb_NO
   ['Æ', 'Ae'],
@@ -370,6 +370,9 @@ const latinMapping: { [key: string]: string } = Object.fromEntries([
   // en_GH
   ['Ɔ', 'O'],
   ['ɔ', 'o'],
+  // de, de_AT (words, not names)
+  ['ẞ', 'Ss'],
+  ['ß', 'ss'],
   // is_IS
   ['Þ', 'Th'],
   ['þ', 'th'],

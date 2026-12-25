@@ -95,10 +95,10 @@ testsFor(fakeInternetUsername, {
     it('should transliterate Latin letters without a Unicode decomposition', () => {
       const actual = fakeInternetUsername(fakerCore, {
         firstName: 'ÆæÐðĐđØøÞþŁłı',
-        lastName: 'ƏəƆɔƐɛ',
+        lastName: 'ƏəƆɔƐɛẞß',
       });
 
-      expect(actual).toMatch(/^AeaeDdDdOoThthLli[._]EeOoEe\d*$/);
+      expect(actual).toMatch(/^AeaeDdDdOoThthLli[._]EeOoEeSsss\d*$/);
     });
 
     it('should provide a fallback for Chinese etc', () => {
