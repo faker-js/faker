@@ -105,10 +105,14 @@ testsFor(fakeDateBirthdate, {
       });
 
       expect(actual).toBeInstanceOf(Date);
+
       const value = actual.valueOf();
       const refDateValue = refDate.valueOf();
+
       expect(value).toBeLessThanOrEqual(refDateValue);
+
       const age = calculateAge(actual, refDate);
+
       expect(age).toBe(21);
     });
 
@@ -120,10 +124,14 @@ testsFor(fakeDateBirthdate, {
       const actual = fakeDateBirthdate(fakerCore, { min, max, mode: 'age' });
 
       expect(actual).toBeInstanceOf(Date);
+
       const value = actual.valueOf();
       const refDateValue = refDate.valueOf();
+
       expect(value).toBeLessThanOrEqual(refDateValue);
+
       const age = calculateAge(actual, refDate);
+
       expect(age).toBeGreaterThanOrEqual(21);
       expect(age).toBeLessThanOrEqual(22);
     });

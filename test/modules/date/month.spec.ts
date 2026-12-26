@@ -29,9 +29,11 @@ testsFor(fakeDateMonth, {
 
       expect(fakerCore.locale.date.month.abbr).toContain(actual);
     });
-
+  },
+  manual: () => {
     it('should return random value from date.month.wide array for context option when date.month.wide_context array is missing', () => {
       // Use a locale (e.g. the default en) which has no wide_context array
+      const fakerCore = createFakerCore({ locale: en });
       const actual = fakeDateMonth(fakerCore, { context: true });
 
       expect(fakerCore.locale.date.month.wide).toContain(actual);
@@ -39,6 +41,7 @@ testsFor(fakeDateMonth, {
 
     it('should return random value from date.month.abbr array for abbreviated and context option when date.month.abbr_context array is missing', () => {
       // Use a locale (e.g. the default en) which has no abbr_context array
+      const fakerCore = createFakerCore({ locale: en });
       const actual = fakeDateMonth(fakerCore, {
         abbreviated: true,
         context: true,
@@ -46,8 +49,7 @@ testsFor(fakeDateMonth, {
 
       expect(fakerCore.locale.date.month.abbr).toContain(actual);
     });
-  },
-  manual: () => {
+
     it('should return random value from date.month.wide_context array for context option', () => {
       // Use a locale which has a wide_context array
       const fakerCore = createFakerCore({ locale: az });

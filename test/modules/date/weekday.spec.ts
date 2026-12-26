@@ -29,9 +29,11 @@ testsFor(fakeDateWeekday, {
 
       expect(fakerCore.locale.date.weekday.abbr).toContain(actual);
     });
-
+  },
+  manual: () => {
     it('should return random value from date.weekday.wide array for context option when date.weekday.wide_context array is missing', () => {
       // Use a locale (e.g. the default en) which has no wide_context array
+      const fakerCore = createFakerCore({ locale: en });
       const actual = fakeDateWeekday(fakerCore, { context: true });
 
       expect(fakerCore.locale.date.weekday.wide).toContain(actual);
@@ -39,6 +41,7 @@ testsFor(fakeDateWeekday, {
 
     it('should return random value from date.weekday.abbr array for abbreviated and context option when date.weekday.abbr_context array is missing', () => {
       // Use a locale (e.g. the default en) which has no abbr_context array
+      const fakerCore = createFakerCore({ locale: en });
       const actual = fakeDateWeekday(fakerCore, {
         abbreviated: true,
         context: true,
@@ -46,8 +49,7 @@ testsFor(fakeDateWeekday, {
 
       expect(fakerCore.locale.date.weekday.abbr).toContain(actual);
     });
-  },
-  manual: () => {
+
     it('should return random value from date.weekday.wide_context array for context option', () => {
       // Use a locale (e.g. az) which has a wide_context array
       const fakerCore = createFakerCore({ locale: az });

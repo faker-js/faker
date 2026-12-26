@@ -22,9 +22,9 @@ testsFor(fakeDateRecent, {
   },
   seeded: (fakerCore) => {
     it('should return a date N days from the recent past', () => {
-      const date = fakeDateRecent(fakerCore, { days: 30 });
+      const actual = fakeDateRecent(fakerCore, { days: 30 });
 
-      expect(date).lessThanOrEqual(new Date());
+      expect(actual).lessThanOrEqual(new Date());
     });
 
     it('should return a date between 20 and 40 days in the past', () => {
@@ -47,10 +47,9 @@ testsFor(fakeDateRecent, {
     });
 
     it('should throw an error when days = 0', () => {
-      const refDate = new Date();
-      expect(() =>
-        fakeDateRecent(fakerCore, { days: 0, refDate: refDate.toISOString() })
-      ).toThrow(new FakerError('Days must be greater than 0.'));
+      expect(() => fakeDateRecent(fakerCore, { days: 0 })).toThrow(
+        new FakerError('Days must be greater than 0.')
+      );
     });
 
     it.each([
@@ -67,12 +66,8 @@ testsFor(fakeDateRecent, {
     });
 
     it('should throw an error when days.min > days.max', () => {
-      const refDate = new Date();
       expect(() =>
-        fakeDateRecent(fakerCore, {
-          days: { min: 3, max: 2 },
-          refDate: refDate.toISOString(),
-        })
+        fakeDateRecent(fakerCore, { days: { min: 3, max: 2 } })
       ).toThrow(
         new FakerError(
           'The maximum amount of days must be greater than the minimum amount of days.'
@@ -81,12 +76,8 @@ testsFor(fakeDateRecent, {
     });
 
     it('should throw an error when days.min = days.max', () => {
-      const refDate = new Date();
       expect(() =>
-        fakeDateRecent(fakerCore, {
-          days: { min: 6, max: 6 },
-          refDate: refDate.toISOString(),
-        })
+        fakeDateRecent(fakerCore, { days: { min: 6, max: 6 } })
       ).toThrow(
         new FakerError(
           'The maximum amount of days must be greater than the minimum amount of days.'
