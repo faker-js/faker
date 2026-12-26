@@ -50,6 +50,8 @@ export function fakeGitCommitDate(
   ];
 
   const date = fakeDateRecent(fakerCore, { days: 1, refDate });
+  const timezone = fakeNumberInt(fakerCore, { min: -11, max: 12 });
+  date.setTime(date.getTime() + timezone * 60 * 60 * 1000);
   const day = days[date.getUTCDay()];
   const month = months[date.getUTCMonth()];
   const dayOfMonth = date.getUTCDate();
@@ -57,7 +59,6 @@ export function fakeGitCommitDate(
   const minutes = date.getUTCMinutes().toString().padStart(2, '0');
   const seconds = date.getUTCSeconds().toString().padStart(2, '0');
   const year = date.getUTCFullYear();
-  const timezone = fakeNumberInt(fakerCore, { min: -11, max: 12 });
   const timezoneHours = Math.abs(timezone).toString().padStart(2, '0');
   const timezoneMinutes = '00';
   const timezoneSign = timezone >= 0 ? '+' : '-';
