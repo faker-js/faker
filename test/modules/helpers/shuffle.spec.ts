@@ -48,6 +48,7 @@ testsFor(fakeHelpersShuffle, {
         'i',
         'j',
       ]);
+
       expect(() => fakeHelpersShuffle(fakerCore, input)).not.toThrow();
     });
 
@@ -64,6 +65,7 @@ testsFor(fakeHelpersShuffle, {
         'i',
         'j',
       ]);
+
       expect(() =>
         fakeHelpersShuffle(fakerCore, input, { inplace: false })
       ).not.toThrow();
@@ -82,6 +84,7 @@ testsFor(fakeHelpersShuffle, {
         'i',
         'j',
       ]);
+
       expect(() =>
         // @ts-expect-error: we want to test that it throws
         fakeHelpersShuffle(fakerCore, input, { inplace: true })

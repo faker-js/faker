@@ -12,46 +12,53 @@ testsFor(fakeHelpersReplaceCreditCardSymbols, {
   },
   seeded: (fakerCore) => {
     it('returns a credit card number given a schema', () => {
-      const number = fakeHelpersReplaceCreditCardSymbols(
+      const actual = fakeHelpersReplaceCreditCardSymbols(
         fakerCore,
         '6453-####-####-####-###L'
       );
-      expect(number).toMatch(
+
+      expect(actual).toMatch(
         /^6453-([0-9]){4}-([0-9]){4}-([0-9]){4}-([0-9]){4}$/
       );
-      expect(number).toSatisfy(luhnCheck);
+      expect(actual).toSatisfy(luhnCheck);
     });
 
     it('supports different symbols', () => {
-      const number = fakeHelpersReplaceCreditCardSymbols(
+      const actual = fakeHelpersReplaceCreditCardSymbols(
         fakerCore,
         '6453-****-****-****-***L',
         '*'
       );
-      expect(number).toMatch(
+
+      expect(actual).toMatch(
         /^6453-([0-9]){4}-([0-9]){4}-([0-9]){4}-([0-9]){4}$/
       );
-      expect(number).toSatisfy(luhnCheck);
+      expect(actual).toSatisfy(luhnCheck);
     });
 
-    it('handles regexp style input', () => {
-      let number = fakeHelpersReplaceCreditCardSymbols(
-        fakerCore,
+    it.each([
+      [
+        /^6453-([0-9]){4}-([0-9]){4}-([0-9]){4}-([0-9]){4}$/,
         '6453-*{4}-*{4}-*{4}-*{3}L',
-        '*'
-      );
-      expect(number).toMatch(
-        /^6453-([0-9]){4}-([0-9]){4}-([0-9]){4}-([0-9]){4}$/
-      );
-      expect(number).toSatisfy(luhnCheck);
-      number = fakeHelpersReplaceCreditCardSymbols(
-        fakerCore,
-        '645[5-9]-#{4,6}-#{1,2}-#{4,6}-#{3}L'
-      );
-      expect(number).toMatch(
-        /^645[5-9]-([0-9]){4,6}-([0-9]){1,2}-([0-9]){4,6}-([0-9]){4}$/
-      );
-      expect(number).toSatisfy(luhnCheck);
-    });
+        '*',
+      ],
+      [
+        /^645[5-9]-([0-9]){4,6}-([0-9]){1,2}-([0-9]){4,6}-([0-9]){4}$/,
+        '645[5-9]-#{4,6}-#{1,2}-#{4,6}-#{3}L',
+        // default
+      ],
+    ] as const)(
+      'handles regexp style input',
+      (regexp: RegExp, schema: string, symbol?: string) => {
+        const actual = fakeHelpersReplaceCreditCardSymbols(
+          fakerCore,
+          schema,
+          symbol
+        );
+
+        expect(actual).toMatch(regexp);
+        expect(actual).toSatisfy(luhnCheck);
+      }
+    );
   },
 });

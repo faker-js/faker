@@ -62,6 +62,7 @@ testsFor(fakeHelpersWeightedArrayElement, {
     it('should allow falsey values', () => {
       const testArray = [{ weight: 1, value: false }];
       const actual = fakeHelpersWeightedArrayElement(fakerCore, testArray);
+
       expect(actual).toBe(false);
     });
 
@@ -70,6 +71,7 @@ testsFor(fakeHelpersWeightedArrayElement, {
         { weight: 0, value: 'hello' },
         { weight: 5, value: 'to' },
       ];
+
       expect(() =>
         fakeHelpersWeightedArrayElement(fakerCore, testArray)
       ).toThrow(
@@ -84,6 +86,7 @@ testsFor(fakeHelpersWeightedArrayElement, {
         { weight: -1, value: 'hello' },
         { weight: 5, value: 'to' },
       ];
+
       expect(() =>
         fakeHelpersWeightedArrayElement(fakerCore, testArray)
       ).toThrow(
@@ -99,6 +102,7 @@ testsFor(fakeHelpersWeightedArrayElement, {
         { weight: 3, value: 'snow' },
       ];
       const frozenArray = Object.freeze(testArray);
+
       expect(() =>
         fakeHelpersWeightedArrayElement(fakerCore, frozenArray)
       ).not.toThrow();
