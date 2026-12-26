@@ -11,10 +11,10 @@ testsFor(fakeHackerPhrase, {
   },
   seeded: (fakerCore) => {
     it('should return a random phrase from array', () => {
-      const phrase = fakeHackerPhrase(fakerCore);
+      const actual = fakeHackerPhrase(fakerCore);
 
-      expect(phrase).toBeTypeOf('string');
-      expect(phrase.length).toBeGreaterThan(0);
+      expect(actual).toBeTypeOf('string');
+      expect(actual.length).toBeGreaterThan(0);
     });
   },
 });

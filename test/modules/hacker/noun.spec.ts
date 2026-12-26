@@ -10,11 +10,11 @@ testsFor(fakeHackerNoun, {
   },
   seeded: (fakerCore) => {
     it('should return a random noun from array', () => {
-      const noun = fakeHackerNoun(fakerCore);
+      const actual = fakeHackerNoun(fakerCore);
 
-      expect(noun).toBeTypeOf('string');
-      expect(noun.length).toBeGreaterThan(0);
-      expect(fakerCore.locale.hacker.noun).toContain(noun);
+      expect(actual).toBeTypeOf('string');
+      expect(actual.length).toBeGreaterThan(0);
+      expect(fakerCore.locale.hacker.noun).toContain(actual);
     });
   },
 });

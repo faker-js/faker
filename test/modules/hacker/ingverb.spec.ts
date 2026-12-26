@@ -10,11 +10,11 @@ testsFor(fakeHackerIngverb, {
   },
   seeded: (fakerCore) => {
     it('should return a random ingverb from array', () => {
-      const ingverb = fakeHackerIngverb(fakerCore);
+      const actual = fakeHackerIngverb(fakerCore);
 
-      expect(ingverb).toBeTypeOf('string');
-      expect(ingverb.length).toBeGreaterThan(0);
-      expect(fakerCore.locale.hacker.ingverb).toContain(ingverb);
+      expect(actual).toBeTypeOf('string');
+      expect(actual.length).toBeGreaterThan(0);
+      expect(fakerCore.locale.hacker.ingverb).toContain(actual);
     });
   },
 });
