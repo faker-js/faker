@@ -7,9 +7,9 @@
 // Newer Sindh series have 4 letters and 3 digits (e.g. AABC 123).
 // Khyber Pakhtunkhwa cars: 2 letters and 4 digits (e.g. AB 1234).
 export default [
+  '{{helpers.fromRegExp([A-HJ-NP-TV-Z]{2} [0-9]{4})}}',
   '{{helpers.fromRegExp([A-HJ-NP-TV-Z]{3} [0-9]{3})}}',
   '{{helpers.fromRegExp([A-HJ-NP-TV-Z]{3} [0-9]{4})}}',
   '{{helpers.fromRegExp([A-HJ-NP-TV-Z]{3}-[0-9]{3})}}',
   '{{helpers.fromRegExp([A-HJ-NP-TV-Z]{4} [0-9]{3})}}',
-  '{{helpers.fromRegExp([A-HJ-NP-TV-Z]{2} [0-9]{4})}}',
 ];
