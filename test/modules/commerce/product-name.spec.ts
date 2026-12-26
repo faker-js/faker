@@ -16,6 +16,7 @@ testsFor(fakeCommerceProductName, {
       expect(actual.split(' ').length).toBeGreaterThanOrEqual(3);
 
       const parts = actual.split(' ');
+
       expect(fakerCore.locale.commerce.product_name.adjective).toContain(
         parts[0]
       );
