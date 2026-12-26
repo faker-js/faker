@@ -68,9 +68,11 @@ testsFor(fakeDatatypeBoolean, {
       const filledOptions: { probability?: number } = Object.freeze({
         probability: 1,
       });
+
       expect(() => fakeDatatypeBoolean(fakerCore, filledOptions)).not.toThrow();
 
       const emptyOptions: { probability?: number } = Object.freeze({});
+
       expect(() => fakeDatatypeBoolean(fakerCore, emptyOptions)).not.toThrow();
     });
   },
