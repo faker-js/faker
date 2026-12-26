@@ -1,1 +1,1 @@
-export default [' փողոց', ' պողոտա'];
+export default ['փողոց', 'պողոտա'];
