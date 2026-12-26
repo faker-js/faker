@@ -179,7 +179,7 @@ export default [
   'Tahir Bağırov',
   'Tarzan Hacı Məmmədov',
   'Tbilisi',
-  'Təbriz (Bakı)',
+  'Təbriz',
   'Təbriz Xəlilbəyli',
   'Tofiq Məmmədov',
   'Tolstoy',
