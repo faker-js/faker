@@ -5,6 +5,7 @@
 import type { LocaleDefinition } from '../../definitions';
 import color from './color';
 import commerce from './commerce';
+import company from './company';
 import date from './date';
 import internet from './internet';
 import location from './location';
@@ -22,6 +23,7 @@ import phone_number from './phone_number';
 const tr: LocaleDefinition = {
   color,
   commerce,
+  company,
   date,
   internet,
   location,
