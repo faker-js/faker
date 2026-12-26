@@ -25,5 +25,5 @@ export function fakeLoremSlug(
   wordCount: NumberOrRange = 3
 ): string {
   const words = fakeLoremWords(fakerCore, wordCount);
-  return fakeHelpersSlugify(fakerCore, words);
+  return fakeHelpersSlugify(fakerCore, words, { allowUnicode: true });
 }

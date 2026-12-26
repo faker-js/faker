@@ -1,5 +1,6 @@
 import { isSlug } from 'validator';
 import { expect, it } from 'vitest';
+import { createFakerCore } from '../../../src/core';
 import en from '../../../src/locales/en';
 import { fakeLoremSlug } from '../../../src/modules/lorem/slug';
 import { testsFor } from '../../support/tests-for';
@@ -39,5 +40,26 @@ testsFor(fakeLoremSlug, {
         }
       }
     );
+  },
+  manual: () => {
+    it.each([
+      ['Adèle!', 'Adele'],
+      ['some_word.123', 'some_word.123'],
+      ['синий!', 'синий'],
+      ['まっぷ!', 'まっぷ'],
+      ['한글!', '한글'],
+      ['שָׁלוֹם!', 'שָׁלוֹם'],
+      ['آتي!', 'آتي'],
+      ['किताब!', 'किताब'],
+      ['café猫!', 'cafe猫'],
+    ])('preserves the word %s when removing punctuation', (word, expected) => {
+      const fakerCore = createFakerCore({
+        locale: { lorem: { word: [word] } },
+      });
+
+      expect(fakeLoremSlug(fakerCore, 3)).toBe(
+        `${expected}-${expected}-${expected}`
+      );
+    });
   },
 });

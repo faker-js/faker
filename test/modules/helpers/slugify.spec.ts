@@ -17,6 +17,17 @@ testsFor(fakeHelpersSlugify, {
       expect(fakeHelpersSlugify(fakerCore, 'hello你好')).toBe('hello');
     });
 
+    it('keeps Unicode letters, marks and numbers only when requested', () => {
+      const input = 'café 猫 שָׁלוֹם ١٢!';
+      expect(fakeHelpersSlugify(fakerCore, input)).toBe('cafe---');
+      expect(
+        fakeHelpersSlugify(fakerCore, input, { allowUnicode: false })
+      ).toBe('cafe---');
+      expect(fakeHelpersSlugify(fakerCore, input, { allowUnicode: true })).toBe(
+        'cafe-猫-שָׁלוֹם-١٢'
+      );
+    });
+
     it('strips simple diacritics from strings', () => {
       expect(fakeHelpersSlugify(fakerCore, 'Aiden.Harªann')).toBe(
         'Aiden.Haraann'
