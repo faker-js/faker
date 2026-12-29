@@ -16,5 +16,4 @@ export default [
   'turizm',
   'uşaq üçün',
   'İdman',
-  'садинструмент',
 ];

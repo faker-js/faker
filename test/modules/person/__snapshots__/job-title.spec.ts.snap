@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakePersonJobTitle > snapshots > seed 42 > noArgs 1`] = `"National Usability Producer"`;
+
+exports[`fakePersonJobTitle > snapshots > seed 1211 > noArgs 1`] = `"Chief Interactions Manager"`;
+
+exports[`fakePersonJobTitle > snapshots > seed 1337 > noArgs 1`] = `"Future Marketing Engineer"`;

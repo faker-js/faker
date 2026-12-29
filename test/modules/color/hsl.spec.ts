@@ -46,10 +46,10 @@ testsFor(fakeColorHsl, {
           format: 'css',
           includeAlpha: true,
         });
-
         const alpha = Number.parseFloat(
           actual.split('/', 2)[1].replace(')', '').trim()
         );
+
         expect(alpha).toBeGreaterThanOrEqual(0);
         expect(alpha).toBeLessThanOrEqual(1);
       });

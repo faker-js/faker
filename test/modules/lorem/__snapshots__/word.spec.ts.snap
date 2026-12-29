@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeLoremWord > snapshots > seed 42 > noArgs 1`] = `"corrupti"`;
+
+exports[`fakeLoremWord > snapshots > seed 42 > with length 1`] = `"cupiditate"`;
+
+exports[`fakeLoremWord > snapshots > seed 42 > with options.length 1`] = `"cupiditate"`;
+
+exports[`fakeLoremWord > snapshots > seed 42 > with options.length and options.strategy 1`] = `"exercitationem"`;
+
+exports[`fakeLoremWord > snapshots > seed 42 > with options.strategy 1`] = `"a"`;
+
+exports[`fakeLoremWord > snapshots > seed 1211 > noArgs 1`] = `"vestrum"`;
+
+exports[`fakeLoremWord > snapshots > seed 1211 > with length 1`] = `"voluptatum"`;
+
+exports[`fakeLoremWord > snapshots > seed 1211 > with options.length 1`] = `"voluptatum"`;
+
+exports[`fakeLoremWord > snapshots > seed 1211 > with options.length and options.strategy 1`] = `"necessitatibus"`;
+
+exports[`fakeLoremWord > snapshots > seed 1211 > with options.strategy 1`] = `"a"`;
+
+exports[`fakeLoremWord > snapshots > seed 1337 > noArgs 1`] = `"cedo"`;
+
+exports[`fakeLoremWord > snapshots > seed 1337 > with length 1`] = `"coaegresco"`;
+
+exports[`fakeLoremWord > snapshots > seed 1337 > with options.length 1`] = `"coaegresco"`;
+
+exports[`fakeLoremWord > snapshots > seed 1337 > with options.length and options.strategy 1`] = `"exercitationem"`;
+
+exports[`fakeLoremWord > snapshots > seed 1337 > with options.strategy 1`] = `"a"`;

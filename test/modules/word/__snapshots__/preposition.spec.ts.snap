@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeWordPreposition > snapshots > seed 42 > noArgs 1`] = `"concerning"`;
+
+exports[`fakeWordPreposition > snapshots > seed 42 > with length = 4 1`] = `"like"`;
+
+exports[`fakeWordPreposition > snapshots > seed 42 > with options.length 1`] = `"like"`;
+
+exports[`fakeWordPreposition > snapshots > seed 42 > with options.length and options.strategy 1`] = `"notwithstanding"`;
+
+exports[`fakeWordPreposition > snapshots > seed 42 > with options.strategy 1`] = `"a"`;
+
+exports[`fakeWordPreposition > snapshots > seed 1211 > noArgs 1`] = `"upon"`;
+
+exports[`fakeWordPreposition > snapshots > seed 1211 > with length = 4 1`] = `"vice"`;
+
+exports[`fakeWordPreposition > snapshots > seed 1211 > with options.length 1`] = `"vice"`;
+
+exports[`fakeWordPreposition > snapshots > seed 1211 > with options.length and options.strategy 1`] = `"notwithstanding"`;
+
+exports[`fakeWordPreposition > snapshots > seed 1211 > with options.strategy 1`] = `"a"`;
+
+exports[`fakeWordPreposition > snapshots > seed 1337 > noArgs 1`] = `"barring"`;
+
+exports[`fakeWordPreposition > snapshots > seed 1337 > with length = 4 1`] = `"into"`;
+
+exports[`fakeWordPreposition > snapshots > seed 1337 > with options.length 1`] = `"into"`;
+
+exports[`fakeWordPreposition > snapshots > seed 1337 > with options.length and options.strategy 1`] = `"notwithstanding"`;
+
+exports[`fakeWordPreposition > snapshots > seed 1337 > with options.strategy 1`] = `"a"`;

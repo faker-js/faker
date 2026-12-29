@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeStringSymbol > snapshots > seed 42 > noArgs 1`] = `","`;
+
+exports[`fakeStringSymbol > snapshots > seed 42 > with length parameter 1`] = `",}\\>%"`;
+
+exports[`fakeStringSymbol > snapshots > seed 42 > with length parameter 2`] = `"%"\`>["`;
+
+exports[`fakeStringSymbol > snapshots > seed 42 > with length parameter 3`] = `"!~_'&"`;
+
+exports[`fakeStringSymbol > snapshots > seed 42 > with length parameter 4`] = `"&*;.*"`;
+
+exports[`fakeStringSymbol > snapshots > seed 42 > with length parameter 5`] = `">%*,/"`;
+
+exports[`fakeStringSymbol > snapshots > seed 42 > with length range 1`] = `"}\\>%%"\`>[!~_'&"`;
+
+exports[`fakeStringSymbol > snapshots > seed 1211 > noArgs 1`] = `"|"`;
+
+exports[`fakeStringSymbol > snapshots > seed 1211 > with length parameter 1`] = `"|{(~@"`;
+
+exports[`fakeStringSymbol > snapshots > seed 1211 > with length parameter 2`] = `"@],[_"`;
+
+exports[`fakeStringSymbol > snapshots > seed 1211 > with length parameter 3`] = `"]?_.\`"`;
+
+exports[`fakeStringSymbol > snapshots > seed 1211 > with length parameter 4`] = `"\`'=',"`;
+
+exports[`fakeStringSymbol > snapshots > seed 1211 > with length parameter 5`] = `"~]-|<"`;
+
+exports[`fakeStringSymbol > snapshots > seed 1211 > with length range 1`] = `"{(~@@],[_]?_.\`\`'=',~"`;
+
+exports[`fakeStringSymbol > snapshots > seed 1337 > noArgs 1`] = `")"`;
+
+exports[`fakeStringSymbol > snapshots > seed 1337 > with length parameter 1`] = `")&)/+"`;
+
+exports[`fakeStringSymbol > snapshots > seed 1337 > with length parameter 2`] = `";)~\\$"`;
+
+exports[`fakeStringSymbol > snapshots > seed 1337 > with length parameter 3`] = `"-?%~/"`;
+
+exports[`fakeStringSymbol > snapshots > seed 1337 > with length parameter 4`] = `"^^,.="`;
+
+exports[`fakeStringSymbol > snapshots > seed 1337 > with length parameter 5`] = `"]'*@:"`;
+
+exports[`fakeStringSymbol > snapshots > seed 1337 > with length range 1`] = `"&)/+;)~\\$-?%"`;

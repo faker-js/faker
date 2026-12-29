@@ -42,17 +42,17 @@ testsFor(fakeDateBetweens, {
         const from = new Date(1990, 5, 7, 9, 11, 0, 0);
         const to = new Date(2000, 6, 8, 10, 12, 0, 0);
 
-        const dates = fakeDateBetweens(fakerCore, {
+        const actual = fakeDateBetweens(fakerCore, {
           from: converter(from),
           to: converter(to),
         });
 
-        expect(dates).toHaveLength(3);
+        expect(actual).toHaveLength(3);
 
-        expect(dates[0]).greaterThan(from);
-        expect(dates[0]).lessThan(dates[1]);
-        expect(dates[1]).lessThan(dates[2]);
-        expect(dates[2]).lessThan(to);
+        expect(actual[0]).greaterThan(from);
+        expect(actual[0]).lessThan(actual[1]);
+        expect(actual[1]).lessThan(actual[2]);
+        expect(actual[2]).lessThan(to);
       }
     );
 
@@ -62,17 +62,17 @@ testsFor(fakeDateBetweens, {
         const from = new Date(1990, 5, 7, 9, 11, 0, 0);
         const to = new Date(2000, 6, 8, 10, 12, 0, 0);
 
-        const dates = fakeDateBetweens(fakerCore, {
+        const actual = fakeDateBetweens(fakerCore, {
           from: converter(from),
           to: converter(to),
           count: 2,
         });
 
-        expect(dates).toHaveLength(2);
+        expect(actual).toHaveLength(2);
 
-        expect(dates[0]).greaterThan(from);
-        expect(dates[0]).lessThan(dates[1]);
-        expect(dates[1]).lessThan(to);
+        expect(actual[0]).greaterThan(from);
+        expect(actual[0]).lessThan(actual[1]);
+        expect(actual[1]).lessThan(to);
       }
     );
 
@@ -82,7 +82,7 @@ testsFor(fakeDateBetweens, {
         const from = new Date(1990, 5, 7, 9, 11, 0, 0);
         const to = new Date(2000, 6, 8, 10, 12, 0, 0);
 
-        const dates = fakeDateBetweens(fakerCore, {
+        const actual = fakeDateBetweens(fakerCore, {
           from: converter(from),
           to: converter(to),
           count: {
@@ -91,15 +91,15 @@ testsFor(fakeDateBetweens, {
           },
         });
 
-        expect(dates.length).greaterThanOrEqual(3);
-        expect(dates.length).lessThanOrEqual(5);
+        expect(actual.length).greaterThanOrEqual(3);
+        expect(actual.length).lessThanOrEqual(5);
 
-        expect(dates[0]).greaterThan(from);
-        for (let i = 1; i < dates.length; i++) {
-          expect(dates[i]).greaterThan(dates[i - 1]);
+        expect(actual[0]).greaterThan(from);
+        for (let i = 1; i < actual.length; i++) {
+          expect(actual[i]).greaterThan(actual[i - 1]);
         }
 
-        expect(dates.at(-1)).lessThan(to);
+        expect(actual.at(-1)).lessThan(to);
       }
     );
 

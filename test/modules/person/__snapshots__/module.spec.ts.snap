@@ -1,0 +1,21 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`person > PersonModule public api 1`] = `
+[
+  "bio",
+  "firstName",
+  "fullName",
+  "gender",
+  "jobArea",
+  "jobDescriptor",
+  "jobTitle",
+  "jobType",
+  "lastName",
+  "middleName",
+  "prefix",
+  "sex",
+  "sexType",
+  "suffix",
+  "zodiacSign",
+]
+`;

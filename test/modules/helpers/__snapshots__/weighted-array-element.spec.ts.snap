@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHelpersWeightedArrayElement > snapshots > seed 42 > with array 1`] = `"sunny"`;
+
+exports[`fakeHelpersWeightedArrayElement > snapshots > seed 42 > with array with percentages 1`] = `"sunny"`;
+
+exports[`fakeHelpersWeightedArrayElement > snapshots > seed 1211 > with array 1`] = `"snowy"`;
+
+exports[`fakeHelpersWeightedArrayElement > snapshots > seed 1211 > with array with percentages 1`] = `"snowy"`;
+
+exports[`fakeHelpersWeightedArrayElement > snapshots > seed 1337 > with array 1`] = `"sunny"`;
+
+exports[`fakeHelpersWeightedArrayElement > snapshots > seed 1337 > with array with percentages 1`] = `"sunny"`;

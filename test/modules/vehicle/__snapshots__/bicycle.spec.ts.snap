@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeVehicleBicycle > snapshots > seed 42 > noArgs 1`] = `"Fitness Bicycle"`;
+
+exports[`fakeVehicleBicycle > snapshots > seed 1211 > noArgs 1`] = `"Triathlon/Time Trial Bicycle"`;
+
+exports[`fakeVehicleBicycle > snapshots > seed 1337 > noArgs 1`] = `"Cyclocross Bicycle"`;

@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeLoremWords > snapshots > seed 42 > noArgs 1`] = `"corrupti virga synagoga"`;
+
+exports[`fakeLoremWords > snapshots > seed 42 > with length 1`] = `"corrupti virga synagoga patruus armarium armarium adsum usitas paulatim suggero"`;
+
+exports[`fakeLoremWords > snapshots > seed 42 > with length range 1`] = `"virga synagoga patruus armarium armarium adsum usitas paulatim suggero accusator volubilis tristis benevolentia attonbitus"`;
+
+exports[`fakeLoremWords > snapshots > seed 1211 > noArgs 1`] = `"vestrum varietas caelum"`;
+
+exports[`fakeLoremWords > snapshots > seed 1211 > with length 1`] = `"vestrum varietas caelum vulpes spectaculum stillicidium tendo considero suasoria tonsor"`;
+
+exports[`fakeLoremWords > snapshots > seed 1211 > with length range 1`] = `"varietas caelum vulpes spectaculum stillicidium tendo considero suasoria tonsor tenuis sollers tripudio dapifer usque unde blanditiis officia aveho corpus votum"`;
+
+exports[`fakeLoremWords > snapshots > seed 1337 > noArgs 1`] = `"cedo articulus chirographum"`;
+
+exports[`fakeLoremWords > snapshots > seed 1337 > with length 1`] = `"cedo articulus chirographum degenero commemoro eaque cedo voluptatibus tabella ancilla"`;
+
+exports[`fakeLoremWords > snapshots > seed 1337 > with length range 1`] = `"articulus chirographum degenero commemoro eaque cedo voluptatibus tabella ancilla creptio quisquam ante"`;

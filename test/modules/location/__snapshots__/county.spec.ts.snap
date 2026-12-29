@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeLocationCounty > snapshots > seed 42 > noArgs 1`] = `"Borders"`;
+
+exports[`fakeLocationCounty > snapshots > seed 1211 > noArgs 1`] = `"Tyne and Wear"`;
+
+exports[`fakeLocationCounty > snapshots > seed 1337 > noArgs 1`] = `"Morgan County"`;

@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeLocationCity > snapshots > seed 42 > noArgs 1`] = `"Fort Chauncey"`;
+
+exports[`fakeLocationCity > snapshots > seed 1211 > noArgs 1`] = `"The Villages"`;
+
+exports[`fakeLocationCity > snapshots > seed 1337 > noArgs 1`] = `"East Esperanza"`;

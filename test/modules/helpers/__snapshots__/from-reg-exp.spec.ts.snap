@@ -1,0 +1,91 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with case insensitive flag 1`] = `"D952BBa724"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with dynamic RegExp 1`] = `"1-9-A"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with dynamic string 1`] = `"1-9-A"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with negation 1`] = `"zzzzzzzzzz"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with negation and case insensitive flag 1`] = `"XzwuUU8yuv"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with optional character 1`] = `"-6-b"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with optional repetition 1`] = `"AA--2a4"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with quantifier 1`] = `"AA-1964-bba312"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with quantifier ranges 1`] = `"AAA-64CCA8-2a43bbb"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with required repetition 1`] = `"AA-C-2a4"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with static RegExp 1`] = `"Hello World!"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with static string 1`] = `"Hello World!"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with wildcard character 1`] = `"n"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with wildcard character and min max quantifier 1`] = `"WJ"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with wildcard character and quantifier 1`] = `"nWJ"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with case insensitive flag 1`] = `"88C9445D46"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with dynamic RegExp 1`] = `"8-8-A"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with dynamic string 1`] = `"8-8-A"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with negation 1`] = `"zzzzzzzzzz"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with negation and case insensitive flag 1`] = `"yyVzvvwWvx"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with optional character 1`] = `"A-D-2"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with optional repetition 1`] = `"A-56-21"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with quantifier 1`] = `"AA-88D9-222d23"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with quantifier ranges 1`] = `"AAAAAA-D95560-3213d33b"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with required repetition 1`] = `"A-D-2"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with static RegExp 1`] = `"Hello World!"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with static string 1`] = `"Hello World!"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with wildcard character 1`] = `"V"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with wildcard character and min max quantifier 1`] = `"TdZFG"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with wildcard character and quantifier 1`] = `"VTd"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with case insensitive flag 1`] = `"CBc0c1C95B"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with dynamic RegExp 1`] = `"D-C-A"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with dynamic string 1`] = `"D-C-A"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with negation 1`] = `"zzzzzzzzzz"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with negation and case insensitive flag 1`] = `"VUVYWZVzw9"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with optional character 1`] = `"--"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with optional repetition 1`] = `"AAAAAAAA-B-"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with quantifier 1`] = `"AA-DCD2-c0c42b"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with quantifier ranges 1`] = `"AAA-D203-42bd1b"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with required repetition 1`] = `"AAAAAAAAA-6-4"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with static RegExp 1`] = `"Hello World!"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with static string 1`] = `"Hello World!"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with wildcard character 1`] = `"g"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with wildcard character and min max quantifier 1`] = `"9h"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with wildcard character and quantifier 1`] = `"g9h"`;

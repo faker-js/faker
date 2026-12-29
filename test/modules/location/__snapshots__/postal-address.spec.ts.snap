@@ -1,0 +1,23 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeLocationPostalAddress > snapshots > seed 42 > noArgs 1`] = `
+"751 Lilliana Rapid
+Fort Collinberg
+Nebraska
+26123"
+`;
+
+exports[`fakeLocationPostalAddress > snapshots > seed 1211 > noArgs 1`] = `
+"Suite 396
+736 St Mary's Road
+Stromanhaven
+New Jersey
+39739"
+`;
+
+exports[`fakeLocationPostalAddress > snapshots > seed 1337 > noArgs 1`] = `
+"34352 Salisbury Road
+South Willyport
+South Carolina
+45712"
+`;
