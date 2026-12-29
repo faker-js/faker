@@ -41,6 +41,7 @@ export class SimpleHelpersModule extends ModuleBase {
    * @example
    * faker.helpers.slugify() // ''
    * faker.helpers.slugify("Hello world!") // 'Hello-world'
+   * faker.helpers.slugify('café 猫!', { allowUnicode: false }) // 'cafe-'
    * faker.helpers.slugify('café 猫!', { allowUnicode: true }) // 'cafe-猫'
    *
    * @since 2.0.1

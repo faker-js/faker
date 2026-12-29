@@ -28,6 +28,18 @@ testsFor(fakeHelpersSlugify, {
       );
     });
 
+    it.each([
+      ['ǿ ǽ ά', 'ø-æ-ά'],
+      ['ø\u0301 æ\u0301 α\u0301', 'ø-æ-ά'],
+      ['ế ộ й ё', 'e-o-й-ё'],
+    ])('removes Latin accents from %s in Unicode mode', (input, expected) => {
+      const actual = fakeHelpersSlugify(fakerCore, input, {
+        allowUnicode: true,
+      });
+
+      expect(actual).toBe(expected);
+    });
+
     it('strips simple diacritics from strings', () => {
       expect(fakeHelpersSlugify(fakerCore, 'Aiden.Harªann')).toBe(
         'Aiden.Haraann'

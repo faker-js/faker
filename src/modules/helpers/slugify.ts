@@ -13,6 +13,7 @@ import type { FakerCore } from '../../core';
  * @example
  * fakeHelpersSlugify(fakerCore) // ''
  * fakeHelpersSlugify(fakerCore, "Hello world!") // 'Hello-world'
+ * fakeHelpersSlugify(fakerCore, 'café 猫!', { allowUnicode: false }) // 'cafe-'
  * fakeHelpersSlugify(fakerCore, 'café 猫!', { allowUnicode: true }) // 'cafe-猫'
  *
  * @since 11.0.0
@@ -31,15 +32,20 @@ export function fakeHelpersSlugify(
     allowUnicode?: boolean;
   } = {}
 ): string {
-  const normalized = string.normalize('NFKD').replaceAll(' ', '-');
-  if (options.allowUnicode) {
-    return normalized
-      .replaceAll(/([A-Za-z])[\u0300-\u036F]+/g, '$1')
-      .normalize('NFC')
-      .replaceAll(/[^\p{L}\p{M}\p{N}_.-]+/gu, '');
+  const { allowUnicode = false } = options;
+
+  if (allowUnicode) {
+    return string
+      .normalize('NFKD') // decomposes characters, e.g. è into e + a combining grave accent
+      .replaceAll(/(\p{Script=Latin})[\u0300-\u036F]+/gu, '$1') // removes combining accents after Latin bases
+      .replaceAll(' ', '-') // replaces spaces with hyphens
+      .normalize('NFC') // recomposes characters with their remaining marks
+      .replaceAll(/[^\p{L}\p{M}\p{N}_.-]+/gu, ''); // keeps letters, marks, numbers, underscores, dots and hyphens
   }
 
-  return normalized
-    .replaceAll(/[\u0300-\u036F]/g, '')
-    .replaceAll(/[^\w.-]+/g, '');
+  return string
+    .normalize('NFKD') // decomposes characters, e.g. è into e + a combining grave accent
+    .replaceAll(/[\u0300-\u036F]/g, '') // removes combining marks
+    .replaceAll(' ', '-') // replaces spaces with hyphens
+    .replaceAll(/[^\w.-]+/g, ''); // removes all non-word characters except for dots and hyphens
 }

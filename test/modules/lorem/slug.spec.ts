@@ -57,9 +57,9 @@ testsFor(fakeLoremSlug, {
         locale: { lorem: { word: [word] } },
       });
 
-      expect(fakeLoremSlug(fakerCore, 3)).toBe(
-        `${expected}-${expected}-${expected}`
-      );
+      const actual = fakeLoremSlug(fakerCore, 3);
+
+      expect(actual).toBe(`${expected}-${expected}-${expected}`);
     });
   },
 });
