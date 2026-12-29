@@ -376,7 +376,7 @@ export class StringModule extends ModuleBase {
    * Defaults to `faker.defaultRefDate()`.
    *
    * @example
-   * faker.string.uuid() // '019be2c5-58de-70fe-a693-2ccbff1f0780'
+   * faker.string.uuid({ version: 7 }) // '019be2c5-58de-70fe-a693-2ccbff1f0780'
    *
    * @since 10.3.0
    */
@@ -391,7 +391,7 @@ export class StringModule extends ModuleBase {
      *
      * @default faker.defaultRefDate()
      */
-    refDate: string | Date | number;
+    refDate?: string | Date | number;
   }): string;
   /**
    * Returns a UUID ([Universally Unique Identifier](https://en.wikipedia.org/wiki/Universally_unique_identifier)).
