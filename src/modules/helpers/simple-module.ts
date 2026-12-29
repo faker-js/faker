@@ -36,7 +36,11 @@ export class SimpleHelpersModule extends ModuleBase {
    *
    * @param string The input to slugify. Defaults to `''`.
    * @param options The options to use.
-   * @param options.allowUnicode Whether to keep Unicode letters, marks and numbers while still removing Latin accents. Defaults to `false`.
+   * @param options.allowUnicode Whether to keep Unicode letters, marks and
+   * numbers. Accents are still removed from Latin letters, so that words like
+   * `café` give the same ASCII slug as by default. Marks in other scripts are
+   * kept, because removing them could change the word without making the slug
+   * ASCII. Defaults to `false`.
    *
    * @example
    * faker.helpers.slugify() // ''
@@ -50,7 +54,10 @@ export class SimpleHelpersModule extends ModuleBase {
     string: string = '',
     options: {
       /**
-       * Whether to keep Unicode letters, marks and numbers while still removing Latin accents.
+       * Whether to keep Unicode letters, marks and numbers. Accents are still
+       * removed from Latin letters, so that words like `café` give the same ASCII
+       * slug as by default. Marks in other scripts are kept, because removing
+       * them could change the word without making the slug ASCII.
        *
        * @default false
        */

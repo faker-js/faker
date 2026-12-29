@@ -8,7 +8,11 @@ import type { FakerCore } from '../../core';
  * @param fakerCore The FakerCore to use.
  * @param string The input to slugify. Defaults to `''`.
  * @param options The options to use.
- * @param options.allowUnicode Whether to keep Unicode letters, marks and numbers while still removing Latin accents. Defaults to `false`.
+ * @param options.allowUnicode Whether to keep Unicode letters, marks and
+ * numbers. Accents are still removed from Latin letters, so that words like
+ * `café` give the same ASCII slug as by default. Marks in other scripts are
+ * kept, because removing them could change the word without making the slug
+ * ASCII. Defaults to `false`.
  *
  * @example
  * fakeHelpersSlugify(fakerCore) // ''
@@ -25,7 +29,10 @@ export function fakeHelpersSlugify(
   string: string = '',
   options: {
     /**
-     * Whether to keep Unicode letters, marks and numbers while still removing Latin accents.
+     * Whether to keep Unicode letters, marks and numbers. Accents are still
+     * removed from Latin letters, so that words like `café` give the same ASCII
+     * slug as by default. Marks in other scripts are kept, because removing
+     * them could change the word without making the slug ASCII.
      *
      * @default false
      */
@@ -37,7 +44,7 @@ export function fakeHelpersSlugify(
   if (allowUnicode) {
     return string
       .normalize('NFKD') // decomposes characters, e.g. è into e + a combining grave accent
-      .replaceAll(/(\p{Script=Latin})[\u0300-\u036F]+/gu, '$1') // removes combining accents after Latin bases
+      .replaceAll(/(\p{Script=Latin})[\u0300-\u036F]+/gu, '$1') // removes accents from Latin letters only, see allowUnicode for the reason
       .replaceAll(' ', '-') // replaces spaces with hyphens
       .normalize('NFC') // recomposes characters with their remaining marks
       .replaceAll(/[^\p{L}\p{M}\p{N}_.-]+/gu, ''); // keeps letters, marks, numbers, underscores, dots and hyphens
