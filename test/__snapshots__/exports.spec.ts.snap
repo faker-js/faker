@@ -761,6 +761,11 @@ exports[`src/index.ts exports > should match the expected import tree 1`] = `
       "simpleFaker",
     ],
   },
+  "utils/get-default-ref-date": {
+    "values": [
+      "getDefaultRefDate",
+    ],
+  },
   "utils/merge-locales": {
     "values": [
       "mergeLocales",
@@ -770,6 +775,11 @@ exports[`src/index.ts exports > should match the expected import tree 1`] = `
     "values": [
       "generateMersenne32Randomizer",
       "generateMersenne53Randomizer",
+    ],
+  },
+  "utils/set-default-ref-date": {
+    "values": [
+      "setDefaultRefDate",
     ],
   },
   "utils/types": {
