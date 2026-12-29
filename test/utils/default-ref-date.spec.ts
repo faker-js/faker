@@ -15,7 +15,7 @@ describe('refDateSource', () => {
     expect(actual1).greaterThanOrEqual(before);
     expect(actual1).lessThanOrEqual(after1);
 
-    await new Promise((resolve) => setTimeout(resolve, 1));
+    await new Promise((resolve) => setTimeout(resolve, 10));
     const actual2 = getDefaultRefDate(fakerCore);
     const after2 = new Date();
 
