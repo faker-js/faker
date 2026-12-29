@@ -5,15 +5,19 @@
 import type { LocationDefinition } from '../../../definitions';
 import city_name from './city_name';
 import city_pattern from './city_pattern';
+import county from './county';
 import postcode from './postcode';
 import state from './state';
+import state_abbr from './state_abbr';
 import street_pattern from './street_pattern';
 
 const location: LocationDefinition = {
   city_name,
   city_pattern,
+  county,
   postcode,
   state,
+  state_abbr,
   street_pattern,
 };
 
