@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { createFakerCore } from '../../../src/core';
 import { FakerError } from '../../../src/errors/faker-error';
 import { fakeDateBirthdate } from '../../../src/modules/date/birthdate';
@@ -173,6 +173,15 @@ testsFor(fakeDateBirthdate, {
     );
   },
   manual: () => {
+    it('does not read the default reference date in year mode', () => {
+      const defaultRefDate = vi.fn<() => Date>(() => new Date(0));
+      const fakerCore = createFakerCore({ config: { defaultRefDate } });
+
+      fakeDateBirthdate(fakerCore, { mode: 'year', min: 2000, max: 2000 });
+
+      expect(defaultRefDate).not.toHaveBeenCalled();
+    });
+
     it('returns a birthdate of the min age when the refDate is a leap day', () => {
       const fakerCore = createFakerCore({
         randomizer: RANDOMIZER_MAX_VALUE,
