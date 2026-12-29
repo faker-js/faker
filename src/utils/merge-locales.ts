@@ -1,4 +1,5 @@
 import type { LocaleDefinition } from '../definitions';
+import { setProperty } from '../internal/set-property';
 
 /**
  * Merges the given locales into one locale.
@@ -21,13 +22,8 @@ export function mergeLocales(locales: LocaleDefinition[]): LocaleDefinition {
   const merged: LocaleDefinition = {};
 
   for (const locale of locales) {
-    for (const key in locale) {
-      const value = locale[key];
-      if (merged[key] === undefined) {
-        merged[key] = { ...value };
-      } else {
-        merged[key] = { ...value, ...merged[key] };
-      }
+    for (const key of Object.keys(locale)) {
+      setProperty(merged, key, { ...locale[key], ...merged[key] });
     }
   }
 

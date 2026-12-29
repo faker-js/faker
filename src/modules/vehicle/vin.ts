@@ -4,7 +4,8 @@ import { fakeStringAlphanumeric } from '../string/alphanumeric';
 import { fakeStringNumeric } from '../string/numeric';
 
 // NHTSA 49 CFR § 565.15(c), Tables III and IV define the transliteration
-// values and position weights used here:
+// values and position weights used here, and § 565.15(d)(1), Table VII
+// defines the model year codes:
 // https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol6/pdf/CFR-2024-title49-vol6-sec565-15.pdf
 const vinWeights = [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2];
 
@@ -66,9 +67,14 @@ export function vinCheckDigit(vin: string): string {
 export function fakeVehicleVin(fakerCore: FakerCore): string {
   const exclude = ['o', 'i', 'q', 'O', 'I', 'Q'];
   const vin = `${fakeStringAlphanumeric(fakerCore, {
-    length: 10,
+    length: 9,
     casing: 'upper',
     exclude,
+  })}${fakeStringAlphanumeric(fakerCore, {
+    length: 1,
+    casing: 'upper',
+    // Position 10 is the model year, and Table VII never uses U, Z or 0.
+    exclude: [...exclude, 'U', 'Z', '0'],
   })}${fakeStringAlpha(fakerCore, {
     length: 1,
     casing: 'upper',

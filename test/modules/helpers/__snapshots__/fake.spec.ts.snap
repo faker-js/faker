@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHelpersFake > snapshots > seed 42 > with a dynamic template 1`] = `"my string: CyeX//&qXb"`;
+
+exports[`fakeHelpersFake > snapshots > seed 42 > with a static template 1`] = `"my test string"`;
+
+exports[`fakeHelpersFake > snapshots > seed 42 > with empty string 1`] = `""`;
+
+exports[`fakeHelpersFake > snapshots > seed 42 > with multiple dynamic templates 1`] = `"Waterloo"`;
+
+exports[`fakeHelpersFake > snapshots > seed 42 > with multiple static templates 1`] = `"B"`;
+
+exports[`fakeHelpersFake > snapshots > seed 1211 > with a dynamic template 1`] = `"my string: wt5}_\`hAal"`;
+
+exports[`fakeHelpersFake > snapshots > seed 1211 > with a static template 1`] = `"my test string"`;
+
+exports[`fakeHelpersFake > snapshots > seed 1211 > with empty string 1`] = `""`;
+
+exports[`fakeHelpersFake > snapshots > seed 1211 > with multiple dynamic templates 1`] = `"396 St George's Road"`;
+
+exports[`fakeHelpersFake > snapshots > seed 1211 > with multiple static templates 1`] = `"C"`;
+
+exports[`fakeHelpersFake > snapshots > seed 1337 > with a dynamic template 1`] = `"my string: 9/:K>Q9{e+"`;
+
+exports[`fakeHelpersFake > snapshots > seed 1337 > with a static template 1`] = `"my test string"`;
+
+exports[`fakeHelpersFake > snapshots > seed 1337 > with empty string 1`] = `""`;
+
+exports[`fakeHelpersFake > snapshots > seed 1337 > with multiple dynamic templates 1`] = `"/:K>Q9{e+D"`;
+
+exports[`fakeHelpersFake > snapshots > seed 1337 > with multiple static templates 1`] = `"A"`;

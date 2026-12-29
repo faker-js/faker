@@ -28,12 +28,12 @@ testsFor(fakeGitCommitEntry, {
   },
   seeded: (fakerCore) => {
     it('should return a valid random commitEntry', () => {
-      const commitEntry = fakeGitCommitEntry(fakerCore);
+      const actual = fakeGitCommitEntry(fakerCore);
 
-      expect(commitEntry).toBeTruthy();
-      expect(commitEntry).toBeTypeOf('string');
+      expect(actual).toBeTruthy();
+      expect(actual).toBeTypeOf('string');
 
-      const parts = commitEntry.split(/\r?\n/);
+      const parts = actual.split(/\r?\n/);
 
       expect(parts.length).toBeGreaterThanOrEqual(6);
       expect(parts.length).toBeLessThanOrEqual(7);
@@ -58,33 +58,33 @@ testsFor(fakeGitCommitEntry, {
     });
 
     it('should return a random commitEntry with a default end of line character of "\r\n"', () => {
-      const commitEntry = fakeGitCommitEntry(fakerCore);
-      const parts = commitEntry.split('\r\n');
+      const actual = fakeGitCommitEntry(fakerCore);
+      const parts = actual.split('\r\n');
 
       expect(parts.length).toBeGreaterThanOrEqual(6);
       expect(parts.length).toBeLessThanOrEqual(7);
     });
 
     it('should return a random commitEntry with a configured end of line character of "\r\n" with eol = CRLF', () => {
-      const commitEntry = fakeGitCommitEntry(fakerCore, {
+      const actual = fakeGitCommitEntry(fakerCore, {
         eol: 'CRLF',
       });
-      const parts = commitEntry.split('\r\n');
+      const parts = actual.split('\r\n');
 
       expect(parts.length).toBeGreaterThanOrEqual(6);
       expect(parts.length).toBeLessThanOrEqual(7);
     });
 
     it('should return a random commitEntry with a configured end of line character of "\n" with eol = LF', () => {
-      const commitEntry = fakeGitCommitEntry(fakerCore, {
+      const actual = fakeGitCommitEntry(fakerCore, {
         eol: 'LF',
       });
-      const parts = commitEntry.split('\n');
+      const parts = actual.split('\n');
 
       expect(parts.length).toBeGreaterThanOrEqual(6);
       expect(parts.length).toBeLessThanOrEqual(7);
 
-      expect(commitEntry).not.contains('\r\n');
+      expect(actual).not.contains('\r\n');
     });
   },
 });

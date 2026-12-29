@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeWordNoun > snapshots > seed 42 > noArgs 1`] = `"gerbil"`;
+
+exports[`fakeWordNoun > snapshots > seed 42 > with length = 4 1`] = `"fund"`;
+
+exports[`fakeWordNoun > snapshots > seed 42 > with options.length 1`] = `"fund"`;
+
+exports[`fakeWordNoun > snapshots > seed 42 > with options.length and options.strategy 1`] = `"cross-contamination"`;
+
+exports[`fakeWordNoun > snapshots > seed 42 > with options.strategy 1`] = `"CD"`;
+
+exports[`fakeWordNoun > snapshots > seed 1211 > noArgs 1`] = `"trash"`;
+
+exports[`fakeWordNoun > snapshots > seed 1211 > with length = 4 1`] = `"tray"`;
+
+exports[`fakeWordNoun > snapshots > seed 1211 > with options.length 1`] = `"tray"`;
+
+exports[`fakeWordNoun > snapshots > seed 1211 > with options.length and options.strategy 1`] = `"cross-contamination"`;
+
+exports[`fakeWordNoun > snapshots > seed 1211 > with options.strategy 1`] = `"ad"`;
+
+exports[`fakeWordNoun > snapshots > seed 1337 > noArgs 1`] = `"diversity"`;
+
+exports[`fakeWordNoun > snapshots > seed 1337 > with length = 4 1`] = `"draw"`;
+
+exports[`fakeWordNoun > snapshots > seed 1337 > with options.length 1`] = `"draw"`;
+
+exports[`fakeWordNoun > snapshots > seed 1337 > with options.length and options.strategy 1`] = `"cross-contamination"`;
+
+exports[`fakeWordNoun > snapshots > seed 1337 > with options.strategy 1`] = `"CD"`;

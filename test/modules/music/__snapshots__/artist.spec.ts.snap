@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeMusicArtist > snapshots > seed 42 > noArgs 1`] = `"James TW"`;
+
+exports[`fakeMusicArtist > snapshots > seed 1211 > noArgs 1`] = `"Tove Lo"`;
+
+exports[`fakeMusicArtist > snapshots > seed 1337 > noArgs 1`] = `"Evanescence"`;

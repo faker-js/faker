@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeMedicalAllergen > snapshots > seed 42 > noArgs 1`] = `"Grass"`;
+
+exports[`fakeMedicalAllergen > snapshots > seed 1211 > noArgs 1`] = `"Sulfites"`;
+
+exports[`fakeMedicalAllergen > snapshots > seed 1337 > noArgs 1`] = `"Dust Mites"`;

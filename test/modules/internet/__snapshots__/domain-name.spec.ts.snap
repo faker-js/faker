@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeInternetDomainName > snapshots > seed 42 > noArgs 1`] = `"hospitable-unit.net"`;
+
+exports[`fakeInternetDomainName > snapshots > seed 1211 > noArgs 1`] = `"velvety-tarragon.com"`;
+
+exports[`fakeInternetDomainName > snapshots > seed 1337 > noArgs 1`] = `"fatal-co-producer.com"`;

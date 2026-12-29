@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { createFakerCore } from '../../../src/core';
-import az from '../../../src/locales/az';
 import en from '../../../src/locales/en';
+import ru from '../../../src/locales/ru';
 import { fakeDateWeekday } from '../../../src/modules/date/weekday';
 import { testsFor } from '../../support/tests-for';
 
@@ -29,9 +29,11 @@ testsFor(fakeDateWeekday, {
 
       expect(fakerCore.locale.date.weekday.abbr).toContain(actual);
     });
-
+  },
+  manual: () => {
     it('should return random value from date.weekday.wide array for context option when date.weekday.wide_context array is missing', () => {
       // Use a locale (e.g. the default en) which has no wide_context array
+      const fakerCore = createFakerCore({ locale: en });
       const actual = fakeDateWeekday(fakerCore, { context: true });
 
       expect(fakerCore.locale.date.weekday.wide).toContain(actual);
@@ -39,6 +41,7 @@ testsFor(fakeDateWeekday, {
 
     it('should return random value from date.weekday.abbr array for abbreviated and context option when date.weekday.abbr_context array is missing', () => {
       // Use a locale (e.g. the default en) which has no abbr_context array
+      const fakerCore = createFakerCore({ locale: en });
       const actual = fakeDateWeekday(fakerCore, {
         abbreviated: true,
         context: true,
@@ -46,19 +49,18 @@ testsFor(fakeDateWeekday, {
 
       expect(fakerCore.locale.date.weekday.abbr).toContain(actual);
     });
-  },
-  manual: () => {
+
     it('should return random value from date.weekday.wide_context array for context option', () => {
-      // Use a locale (e.g. az) which has a wide_context array
-      const fakerCore = createFakerCore({ locale: az });
+      // Use a locale (e.g. ru) which has a wide_context array
+      const fakerCore = createFakerCore({ locale: ru });
       const actual = fakeDateWeekday(fakerCore, { context: true });
 
       expect(fakerCore.locale.date.weekday.wide_context).toContain(actual);
     });
 
     it('should return random value from date.weekday.abbr_context array for abbreviated and context option', () => {
-      // Use a locale (e.g. az) which has a abbr_context array
-      const fakerCore = createFakerCore({ locale: az });
+      // Use a locale (e.g. ru) which has an abbr_context array
+      const fakerCore = createFakerCore({ locale: ru });
       const actual = fakeDateWeekday(fakerCore, {
         abbreviated: true,
         context: true,

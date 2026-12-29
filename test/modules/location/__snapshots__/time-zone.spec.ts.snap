@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeLocationTimeZone > snapshots > seed 42 > noArgs 1`] = `"America/North_Dakota/Center"`;
+
+exports[`fakeLocationTimeZone > snapshots > seed 1211 > noArgs 1`] = `"Pacific/Fiji"`;
+
+exports[`fakeLocationTimeZone > snapshots > seed 1337 > noArgs 1`] = `"America/Guadeloupe"`;

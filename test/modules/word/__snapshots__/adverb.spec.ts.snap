@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeWordAdverb > snapshots > seed 42 > noArgs 1`] = `"jaggedly"`;
+
+exports[`fakeWordAdverb > snapshots > seed 42 > with length = 4 1`] = `"less"`;
+
+exports[`fakeWordAdverb > snapshots > seed 42 > with options.length 1`] = `"less"`;
+
+exports[`fakeWordAdverb > snapshots > seed 42 > with options.length and options.strategy 1`] = `"enthusiastically"`;
+
+exports[`fakeWordAdverb > snapshots > seed 42 > with options.strategy 1`] = `"not"`;
+
+exports[`fakeWordAdverb > snapshots > seed 1211 > noArgs 1`] = `"viciously"`;
+
+exports[`fakeWordAdverb > snapshots > seed 1211 > with length = 4 1`] = `"well"`;
+
+exports[`fakeWordAdverb > snapshots > seed 1211 > with options.length 1`] = `"well"`;
+
+exports[`fakeWordAdverb > snapshots > seed 1211 > with options.length and options.strategy 1`] = `"enthusiastically"`;
+
+exports[`fakeWordAdverb > snapshots > seed 1211 > with options.strategy 1`] = `"too"`;
+
+exports[`fakeWordAdverb > snapshots > seed 1337 > noArgs 1`] = `"frankly"`;
+
+exports[`fakeWordAdverb > snapshots > seed 1337 > with length = 4 1`] = `"less"`;
+
+exports[`fakeWordAdverb > snapshots > seed 1337 > with options.length 1`] = `"less"`;
+
+exports[`fakeWordAdverb > snapshots > seed 1337 > with options.length and options.strategy 1`] = `"enthusiastically"`;
+
+exports[`fakeWordAdverb > snapshots > seed 1337 > with options.strategy 1`] = `"far"`;

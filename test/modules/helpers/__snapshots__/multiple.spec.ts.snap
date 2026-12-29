@@ -1,0 +1,135 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHelpersMultiple > snapshots > seed 42 > with SMF method 1`] = `
+[
+  "frog",
+  "whale",
+  "polar bear",
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 42 > with method and count 1`] = `
+[
+  3373557479352566,
+  8563273192166996,
+  6593215287158609,
+  5392236252703920,
+  1405290981918817,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 42 > with method and count range 1`] = `
+[
+  8563273192166996,
+  6593215287158609,
+  5392236252703920,
+  1405290981918817,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 42 > with method using index 1`] = `
+[
+  0,
+  3,
+  6,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 42 > with only method 1`] = `
+[
+  3373557479352566,
+  8563273192166996,
+  6593215287158609,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1211 > with SMF method 1`] = `
+[
+  "turtle",
+  "tiger",
+  "dog",
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1211 > with method and count 1`] = `
+[
+  8363366038243348,
+  8047677172150962,
+  2031760796090808,
+  8982492793493979,
+  6052754546149918,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1211 > with method and count range 1`] = `
+[
+  8047677172150962,
+  2031760796090808,
+  8982492793493979,
+  6052754546149918,
+  6168278835146506,
+  6882283339307904,
+  3188826061611959,
+  6251585130600839,
+  7319276504492921,
+  6921998649901472,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1211 > with method using index 1`] = `
+[
+  0,
+  3,
+  6,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1211 > with only method 1`] = `
+[
+  8363366038243348,
+  8047677172150962,
+  2031760796090808,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1337 > with SMF method 1`] = `
+[
+  "eagle",
+  "cow",
+  "elephant",
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1337 > with method and count 1`] = `
+[
+  2360108457524098,
+  1429298155729043,
+  2505140979113303,
+  4137158724208997,
+  2891315829344705,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1337 > with method and count range 1`] = `
+[
+  1429298155729043,
+  2505140979113303,
+  4137158724208997,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1337 > with method using index 1`] = `
+[
+  0,
+  3,
+  6,
+]
+`;
+
+exports[`fakeHelpersMultiple > snapshots > seed 1337 > with only method 1`] = `
+[
+  2360108457524098,
+  1429298155729043,
+  2505140979113303,
+]
+`;

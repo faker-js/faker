@@ -1,0 +1,127 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > noArgs 1`] = `"wlp5s1f0"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {"interfaceSchema":"index"} 1`] = `"wlo9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {"interfaceSchema":"mac"} 1`] = `"wlxfb9220d9b0fd"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {"interfaceSchema":"pci"} 1`] = `"wlp7s5f1d8"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {"interfaceSchema":"slot"} 1`] = `"wls9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {"interfaceType":"en","interfaceSchema":"index"} 1`] = `"eno3"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {"interfaceType":"en","interfaceSchema":"mac"} 1`] = `"enx5fb9220d9b0f"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {"interfaceType":"en","interfaceSchema":"pci"} 1`] = `"enP9p7s5f1d8"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {"interfaceType":"en","interfaceSchema":"slot"} 1`] = `"ens3"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {"interfaceType":"en"} 1`] = `"ens9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {"interfaceType":"wl","interfaceSchema":"index"} 1`] = `"wlo3"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {"interfaceType":"wl","interfaceSchema":"mac"} 1`] = `"wlx5fb9220d9b0f"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {"interfaceType":"wl","interfaceSchema":"pci"} 1`] = `"wlP9p7s5f1d8"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {"interfaceType":"wl","interfaceSchema":"slot"} 1`] = `"wls3"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {"interfaceType":"wl"} 1`] = `"wls9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {"interfaceType":"ww","interfaceSchema":"index"} 1`] = `"wwo3"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {"interfaceType":"ww","interfaceSchema":"mac"} 1`] = `"wwx5fb9220d9b0f"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {"interfaceType":"ww","interfaceSchema":"pci"} 1`] = `"wwP9p7s5f1d8"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {"interfaceType":"ww","interfaceSchema":"slot"} 1`] = `"wws3"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {"interfaceType":"ww"} 1`] = `"wws9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 42 > with {} 1`] = `"wlp5s1f0"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > noArgs 1`] = `"wwP9p6s6d6"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {"interfaceSchema":"index"} 1`] = `"wwo8"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {"interfaceSchema":"mac"} 1`] = `"wwxe3faac5bdcad"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {"interfaceSchema":"pci"} 1`] = `"wwp2s9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {"interfaceSchema":"slot"} 1`] = `"wws8f9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {"interfaceType":"en","interfaceSchema":"index"} 1`] = `"eno9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {"interfaceType":"en","interfaceSchema":"mac"} 1`] = `"enxee3faac5bdca"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {"interfaceType":"en","interfaceSchema":"pci"} 1`] = `"enp8s2"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {"interfaceType":"en","interfaceSchema":"slot"} 1`] = `"ens9d9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {"interfaceType":"en"} 1`] = `"enp2s9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {"interfaceType":"wl","interfaceSchema":"index"} 1`] = `"wlo9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {"interfaceType":"wl","interfaceSchema":"mac"} 1`] = `"wlxee3faac5bdca"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {"interfaceType":"wl","interfaceSchema":"pci"} 1`] = `"wlp8s2"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {"interfaceType":"wl","interfaceSchema":"slot"} 1`] = `"wls9d9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {"interfaceType":"wl"} 1`] = `"wlp2s9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {"interfaceType":"ww","interfaceSchema":"index"} 1`] = `"wwo9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {"interfaceType":"ww","interfaceSchema":"mac"} 1`] = `"wwxee3faac5bdca"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {"interfaceType":"ww","interfaceSchema":"pci"} 1`] = `"wwp8s2"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {"interfaceType":"ww","interfaceSchema":"slot"} 1`] = `"wws9d9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {"interfaceType":"ww"} 1`] = `"wwp2s9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1211 > with {} 1`] = `"wwP9p6s6d6"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > noArgs 1`] = `"eno2"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {"interfaceSchema":"index"} 1`] = `"eno1"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {"interfaceSchema":"mac"} 1`] = `"enx247584fb16a2"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {"interfaceSchema":"pci"} 1`] = `"enP2p4s3d9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {"interfaceSchema":"slot"} 1`] = `"ens1f4d5"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {"interfaceType":"en","interfaceSchema":"index"} 1`] = `"eno2"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {"interfaceType":"en","interfaceSchema":"mac"} 1`] = `"enx4247584fb16a"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {"interfaceType":"en","interfaceSchema":"pci"} 1`] = `"enP1p2s4f5d9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {"interfaceType":"en","interfaceSchema":"slot"} 1`] = `"ens2f2d3"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {"interfaceType":"en"} 1`] = `"ens1f4d5"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {"interfaceType":"wl","interfaceSchema":"index"} 1`] = `"wlo2"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {"interfaceType":"wl","interfaceSchema":"mac"} 1`] = `"wlx4247584fb16a"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {"interfaceType":"wl","interfaceSchema":"pci"} 1`] = `"wlP1p2s4f5d9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {"interfaceType":"wl","interfaceSchema":"slot"} 1`] = `"wls2f2d3"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {"interfaceType":"wl"} 1`] = `"wls1f4d5"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {"interfaceType":"ww","interfaceSchema":"index"} 1`] = `"wwo2"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {"interfaceType":"ww","interfaceSchema":"mac"} 1`] = `"wwx4247584fb16a"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {"interfaceType":"ww","interfaceSchema":"pci"} 1`] = `"wwP1p2s4f5d9"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {"interfaceType":"ww","interfaceSchema":"slot"} 1`] = `"wws2f2d3"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {"interfaceType":"ww"} 1`] = `"wws1f4d5"`;
+
+exports[`fakeSystemNetworkInterface > snapshots > seed 1337 > with {} 1`] = `"eno2"`;

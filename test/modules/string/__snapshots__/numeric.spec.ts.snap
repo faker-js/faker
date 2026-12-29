@@ -1,0 +1,67 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeStringNumeric > snapshots > seed 42 > noArgs 1`] = `"3"`;
+
+exports[`fakeStringNumeric > snapshots > seed 42 > with allowLeadingZeros 1`] = `"4"`;
+
+exports[`fakeStringNumeric > snapshots > seed 42 > with exclude 1`] = `"6"`;
+
+exports[`fakeStringNumeric > snapshots > seed 42 > with length 1`] = `"397511"`;
+
+exports[`fakeStringNumeric > snapshots > seed 42 > with length parameter 1`] = `"39751"`;
+
+exports[`fakeStringNumeric > snapshots > seed 42 > with length parameter 2`] = `"10867"`;
+
+exports[`fakeStringNumeric > snapshots > seed 42 > with length parameter 3`] = `"09821"`;
+
+exports[`fakeStringNumeric > snapshots > seed 42 > with length parameter 4`] = `"13542"`;
+
+exports[`fakeStringNumeric > snapshots > seed 42 > with length parameter 5`] = `"61234"`;
+
+exports[`fakeStringNumeric > snapshots > seed 42 > with length range 1`] = `"97511086709821"`;
+
+exports[`fakeStringNumeric > snapshots > seed 42 > with length, allowLeadingZeros and exclude 1`] = `"6987000"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1211 > noArgs 1`] = `"9"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1211 > with allowLeadingZeros 1`] = `"9"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1211 > with exclude 1`] = `"9"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1211 > with length 1`] = `"982966"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1211 > with length parameter 1`] = `"98296"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1211 > with length parameter 2`] = `"67368"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1211 > with length parameter 3`] = `"76848"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1211 > with length parameter 4`] = `"82513"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1211 > with length parameter 5`] = `"97395"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1211 > with length range 1`] = `"82966736876848825139"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1211 > with length, allowLeadingZeros and exclude 1`] = `"9969888"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1337 > noArgs 1`] = `"2"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1337 > with allowLeadingZeros 1`] = `"3"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1337 > with exclude 1`] = `"6"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1337 > with length 1`] = `"212435"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1337 > with length parameter 1`] = `"21243"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1337 > with length parameter 2`] = `"52971"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1337 > with length parameter 3`] = `"36194"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1337 > with length parameter 4`] = `"77345"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1337 > with length parameter 5`] = `"71264"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1337 > with length range 1`] = `"124352971361"`;
+
+exports[`fakeStringNumeric > snapshots > seed 1337 > with length, allowLeadingZeros and exclude 1`] = `"6067676"`;

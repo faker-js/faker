@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeMedicalCondition > snapshots > seed 42 > noArgs 1`] = `"Gastritis"`;
+
+exports[`fakeMedicalCondition > snapshots > seed 1211 > noArgs 1`] = `"Thyroid Cancer"`;
+
+exports[`fakeMedicalCondition > snapshots > seed 1337 > noArgs 1`] = `"Crohn's Disease"`;
