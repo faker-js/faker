@@ -29,33 +29,6 @@ export function fakeColorLab(fakerCore: FakerCore): number[];
  *
  * @example
  * fakeColorLab(fakerCore) // [0.832133, -80.3245, 100.1234]
- * fakeColorLab(fakerCore, { format: 'css' }) // 'lab(29.2345% 39.3825 20.0664)'
- * fakeColorLab(fakerCore, { format: 'binary' }) // (8-32 bits x 3)
- *
- * @since 11.0.0
- *
- * @experimental
- */
-export function fakeColorLab(
-  fakerCore: FakerCore,
-  options?: {
-    /**
-     * Format of generated RGB color.
-     *
-     * @default 'decimal'
-     */
-    format?: StringColorFormat;
-  }
-): string;
-/**
- * Returns a LAB (CIELAB) color.
- *
- * @param fakerCore The FakerCore to use.
- * @param options Options object.
- * @param options.format Format of generated RGB color. Defaults to `'decimal'`.
- *
- * @example
- * fakeColorLab(fakerCore) // [0.832133, -80.3245, 100.1234]
  * fakeColorLab(fakerCore, { format: 'decimal' }) // [0.856773, -80.2345, 100.2341]
  *
  * @since 11.0.0
@@ -73,6 +46,30 @@ export function fakeColorLab(
     format?: NumberColorFormat;
   }
 ): number[];
+/**
+ * Returns a LAB (CIELAB) color.
+ *
+ * @param fakerCore The FakerCore to use.
+ * @param options Options object.
+ * @param options.format Format of generated RGB color.
+ *
+ * @example
+ * fakeColorLab(fakerCore, { format: 'css' }) // 'lab(29.2345% 39.3825 20.0664)'
+ * fakeColorLab(fakerCore, { format: 'binary' }) // (8-32 bits x 3)
+ *
+ * @since 11.0.0
+ *
+ * @experimental
+ */
+export function fakeColorLab(
+  fakerCore: FakerCore,
+  options: {
+    /**
+     * Format of generated RGB color.
+     */
+    format: StringColorFormat;
+  }
+): string;
 /**
  * Returns a LAB (CIELAB) color.
  *

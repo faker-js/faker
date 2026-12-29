@@ -30,33 +30,6 @@ export function fakeColorHwb(fakerCore: FakerCore): number[];
  *
  * @example
  * fakeColorHwb(fakerCore) // [201, 0.21, 0.31]
- * fakeColorHwb(fakerCore, { format: 'css' }) // 'hwb(354 72% 41%)'
- * fakeColorHwb(fakerCore, { format: 'binary' }) // (8-32 bits x 3)
- *
- * @since 11.0.0
- *
- * @experimental
- */
-export function fakeColorHwb(
-  fakerCore: FakerCore,
-  options?: {
-    /**
-     * Format of generated RGB color.
-     *
-     * @default 'decimal'
-     */
-    format?: StringColorFormat;
-  }
-): string;
-/**
- * Returns an HWB color.
- *
- * @param fakerCore The FakerCore to use.
- * @param options Options object.
- * @param options.format Format of generated RGB color. Defaults to `'decimal'`.
- *
- * @example
- * fakeColorHwb(fakerCore) // [201, 0.21, 0.31]
  * fakeColorHwb(fakerCore, { format: 'decimal' }) // [201, 0.21, 0.31]
  *
  * @since 11.0.0
@@ -74,6 +47,30 @@ export function fakeColorHwb(
     format?: NumberColorFormat;
   }
 ): number[];
+/**
+ * Returns an HWB color.
+ *
+ * @param fakerCore The FakerCore to use.
+ * @param options Options object.
+ * @param options.format Format of generated RGB color.
+ *
+ * @example
+ * fakeColorHwb(fakerCore, { format: 'css' }) // 'hwb(354 72% 41%)'
+ * fakeColorHwb(fakerCore, { format: 'binary' }) // (8-32 bits x 3)
+ *
+ * @since 11.0.0
+ *
+ * @experimental
+ */
+export function fakeColorHwb(
+  fakerCore: FakerCore,
+  options: {
+    /**
+     * Format of generated RGB color.
+     */
+    format: StringColorFormat;
+  }
+): string;
 /**
  * Returns an HWB color.
  *

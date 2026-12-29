@@ -31,40 +31,6 @@ export function fakeColorColorByCSSColorSpace(fakerCore: FakerCore): number[];
  *
  * @example
  * fakeColorColorByCSSColorSpace(fakerCore) // [0.93, 1, 0.82]
- * fakeColorColorByCSSColorSpace(fakerCore, { format: 'css', space: 'display-p3' }) // color(display-p3 0.12 1 0.23)
- * fakeColorColorByCSSColorSpace(fakerCore, { format: 'binary' }) // (8-32 bits x 3)
- *
- * @since 11.0.0
- *
- * @experimental
- */
-export function fakeColorColorByCSSColorSpace(
-  fakerCore: FakerCore,
-  options?: {
-    /**
-     * Format of generated RGB color.
-     *
-     * @default 'decimal'
-     */
-    format?: StringColorFormat;
-    /**
-     * Color space to generate the color for.
-     *
-     * @default 'sRGB'
-     */
-    space?: CssSpaceType;
-  }
-): string;
-/**
- * Returns a random color based on CSS color space specified.
- *
- * @param fakerCore The FakerCore to use.
- * @param options Options object.
- * @param options.format Format of generated RGB color. Defaults to `'decimal'`.
- * @param options.space Color space to generate the color for. Defaults to `'sRGB'`.
- *
- * @example
- * fakeColorColorByCSSColorSpace(fakerCore) // [0.93, 1, 0.82]
  * fakeColorColorByCSSColorSpace(fakerCore, { format: 'decimal' }) // [0.12, 0.21, 0.31]
  *
  * @since 11.0.0
@@ -88,6 +54,37 @@ export function fakeColorColorByCSSColorSpace(
     space?: CssSpaceType;
   }
 ): number[];
+/**
+ * Returns a random color based on CSS color space specified.
+ *
+ * @param fakerCore The FakerCore to use.
+ * @param options Options object.
+ * @param options.format Format of generated RGB color.
+ * @param options.space Color space to generate the color for. Defaults to `'sRGB'`.
+ *
+ * @example
+ * fakeColorColorByCSSColorSpace(fakerCore, { format: 'css', space: 'display-p3' }) // color(display-p3 0.12 1 0.23)
+ * fakeColorColorByCSSColorSpace(fakerCore, { format: 'binary' }) // (8-32 bits x 3)
+ *
+ * @since 11.0.0
+ *
+ * @experimental
+ */
+export function fakeColorColorByCSSColorSpace(
+  fakerCore: FakerCore,
+  options: {
+    /**
+     * Format of generated RGB color.
+     */
+    format: StringColorFormat;
+    /**
+     * Color space to generate the color for.
+     *
+     * @default 'sRGB'
+     */
+    space?: CssSpaceType;
+  }
+): string;
 /**
  * Returns a random color based on CSS color space specified.
  *

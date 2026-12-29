@@ -248,27 +248,6 @@ export class ColorModule extends ModuleBase {
    *
    * @example
    * faker.color.cmyk() // [0.31, 0.52, 0.32, 0.43]
-   * faker.color.cmyk({ format: 'css' }) // 'cmyk(35%, 39%, 68%, 60%)'
-   * faker.color.cmyk({ format: 'binary' }) // (8-32 bits) x 4
-   *
-   * @since 7.0.0
-   */
-  cmyk(options?: {
-    /**
-     * Format of generated CMYK color.
-     *
-     * @default 'decimal'
-     */
-    format?: StringColorFormat;
-  }): string;
-  /**
-   * Returns a CMYK color.
-   *
-   * @param options Options object.
-   * @param options.format Format of generated CMYK color. Defaults to `'decimal'`.
-   *
-   * @example
-   * faker.color.cmyk() // [0.31, 0.52, 0.32, 0.43]
    * faker.color.cmyk({ format: 'decimal' }) // [0.31, 0.52, 0.32, 0.43]
    *
    * @since 7.0.0
@@ -281,6 +260,24 @@ export class ColorModule extends ModuleBase {
      */
     format?: NumberColorFormat;
   }): number[];
+  /**
+   * Returns a CMYK color.
+   *
+   * @param options Options object.
+   * @param options.format Format of generated CMYK color.
+   *
+   * @example
+   * faker.color.cmyk({ format: 'css' }) // 'cmyk(35%, 39%, 68%, 60%)'
+   * faker.color.cmyk({ format: 'binary' }) // (8-32 bits) x 4
+   *
+   * @since 7.0.0
+   */
+  cmyk(options: {
+    /**
+     * Format of generated CMYK color.
+     */
+    format: StringColorFormat;
+  }): string;
   /**
    * Returns a CMYK color.
    *
@@ -325,36 +322,6 @@ export class ColorModule extends ModuleBase {
    *
    * @example
    * faker.color.hsl() // [201, 0.23, 0.32]
-   * faker.color.hsl({ format: 'css' }) // hsl(0deg, 100%, 80%)
-   * faker.color.hsl({ format: 'css', includeAlpha: true }) // hsl(0deg 100% 50% / 0.5)
-   * faker.color.hsl({ format: 'binary' }) // (8-32 bits) x 3
-   * faker.color.hsl({ format: 'binary', includeAlpha: true }) // (8-32 bits) x 4
-   *
-   * @since 7.0.0
-   */
-  hsl(options?: {
-    /**
-     * Format of generated HSL color.
-     *
-     * @default 'decimal'
-     */
-    format?: StringColorFormat;
-    /**
-     * Adds an alpha value to the color (RGBA).
-     *
-     * @default false
-     */
-    includeAlpha?: boolean;
-  }): string;
-  /**
-   * Returns an HSL color.
-   *
-   * @param options Options object.
-   * @param options.format Format of generated HSL color. Defaults to `'decimal'`.
-   * @param options.includeAlpha Adds an alpha value to the color (RGBA). Defaults to `false`.
-   *
-   * @example
-   * faker.color.hsl() // [201, 0.23, 0.32]
    * faker.color.hsl({ format: 'decimal' }) // [300, 0.21, 0.52]
    * faker.color.hsl({ format: 'decimal', includeAlpha: true }) // [300, 0.21, 0.52, 0.28]
    *
@@ -374,6 +341,33 @@ export class ColorModule extends ModuleBase {
      */
     includeAlpha?: boolean;
   }): number[];
+  /**
+   * Returns an HSL color.
+   *
+   * @param options Options object.
+   * @param options.format Format of generated HSL color.
+   * @param options.includeAlpha Adds an alpha value to the color (RGBA). Defaults to `false`.
+   *
+   * @example
+   * faker.color.hsl({ format: 'css' }) // hsl(0deg, 100%, 80%)
+   * faker.color.hsl({ format: 'css', includeAlpha: true }) // hsl(0deg 100% 50% / 0.5)
+   * faker.color.hsl({ format: 'binary' }) // (8-32 bits) x 3
+   * faker.color.hsl({ format: 'binary', includeAlpha: true }) // (8-32 bits) x 4
+   *
+   * @since 7.0.0
+   */
+  hsl(options: {
+    /**
+     * Format of generated HSL color.
+     */
+    format: StringColorFormat;
+    /**
+     * Adds an alpha value to the color (RGBA).
+     *
+     * @default false
+     */
+    includeAlpha?: boolean;
+  }): string;
   /**
    * Returns an HSL color.
    *
@@ -432,27 +426,6 @@ export class ColorModule extends ModuleBase {
    *
    * @example
    * faker.color.hwb() // [201, 0.21, 0.31]
-   * faker.color.hwb({ format: 'css' }) // 'hwb(354 72% 41%)'
-   * faker.color.hwb({ format: 'binary' }) // (8-32 bits x 3)
-   *
-   * @since 7.0.0
-   */
-  hwb(options?: {
-    /**
-     * Format of generated RGB color.
-     *
-     * @default 'decimal'
-     */
-    format?: StringColorFormat;
-  }): string;
-  /**
-   * Returns an HWB color.
-   *
-   * @param options Options object.
-   * @param options.format Format of generated RGB color. Defaults to `'decimal'`.
-   *
-   * @example
-   * faker.color.hwb() // [201, 0.21, 0.31]
    * faker.color.hwb({ format: 'decimal' }) // [201, 0.21, 0.31]
    *
    * @since 7.0.0
@@ -465,6 +438,24 @@ export class ColorModule extends ModuleBase {
      */
     format?: NumberColorFormat;
   }): number[];
+  /**
+   * Returns an HWB color.
+   *
+   * @param options Options object.
+   * @param options.format Format of generated RGB color.
+   *
+   * @example
+   * faker.color.hwb({ format: 'css' }) // 'hwb(354 72% 41%)'
+   * faker.color.hwb({ format: 'binary' }) // (8-32 bits x 3)
+   *
+   * @since 7.0.0
+   */
+  hwb(options: {
+    /**
+     * Format of generated RGB color.
+     */
+    format: StringColorFormat;
+  }): string;
   /**
    * Returns an HWB color.
    *
@@ -531,27 +522,6 @@ export class ColorModule extends ModuleBase {
    *
    * @example
    * faker.color.lab() // [0.832133, -80.3245, 100.1234]
-   * faker.color.lab({ format: 'css' }) // 'lab(29.2345% 39.3825 20.0664)'
-   * faker.color.lab({ format: 'binary' }) // (8-32 bits x 3)
-   *
-   * @since 7.0.0
-   */
-  lab(options?: {
-    /**
-     * Format of generated RGB color.
-     *
-     * @default 'decimal'
-     */
-    format?: StringColorFormat;
-  }): string;
-  /**
-   * Returns a LAB (CIELAB) color.
-   *
-   * @param options Options object.
-   * @param options.format Format of generated RGB color. Defaults to `'decimal'`.
-   *
-   * @example
-   * faker.color.lab() // [0.832133, -80.3245, 100.1234]
    * faker.color.lab({ format: 'decimal' }) // [0.856773, -80.2345, 100.2341]
    *
    * @since 7.0.0
@@ -564,6 +534,24 @@ export class ColorModule extends ModuleBase {
      */
     format?: NumberColorFormat;
   }): number[];
+  /**
+   * Returns a LAB (CIELAB) color.
+   *
+   * @param options Options object.
+   * @param options.format Format of generated RGB color.
+   *
+   * @example
+   * faker.color.lab({ format: 'css' }) // 'lab(29.2345% 39.3825 20.0664)'
+   * faker.color.lab({ format: 'binary' }) // (8-32 bits x 3)
+   *
+   * @since 7.0.0
+   */
+  lab(options: {
+    /**
+     * Format of generated RGB color.
+     */
+    format: StringColorFormat;
+  }): string;
   /**
    * Returns a LAB (CIELAB) color.
    *
@@ -613,30 +601,6 @@ export class ColorModule extends ModuleBase {
    *
    * @example
    * faker.color.lch() // [0.522345, 72.2, 56.2]
-   * faker.color.lch({ format: 'css' }) // 'lch(52.2345% 72.2 56.2)'
-   * faker.color.lch({ format: 'binary' }) // (8-32 bits x 3)
-   *
-   * @since 7.0.0
-   */
-  lch(options?: {
-    /**
-     * Format of generated RGB color.
-     *
-     * @default 'decimal'
-     */
-    format?: StringColorFormat;
-  }): string;
-  /**
-   * Returns an LCH color. Even though upper bound of
-   * chroma in LCH color space is theoretically unbounded,
-   * it is bounded to 230 as anything above will not
-   * make a noticeable difference in the browser.
-   *
-   * @param options Options object.
-   * @param options.format Format of generated RGB color. Defaults to `'decimal'`.
-   *
-   * @example
-   * faker.color.lch() // [0.522345, 72.2, 56.2]
    * faker.color.lch({ format: 'decimal' }) // [0.522345, 72.2, 56.2]
    *
    * @since 7.0.0
@@ -649,6 +613,27 @@ export class ColorModule extends ModuleBase {
      */
     format?: NumberColorFormat;
   }): number[];
+  /**
+   * Returns an LCH color. Even though upper bound of
+   * chroma in LCH color space is theoretically unbounded,
+   * it is bounded to 230 as anything above will not
+   * make a noticeable difference in the browser.
+   *
+   * @param options Options object.
+   * @param options.format Format of generated RGB color.
+   *
+   * @example
+   * faker.color.lch({ format: 'css' }) // 'lch(52.2345% 72.2 56.2)'
+   * faker.color.lch({ format: 'binary' }) // (8-32 bits x 3)
+   *
+   * @since 7.0.0
+   */
+  lch(options: {
+    /**
+     * Format of generated RGB color.
+     */
+    format: StringColorFormat;
+  }): string;
   /**
    * Returns an LCH color. Even though upper bound of
    * chroma in LCH color space is theoretically unbounded,
@@ -696,34 +681,6 @@ export class ColorModule extends ModuleBase {
    *
    * @example
    * faker.color.colorByCSSColorSpace() // [0.93, 1, 0.82]
-   * faker.color.colorByCSSColorSpace({ format: 'css', space: 'display-p3' }) // color(display-p3 0.12 1 0.23)
-   * faker.color.colorByCSSColorSpace({ format: 'binary' }) // (8-32 bits x 3)
-   *
-   * @since 7.0.0
-   */
-  colorByCSSColorSpace(options?: {
-    /**
-     * Format of generated RGB color.
-     *
-     * @default 'decimal'
-     */
-    format?: StringColorFormat;
-    /**
-     * Color space to generate the color for.
-     *
-     * @default 'sRGB'
-     */
-    space?: CssSpaceType;
-  }): string;
-  /**
-   * Returns a random color based on CSS color space specified.
-   *
-   * @param options Options object.
-   * @param options.format Format of generated RGB color. Defaults to `'decimal'`.
-   * @param options.space Color space to generate the color for. Defaults to `'sRGB'`.
-   *
-   * @example
-   * faker.color.colorByCSSColorSpace() // [0.93, 1, 0.82]
    * faker.color.colorByCSSColorSpace({ format: 'decimal' }) // [0.12, 0.21, 0.31]
    *
    * @since 7.0.0
@@ -742,6 +699,31 @@ export class ColorModule extends ModuleBase {
      */
     space?: CssSpaceType;
   }): number[];
+  /**
+   * Returns a random color based on CSS color space specified.
+   *
+   * @param options Options object.
+   * @param options.format Format of generated RGB color.
+   * @param options.space Color space to generate the color for. Defaults to `'sRGB'`.
+   *
+   * @example
+   * faker.color.colorByCSSColorSpace({ format: 'css', space: 'display-p3' }) // color(display-p3 0.12 1 0.23)
+   * faker.color.colorByCSSColorSpace({ format: 'binary' }) // (8-32 bits x 3)
+   *
+   * @since 7.0.0
+   */
+  colorByCSSColorSpace(options: {
+    /**
+     * Format of generated RGB color.
+     */
+    format: StringColorFormat;
+    /**
+     * Color space to generate the color for.
+     *
+     * @default 'sRGB'
+     */
+    space?: CssSpaceType;
+  }): string;
   /**
    * Returns a random color based on CSS color space specified.
    *

@@ -35,36 +35,6 @@ export function fakeColorLch(fakerCore: FakerCore): number[];
  *
  * @example
  * fakeColorLch(fakerCore) // [0.522345, 72.2, 56.2]
- * fakeColorLch(fakerCore, { format: 'css' }) // 'lch(52.2345% 72.2 56.2)'
- * fakeColorLch(fakerCore, { format: 'binary' }) // (8-32 bits x 3)
- *
- * @since 11.0.0
- *
- * @experimental
- */
-export function fakeColorLch(
-  fakerCore: FakerCore,
-  options?: {
-    /**
-     * Format of generated RGB color.
-     *
-     * @default 'decimal'
-     */
-    format?: StringColorFormat;
-  }
-): string;
-/**
- * Returns an LCH color. Even though upper bound of
- * chroma in LCH color space is theoretically unbounded,
- * it is bounded to 230 as anything above will not
- * make a noticeable difference in the browser.
- *
- * @param fakerCore The FakerCore to use.
- * @param options Options object.
- * @param options.format Format of generated RGB color. Defaults to `'decimal'`.
- *
- * @example
- * fakeColorLch(fakerCore) // [0.522345, 72.2, 56.2]
  * fakeColorLch(fakerCore, { format: 'decimal' }) // [0.522345, 72.2, 56.2]
  *
  * @since 11.0.0
@@ -82,6 +52,33 @@ export function fakeColorLch(
     format?: NumberColorFormat;
   }
 ): number[];
+/**
+ * Returns an LCH color. Even though upper bound of
+ * chroma in LCH color space is theoretically unbounded,
+ * it is bounded to 230 as anything above will not
+ * make a noticeable difference in the browser.
+ *
+ * @param fakerCore The FakerCore to use.
+ * @param options Options object.
+ * @param options.format Format of generated RGB color.
+ *
+ * @example
+ * fakeColorLch(fakerCore, { format: 'css' }) // 'lch(52.2345% 72.2 56.2)'
+ * fakeColorLch(fakerCore, { format: 'binary' }) // (8-32 bits x 3)
+ *
+ * @since 11.0.0
+ *
+ * @experimental
+ */
+export function fakeColorLch(
+  fakerCore: FakerCore,
+  options: {
+    /**
+     * Format of generated RGB color.
+     */
+    format: StringColorFormat;
+  }
+): string;
 /**
  * Returns an LCH color. Even though upper bound of
  * chroma in LCH color space is theoretically unbounded,
