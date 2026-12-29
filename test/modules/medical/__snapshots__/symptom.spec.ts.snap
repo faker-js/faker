@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeMedicalSymptom > snapshots > seed 42 > noArgs 1`] = `"Fluid Drainage"`;
+
+exports[`fakeMedicalSymptom > snapshots > seed 1211 > noArgs 1`] = `"Tremor"`;
+
+exports[`fakeMedicalSymptom > snapshots > seed 1337 > noArgs 1`] = `"Discomfort"`;

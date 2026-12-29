@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakePersonJobType > snapshots > seed 42 > noArgs 1`] = `"Coordinator"`;
+
+exports[`fakePersonJobType > snapshots > seed 1211 > noArgs 1`] = `"Representative"`;
+
+exports[`fakePersonJobType > snapshots > seed 1337 > noArgs 1`] = `"Engineer"`;

@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeInternetIpv6 > snapshots > seed 42 > noArgs 1`] = `"8ead:331d:df0f:c444:6b96:d368:ab4b:d1d3"`;
+
+exports[`fakeInternetIpv6 > snapshots > seed 42 > with cidrBlock 1`] = `"2001:0db8:1234:52ff:f362:bb63:9941:27f0"`;
+
+exports[`fakeInternetIpv6 > snapshots > seed 42 > with cidrBlock overriding network 1`] = `"2001:0db8:5fe1:f362:bb63:9941:27f0:27ef"`;
+
+exports[`fakeInternetIpv6 > snapshots > seed 42 > with dotted-decimal IPv4 1`] = `"0000:0000:0000:0000:0000:ffff:c000:025f"`;
+
+exports[`fakeInternetIpv6 > snapshots > seed 42 > with network 1`] = `"fe80:0000:0000:0000:5fe1:f362:bb63:9941"`;
+
+exports[`fakeInternetIpv6 > snapshots > seed 1211 > noArgs 1`] = `"ed4f:efa7:fbae:c9dc:4c48:fa8e:bf46:fb7c"`;
+
+exports[`fakeInternetIpv6 > snapshots > seed 1211 > with cidrBlock 1`] = `"2001:0db8:1234:576d:e4ba:39bf:ff4c:ac07"`;
+
+exports[`fakeInternetIpv6 > snapshots > seed 1211 > with cidrBlock overriding network 1`] = `"2001:0db8:edb3:e4ba:39bf:ff4c:ac07:af50"`;
+
+exports[`fakeInternetIpv6 > snapshots > seed 1211 > with dotted-decimal IPv4 1`] = `"0000:0000:0000:0000:0000:ffff:c000:02ed"`;
+
+exports[`fakeInternetIpv6 > snapshots > seed 1211 > with network 1`] = `"fe80:0000:0000:0000:edb3:e4ba:39bf:ff4c"`;
+
+exports[`fakeInternetIpv6 > snapshots > seed 1337 > noArgs 1`] = `"536a:7b5f:a28d:2f9b:b79c:a46e:a394:bc4f"`;
+
+exports[`fakeInternetIpv6 > snapshots > seed 1337 > with cidrBlock 1`] = `"2001:0db8:1234:5218:289f:4733:7595:522d"`;
+
+exports[`fakeInternetIpv6 > snapshots > seed 1337 > with cidrBlock overriding network 1`] = `"2001:0db8:4314:289f:4733:7595:522d:84b5"`;
+
+exports[`fakeInternetIpv6 > snapshots > seed 1337 > with dotted-decimal IPv4 1`] = `"0000:0000:0000:0000:0000:ffff:c000:0243"`;
+
+exports[`fakeInternetIpv6 > snapshots > seed 1337 > with network 1`] = `"fe80:0000:0000:0000:4314:289f:4733:7595"`;

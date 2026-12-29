@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHelpersArrayElement > snapshots > seed 42 > with array 1`] = `"o"`;
+
+exports[`fakeHelpersArrayElement > snapshots > seed 1211 > with array 1`] = `"!"`;
+
+exports[`fakeHelpersArrayElement > snapshots > seed 1337 > with array 1`] = `"l"`;

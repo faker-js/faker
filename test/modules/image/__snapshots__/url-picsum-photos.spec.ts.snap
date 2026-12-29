@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 42 > noArgs 1`] = `"https://picsum.photos/seed/93RBH/1498/3802?blur=6"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 42 > with all options 1`] = `"https://picsum.photos/seed/WJB993R/128/128?grayscale&blur=4"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 42 > with blur 1`] = `"https://picsum.photos/seed/993RBH1Y/1498/3802?blur=6"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 42 > with blur and grayscale 1`] = `"https://picsum.photos/seed/B993RBH1Y/1498/3802?grayscale&blur=3"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 42 > with height 1`] = `"https://picsum.photos/seed/993RBH1Y/1498/128?blur=8"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 42 > with width 1`] = `"https://picsum.photos/seed/993RBH1Y/128/1498?blur=8"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 42 > with width and height 1`] = `"https://picsum.photos/seed/B993RBH1Y/128/128?grayscale&blur=10"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 1211 > noArgs 1`] = `"https://picsum.photos/seed/GLlHOLEPq/3714/3573?grayscale&blur=10"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 1211 > with all options 1`] = `"https://picsum.photos/seed/TdZFGLlHOL/128/128?grayscale&blur=4"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 1211 > with blur 1`] = `"https://picsum.photos/seed/FGLlHOLEPq/3714/3573?grayscale&blur=6"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 1211 > with blur and grayscale 1`] = `"https://picsum.photos/seed/ZFGLlH/3714/3573?grayscale&blur=3"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 1211 > with height 1`] = `"https://picsum.photos/seed/FGLlHOLEPq/3714/128?blur=2"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 1211 > with width 1`] = `"https://picsum.photos/seed/FGLlHOLEPq/128/3714?blur=2"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 1211 > with width and height 1`] = `"https://picsum.photos/seed/ZFGLlH/128/128?blur=9"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 1337 > noArgs 1`] = `"https://picsum.photos/seed/wgYJ7n/1048/635?grayscale&blur=5"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 1337 > with all options 1`] = `"https://picsum.photos/seed/9hsjwg/128/128?grayscale&blur=4"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 1337 > with blur 1`] = `"https://picsum.photos/seed/jwgYJ7n/1048/635?grayscale&blur=6"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 1337 > with blur and grayscale 1`] = `"https://picsum.photos/seed/sjwgYJ/1048/635?grayscale&blur=3"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 1337 > with height 1`] = `"https://picsum.photos/seed/jwgYJ7n/1048/128?grayscale&blur=3"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 1337 > with width 1`] = `"https://picsum.photos/seed/jwgYJ7n/128/1048?grayscale&blur=3"`;
+
+exports[`fakeImageUrlPicsumPhotos > snapshots > seed 1337 > with width and height 1`] = `"https://picsum.photos/seed/sjwgYJ/128/128?grayscale&blur=1"`;

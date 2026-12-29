@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFinanceCreditCardCVV > snapshots > seed 42 > noArgs 1`] = `"397"`;
+
+exports[`fakeFinanceCreditCardCVV > snapshots > seed 1211 > noArgs 1`] = `"982"`;
+
+exports[`fakeFinanceCreditCardCVV > snapshots > seed 1337 > noArgs 1`] = `"212"`;

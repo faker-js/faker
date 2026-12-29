@@ -1,0 +1,85 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHelpersArrayElements > snapshots > seed 42 > with array 1`] = `
+[
+  "d",
+  "e",
+  " ",
+  "r",
+  "!",
+]
+`;
+
+exports[`fakeHelpersArrayElements > snapshots > seed 42 > with array and count 1`] = `
+[
+  "o",
+  "d",
+  "o",
+]
+`;
+
+exports[`fakeHelpersArrayElements > snapshots > seed 42 > with array and count range 1`] = `
+[
+  "r",
+  "!",
+]
+`;
+
+exports[`fakeHelpersArrayElements > snapshots > seed 1211 > with array 1`] = `
+[
+  "H",
+  "e",
+  "r",
+  "o",
+  "l",
+  "!",
+  "o",
+  " ",
+  "W",
+  "l",
+  "l",
+  "d",
+]
+`;
+
+exports[`fakeHelpersArrayElements > snapshots > seed 1211 > with array and count 1`] = `
+[
+  "l",
+  "l",
+  "!",
+]
+`;
+
+exports[`fakeHelpersArrayElements > snapshots > seed 1211 > with array and count range 1`] = `
+[
+  " ",
+  "W",
+  "l",
+  "l",
+  "d",
+]
+`;
+
+exports[`fakeHelpersArrayElements > snapshots > seed 1337 > with array 1`] = `
+[
+  "l",
+  "o",
+  "l",
+  "e",
+]
+`;
+
+exports[`fakeHelpersArrayElements > snapshots > seed 1337 > with array and count 1`] = `
+[
+  "l",
+  "e",
+  "l",
+]
+`;
+
+exports[`fakeHelpersArrayElements > snapshots > seed 1337 > with array and count range 1`] = `
+[
+  "l",
+  "e",
+]
+`;

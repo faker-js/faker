@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeGitBranch > snapshots > seed 42 > noArgs 1`] = `"driver-transmit"`;
+
+exports[`fakeGitBranch > snapshots > seed 1211 > noArgs 1`] = `"system-synthesize"`;
+
+exports[`fakeGitBranch > snapshots > seed 1337 > noArgs 1`] = `"card-calculate"`;

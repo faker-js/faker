@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFinanceCreditCardNumber > snapshots > seed 42 > noArgs 1`] = `"6575-1108-6709-8211"`;
+
+exports[`fakeFinanceCreditCardNumber > snapshots > seed 42 > with issuer 1`] = `"4975110867099"`;
+
+exports[`fakeFinanceCreditCardNumber > snapshots > seed 42 > with issuer option mastercard 1`] = `"2696-7511-0867-0988"`;
+
+exports[`fakeFinanceCreditCardNumber > snapshots > seed 42 > with issuer option visa 1`] = `"4975110867099"`;
+
+exports[`fakeFinanceCreditCardNumber > snapshots > seed 1211 > noArgs 1`] = `"4296-6736-8768-4885"`;
+
+exports[`fakeFinanceCreditCardNumber > snapshots > seed 1211 > with issuer 1`] = `"4829-6673-6876-8484"`;
+
+exports[`fakeFinanceCreditCardNumber > snapshots > seed 1211 > with issuer option mastercard 1`] = `"5529-6673-6876-8484"`;
+
+exports[`fakeFinanceCreditCardNumber > snapshots > seed 1211 > with issuer option visa 1`] = `"4829-6673-6876-8484"`;
+
+exports[`fakeFinanceCreditCardNumber > snapshots > seed 1337 > noArgs 1`] = `"3014-352971-3614"`;
+
+exports[`fakeFinanceCreditCardNumber > snapshots > seed 1337 > with issuer 1`] = `"4124352971364"`;
+
+exports[`fakeFinanceCreditCardNumber > snapshots > seed 1337 > with issuer option mastercard 1`] = `"2300-2435-2971-3611"`;
+
+exports[`fakeFinanceCreditCardNumber > snapshots > seed 1337 > with issuer option visa 1`] = `"4124352971364"`;

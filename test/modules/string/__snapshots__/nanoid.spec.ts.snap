@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeStringNanoid > snapshots > seed 42 > noArgs 1`] = `"WB9RHYdbwi8mMv2aWO6ru"`;
+
+exports[`fakeStringNanoid > snapshots > seed 42 > noArgs 2`] = `"UFwb-TVckgmxNZcOJ47C3"`;
+
+exports[`fakeStringNanoid > snapshots > seed 42 > noArgs 3`] = `"kDtIyuq6DvfK49OSbxT6q"`;
+
+exports[`fakeStringNanoid > snapshots > seed 42 > noArgs 4`] = `"RvdkkHYfi2vheu_LJDxPb"`;
+
+exports[`fakeStringNanoid > snapshots > seed 42 > noArgs 5`] = `"A1ean87SEyeTDlTM5T0F9"`;
+
+exports[`fakeStringNanoid > snapshots > seed 42 > with length parameter 1`] = `"WB9RHYdbwi8mMv2aWO6ruUFwb-TVck"`;
+
+exports[`fakeStringNanoid > snapshots > seed 42 > with length range 1`] = `"J93B1-biqBiscAB4XiG72g"`;
+
+exports[`fakeStringNanoid > snapshots > seed 1211 > noArgs 1`] = `"TZGlOEqRAm-WYiwQgaHHf"`;
+
+exports[`fakeStringNanoid > snapshots > seed 1211 > noArgs 2`] = `"cz2bhvdSQnzxYSIl1L48d"`;
+
+exports[`fakeStringNanoid > snapshots > seed 1211 > noArgs 3`] = `"ZbyCDKUlrPWfVUX_K8GfV"`;
+
+exports[`fakeStringNanoid > snapshots > seed 1211 > noArgs 4`] = `"HqjeVEFTtyzrC9vZMsSBO"`;
+
+exports[`fakeStringNanoid > snapshots > seed 1211 > noArgs 5`] = `"pYVp7CmCfrfX-aE0-l08L"`;
+
+exports[`fakeStringNanoid > snapshots > seed 1211 > with length parameter 1`] = `"TZGlOEqRAm-WYiwQgaHHfcz2bhvdSQ"`;
+
+exports[`fakeStringNanoid > snapshots > seed 1211 > with length range 1`] = `"d-LHLPRdcZox_Hlnjy8upQtHHMsB6stOV-dP"`;
+
+exports[`fakeStringNanoid > snapshots > seed 1337 > noArgs 1`] = `"9swY7CYMmAbFbcPXv0Z7G"`;
+
+exports[`fakeStringNanoid > snapshots > seed 1337 > noArgs 2`] = `"mMHYBZ0W_ILbUUHwtouNU"`;
+
+exports[`fakeStringNanoid > snapshots > seed 1337 > noArgs 3`] = `"TsDeyeo71JCQ_H1uUL27G"`;
+
+exports[`fakeStringNanoid > snapshots > seed 1337 > noArgs 4`] = `"Wbk43ELMzQKT1X9CUgu3D"`;
+
+exports[`fakeStringNanoid > snapshots > seed 1337 > noArgs 5`] = `"ruWy9nzH3wHgpgMxqPJIW"`;
+
+exports[`fakeStringNanoid > snapshots > seed 1337 > with length parameter 1`] = `"9swY7CYMmAbFbcPXv0Z7GmMHYBZ0W_"`;
+
+exports[`fakeStringNanoid > snapshots > seed 1337 > with length range 1`] = `"hjg-n7_NpLhupwbqvJ_"`;

@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFinanceAccountName > snapshots > seed 42 > noArgs 1`] = `"Credit Card Account"`;
+
+exports[`fakeFinanceAccountName > snapshots > seed 1211 > noArgs 1`] = `"Savings Account"`;
+
+exports[`fakeFinanceAccountName > snapshots > seed 1337 > noArgs 1`] = `"Credit Card Account"`;

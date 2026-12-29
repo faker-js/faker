@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeInternetIpv4 > snapshots > seed 42 > noArgs 1`] = `"95.225.220.121"`;
+
+exports[`fakeInternetIpv4 > snapshots > seed 42 > with cidrBlock 1`] = `"192.168.13.95"`;
+
+exports[`fakeInternetIpv4 > snapshots > seed 42 > with network 1`] = `"229.254.29.199"`;
+
+exports[`fakeInternetIpv4 > snapshots > seed 1211 > noArgs 1`] = `"237.179.127.46"`;
+
+exports[`fakeInternetIpv4 > snapshots > seed 1211 > with cidrBlock 1`] = `"192.168.13.237"`;
+
+exports[`fakeInternetIpv4 > snapshots > seed 1211 > with network 1`] = `"238.219.55.242"`;
+
+exports[`fakeInternetIpv4 > snapshots > seed 1337 > noArgs 1`] = `"67.20.12.145"`;
+
+exports[`fakeInternetIpv4 > snapshots > seed 1337 > with cidrBlock 1`] = `"192.168.13.67"`;
+
+exports[`fakeInternetIpv4 > snapshots > seed 1337 > with network 1`] = `"228.49.64.201"`;

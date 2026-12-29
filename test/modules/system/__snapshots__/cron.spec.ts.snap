@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeSystemCron > snapshots > seed 42 > noArgs 1`] = `"* * ? 8 *"`;
+
+exports[`fakeSystemCron > snapshots > seed 42 > with includeNonStandard false 1`] = `"* * ? 8 *"`;
+
+exports[`fakeSystemCron > snapshots > seed 42 > with includeNonStandard true 1`] = `"* * ? 8 *"`;
+
+exports[`fakeSystemCron > snapshots > seed 42 > with includeYear false 1`] = `"* * ? 8 *"`;
+
+exports[`fakeSystemCron > snapshots > seed 42 > with includeYear true 1`] = `"* * ? 8 * *"`;
+
+exports[`fakeSystemCron > snapshots > seed 1211 > noArgs 1`] = `"55 * ? * *"`;
+
+exports[`fakeSystemCron > snapshots > seed 1211 > with includeNonStandard false 1`] = `"55 * ? * *"`;
+
+exports[`fakeSystemCron > snapshots > seed 1211 > with includeNonStandard true 1`] = `"55 * ? * *"`;
+
+exports[`fakeSystemCron > snapshots > seed 1211 > with includeYear false 1`] = `"55 * ? * *"`;
+
+exports[`fakeSystemCron > snapshots > seed 1211 > with includeYear true 1`] = `"55 * ? * * *"`;
+
+exports[`fakeSystemCron > snapshots > seed 1337 > noArgs 1`] = `"* * 9 6 *"`;
+
+exports[`fakeSystemCron > snapshots > seed 1337 > with includeNonStandard false 1`] = `"* * 9 6 *"`;
+
+exports[`fakeSystemCron > snapshots > seed 1337 > with includeNonStandard true 1`] = `"@monthly"`;
+
+exports[`fakeSystemCron > snapshots > seed 1337 > with includeYear false 1`] = `"* * 9 6 *"`;
+
+exports[`fakeSystemCron > snapshots > seed 1337 > with includeYear true 1`] = `"* * 9 6 * 2004"`;

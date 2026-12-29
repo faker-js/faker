@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHelpersMaybe > snapshots > seed 42 > with only value 1`] = `"Hello World!"`;
+
+exports[`fakeHelpersMaybe > snapshots > seed 42 > with value and probability 1`] = `undefined`;
+
+exports[`fakeHelpersMaybe > snapshots > seed 1211 > with only value 1`] = `undefined`;
+
+exports[`fakeHelpersMaybe > snapshots > seed 1211 > with value and probability 1`] = `undefined`;
+
+exports[`fakeHelpersMaybe > snapshots > seed 1337 > with only value 1`] = `"Hello World!"`;
+
+exports[`fakeHelpersMaybe > snapshots > seed 1337 > with value and probability 1`] = `undefined`;

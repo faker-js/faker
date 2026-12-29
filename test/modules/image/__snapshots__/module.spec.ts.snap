@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`image > ImageModule public api 1`] = `
+[
+  "avatar",
+  "avatarGitHub",
+  "dataUri",
+  "personPortrait",
+  "url",
+  "urlLoremFlickr",
+  "urlPicsumPhotos",
+]
+`;

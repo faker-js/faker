@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeDateBetween > snapshots > seed 42 > with Date dates 1`] = `2021-03-15T19:30:57.115Z`;
+
+exports[`fakeDateBetween > snapshots > seed 42 > with mixed dates 1`] = `2021-03-15T19:30:57.115Z`;
+
+exports[`fakeDateBetween > snapshots > seed 42 > with string dates 1`] = `2021-03-15T19:30:57.115Z`;
+
+exports[`fakeDateBetween > snapshots > seed 1211 > with Date dates 1`] = `2021-04-17T11:58:13.327Z`;
+
+exports[`fakeDateBetween > snapshots > seed 1211 > with mixed dates 1`] = `2021-04-17T11:58:13.327Z`;
+
+exports[`fakeDateBetween > snapshots > seed 1211 > with string dates 1`] = `2021-04-17T11:58:13.327Z`;
+
+exports[`fakeDateBetween > snapshots > seed 1337 > with Date dates 1`] = `2021-03-09T04:11:24.661Z`;
+
+exports[`fakeDateBetween > snapshots > seed 1337 > with mixed dates 1`] = `2021-03-09T04:11:24.661Z`;
+
+exports[`fakeDateBetween > snapshots > seed 1337 > with string dates 1`] = `2021-03-09T04:11:24.661Z`;

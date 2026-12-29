@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeDateAnytime > snapshots > seed 42 > with only Date refDate 1`] = `2020-11-22T03:05:50.087Z`;
+
+exports[`fakeDateAnytime > snapshots > seed 42 > with only number refDate 1`] = `2020-11-22T03:05:50.087Z`;
+
+exports[`fakeDateAnytime > snapshots > seed 42 > with only string refDate 1`] = `2020-11-22T03:05:50.087Z`;
+
+exports[`fakeDateAnytime > snapshots > seed 1211 > with only Date refDate 1`] = `2021-12-31T12:49:38.858Z`;
+
+exports[`fakeDateAnytime > snapshots > seed 1211 > with only number refDate 1`] = `2021-12-31T12:49:38.858Z`;
+
+exports[`fakeDateAnytime > snapshots > seed 1211 > with only string refDate 1`] = `2021-12-31T12:49:38.858Z`;
+
+exports[`fakeDateAnytime > snapshots > seed 1337 > with only Date refDate 1`] = `2020-08-31T23:49:36.013Z`;
+
+exports[`fakeDateAnytime > snapshots > seed 1337 > with only number refDate 1`] = `2020-08-31T23:49:36.013Z`;
+
+exports[`fakeDateAnytime > snapshots > seed 1337 > with only string refDate 1`] = `2020-08-31T23:49:36.013Z`;

@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFoodVegetable > snapshots > seed 42 > noArgs 1`] = `"cos lettuce"`;
+
+exports[`fakeFoodVegetable > snapshots > seed 1211 > noArgs 1`] = `"sun dried tomatoes"`;
+
+exports[`fakeFoodVegetable > snapshots > seed 1337 > noArgs 1`] = `"carrot"`;

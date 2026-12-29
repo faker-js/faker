@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFinanceCurrencyCode > snapshots > seed 42 > noArgs 1`] = `"INR"`;
+
+exports[`fakeFinanceCurrencyCode > snapshots > seed 1211 > noArgs 1`] = `"XAF"`;
+
+exports[`fakeFinanceCurrencyCode > snapshots > seed 1337 > noArgs 1`] = `"FJD"`;

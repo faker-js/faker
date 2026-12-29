@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHelpersRangeToNumber > snapshots > seed 42 > with number 1`] = `5`;
+
+exports[`fakeHelpersRangeToNumber > snapshots > seed 42 > with range 1`] = `4`;
+
+exports[`fakeHelpersRangeToNumber > snapshots > seed 1211 > with number 1`] = `5`;
+
+exports[`fakeHelpersRangeToNumber > snapshots > seed 1211 > with range 1`] = `10`;
+
+exports[`fakeHelpersRangeToNumber > snapshots > seed 1337 > with number 1`] = `5`;
+
+exports[`fakeHelpersRangeToNumber > snapshots > seed 1337 > with range 1`] = `3`;

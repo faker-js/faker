@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeMusicGenre > snapshots > seed 42 > noArgs 1`] = `"German Folk"`;
+
+exports[`fakeMusicGenre > snapshots > seed 1211 > noArgs 1`] = `"Swing"`;
+
+exports[`fakeMusicGenre > snapshots > seed 1337 > noArgs 1`] = `"Drinking Songs"`;

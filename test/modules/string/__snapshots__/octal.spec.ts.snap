@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeStringOctal > snapshots > seed 42 > noArgs 1`] = `"0o2"`;
+
+exports[`fakeStringOctal > snapshots > seed 42 > with custom prefix 1`] = `"oct_2"`;
+
+exports[`fakeStringOctal > snapshots > seed 42 > with length 1`] = `"0o275411"`;
+
+exports[`fakeStringOctal > snapshots > seed 42 > with length and empty prefix 1`] = `"2754110"`;
+
+exports[`fakeStringOctal > snapshots > seed 42 > with length range 1`] = `"0o75411064507611"`;
+
+exports[`fakeStringOctal > snapshots > seed 1211 > noArgs 1`] = `"0o7"`;
+
+exports[`fakeStringOctal > snapshots > seed 1211 > with custom prefix 1`] = `"oct_7"`;
+
+exports[`fakeStringOctal > snapshots > seed 1211 > with length 1`] = `"0o771755"`;
+
+exports[`fakeStringOctal > snapshots > seed 1211 > with length and empty prefix 1`] = `"7717556"`;
+
+exports[`fakeStringOctal > snapshots > seed 1211 > with length range 1`] = `"0o71755625665636614127"`;
+
+exports[`fakeStringOctal > snapshots > seed 1337 > noArgs 1`] = `"0o2"`;
+
+exports[`fakeStringOctal > snapshots > seed 1337 > with custom prefix 1`] = `"oct_2"`;
+
+exports[`fakeStringOctal > snapshots > seed 1337 > with length 1`] = `"0o212324"`;
+
+exports[`fakeStringOctal > snapshots > seed 1337 > with length and empty prefix 1`] = `"2123242"`;
+
+exports[`fakeStringOctal > snapshots > seed 1337 > with length range 1`] = `"0o123242750351"`;

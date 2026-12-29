@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeLocationOrdinalDirection > snapshots > seed 42 > noArgs 1`] = `"Northwest"`;
+
+exports[`fakeLocationOrdinalDirection > snapshots > seed 42 > with abbreviated option 1`] = `"NW"`;
+
+exports[`fakeLocationOrdinalDirection > snapshots > seed 1211 > noArgs 1`] = `"Southwest"`;
+
+exports[`fakeLocationOrdinalDirection > snapshots > seed 1211 > with abbreviated option 1`] = `"SW"`;
+
+exports[`fakeLocationOrdinalDirection > snapshots > seed 1337 > noArgs 1`] = `"Northwest"`;
+
+exports[`fakeLocationOrdinalDirection > snapshots > seed 1337 > with abbreviated option 1`] = `"NW"`;

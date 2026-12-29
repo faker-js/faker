@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFinanceIban > snapshots > seed 42 > noArgs 1`] = `"GT69T10P0V1346241560ZH610G35"`;
+
+exports[`fakeFinanceIban > snapshots > seed 42 > with formatted and countryCode option 1`] = `"DE69 9500 1670 8002 5210 05"`;
+
+exports[`fakeFinanceIban > snapshots > seed 42 > with formatted option 1`] = `"GT69 T10P 0V13 4624 1560 ZH61 0G35"`;
+
+exports[`fakeFinanceIban > snapshots > seed 1211 > noArgs 1`] = `"TN8326736788219352058231"`;
+
+exports[`fakeFinanceIban > snapshots > seed 1211 > with formatted and countryCode option 1`] = `"DE13 8077 6768 8219 3520 53"`;
+
+exports[`fakeFinanceIban > snapshots > seed 1211 > with formatted option 1`] = `"TN83 2673 6788 2193 5205 8231"`;
+
+exports[`fakeFinanceIban > snapshots > seed 1337 > noArgs 1`] = `"FI1300552916047457"`;
+
+exports[`fakeFinanceIban > snapshots > seed 1337 > with formatted and countryCode option 1`] = `"DE04 0033 2713 1474 7007 41"`;
+
+exports[`fakeFinanceIban > snapshots > seed 1337 > with formatted option 1`] = `"FI13 0055 2916 0474 57"`;

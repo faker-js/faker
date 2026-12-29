@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeGitCommitDate > snapshots > seed 42 > with only Date refDate 1`] = `"Tue Dec 31 08:59:19 2019 +1100"`;
+
+exports[`fakeGitCommitDate > snapshots > seed 42 > with only number refDate 1`] = `"Tue Dec 31 08:59:19 2019 +1100"`;
+
+exports[`fakeGitCommitDate > snapshots > seed 42 > with only string refDate 1`] = `"Tue Dec 31 08:59:19 2019 +1100"`;
+
+exports[`fakeGitCommitDate > snapshots > seed 1211 > with only Date refDate 1`] = `"Tue Dec 31 22:17:03 2019 +1000"`;
+
+exports[`fakeGitCommitDate > snapshots > seed 1211 > with only number refDate 1`] = `"Tue Dec 31 22:17:03 2019 +1000"`;
+
+exports[`fakeGitCommitDate > snapshots > seed 1211 > with only string refDate 1`] = `"Tue Dec 31 22:17:03 2019 +1000"`;
+
+exports[`fakeGitCommitDate > snapshots > seed 1337 > with only Date refDate 1`] = `"Tue Dec 31 06:17:18 2019 -0800"`;
+
+exports[`fakeGitCommitDate > snapshots > seed 1337 > with only number refDate 1`] = `"Tue Dec 31 06:17:18 2019 -0800"`;
+
+exports[`fakeGitCommitDate > snapshots > seed 1337 > with only string refDate 1`] = `"Tue Dec 31 06:17:18 2019 -0800"`;

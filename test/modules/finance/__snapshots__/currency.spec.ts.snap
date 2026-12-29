@@ -1,0 +1,28 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFinanceCurrency > snapshots > seed 42 > noArgs 1`] = `
+{
+  "code": "INR",
+  "name": "Indian Rupee",
+  "numericCode": "356",
+  "symbol": "₹",
+}
+`;
+
+exports[`fakeFinanceCurrency > snapshots > seed 1211 > noArgs 1`] = `
+{
+  "code": "XAF",
+  "name": "CFA Franc BEAC",
+  "numericCode": "950",
+  "symbol": "",
+}
+`;
+
+exports[`fakeFinanceCurrency > snapshots > seed 1337 > noArgs 1`] = `
+{
+  "code": "FJD",
+  "name": "Fiji Dollar",
+  "numericCode": "242",
+  "symbol": "$",
+}
+`;

@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFoodIngredient > snapshots > seed 42 > noArgs 1`] = `"flathead"`;
+
+exports[`fakeFoodIngredient > snapshots > seed 1211 > noArgs 1`] = `"turmeric"`;
+
+exports[`fakeFoodIngredient > snapshots > seed 1337 > noArgs 1`] = `"coconut water"`;

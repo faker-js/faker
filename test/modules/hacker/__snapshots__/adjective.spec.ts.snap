@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeHackerAdjective > snapshots > seed 42 > noArgs 1`] = `"haptic"`;
+
+exports[`fakeHackerAdjective > snapshots > seed 1211 > noArgs 1`] = `"virtual"`;
+
+exports[`fakeHackerAdjective > snapshots > seed 1337 > noArgs 1`] = `"cross-platform"`;

@@ -1,0 +1,79 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeStringAlpha > snapshots > seed 42 > noArgs 1`] = `"t"`;
+
+exports[`fakeStringAlpha > snapshots > seed 42 > with casing = lower 1`] = `"j"`;
+
+exports[`fakeStringAlpha > snapshots > seed 42 > with casing = mixed 1`] = `"t"`;
+
+exports[`fakeStringAlpha > snapshots > seed 42 > with casing = upper 1`] = `"J"`;
+
+exports[`fakeStringAlpha > snapshots > seed 42 > with exclude 1`] = `"A"`;
+
+exports[`fakeStringAlpha > snapshots > seed 42 > with length 1`] = `"tXMFii"`;
+
+exports[`fakeStringAlpha > snapshots > seed 42 > with length parameter 1`] = `"tXMFi"`;
+
+exports[`fakeStringAlpha > snapshots > seed 42 > with length parameter 2`] = `"idTFK"`;
+
+exports[`fakeStringAlpha > snapshots > seed 42 > with length parameter 3`] = `"bYRlj"`;
+
+exports[`fakeStringAlpha > snapshots > seed 42 > with length parameter 4`] = `"jpBwp"`;
+
+exports[`fakeStringAlpha > snapshots > seed 42 > with length parameter 5`] = `"Fhptx"`;
+
+exports[`fakeStringAlpha > snapshots > seed 42 > with length range 1`] = `"XMFiidTFKbYRlj"`;
+
+exports[`fakeStringAlpha > snapshots > seed 42 > with length, casing and exclude 1`] = `"fzvjcca"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1211 > noArgs 1`] = `"W"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1211 > with casing = lower 1`] = `"y"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1211 > with casing = mixed 1`] = `"W"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1211 > with casing = upper 1`] = `"Y"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1211 > with exclude 1`] = `"X"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1211 > with length 1`] = `"WUlZIJ"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1211 > with length parameter 1`] = `"WUlZI"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1211 > with length parameter 2`] = `"JNsKQ"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1211 > with length parameter 3`] = `"NIRwT"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1211 > with length parameter 4`] = `"SlEkt"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1211 > with length parameter 5`] = `"ZNuWB"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1211 > with length range 1`] = `"UlZIJNsKQNIRwTSlEktZ"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1211 > with length, casing and exclude 1`] = `"yydzkkw"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1337 > noArgs 1`] = `"n"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1337 > with casing = lower 1`] = `"g"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1337 > with casing = mixed 1`] = `"n"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1337 > with casing = upper 1`] = `"G"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1337 > with exclude 1`] = `"v"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1337 > with length 1`] = `"nioxqA"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1337 > with length parameter 1`] = `"nioxq"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1337 > with length parameter 2`] = `"AnYMf"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1337 > with length parameter 3`] = `"uGgZx"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1337 > with length parameter 4`] = `"PPsvE"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1337 > with length parameter 5`] = `"NjoIz"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1337 > with length range 1`] = `"ioxqAnYMfuGg"`;
+
+exports[`fakeStringAlpha > snapshots > seed 1337 > with length, casing and exclude 1`] = `"ecehfie"`;

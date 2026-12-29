@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fakeFoodEthnicCategory > snapshots > seed 42 > noArgs 1`] = `"Gujarati"`;
+
+exports[`fakeFoodEthnicCategory > snapshots > seed 1211 > noArgs 1`] = `"Texan"`;
+
+exports[`fakeFoodEthnicCategory > snapshots > seed 1337 > noArgs 1`] = `"Czech"`;
