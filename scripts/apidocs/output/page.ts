@@ -1,7 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { ApiDocsMethod } from '../../../docs/.vitepress/components/api-docs/method';
-import { toCamelCase } from '../../shared/character-case';
 import { formatMarkdown, formatTypescript } from '../../shared/format';
 import {
   adjustUrls,
@@ -31,32 +30,18 @@ editLink: false
  * @param pages The pages to write.
  */
 export async function writePages(pages: RawApiDocsPage[]): Promise<void> {
-  const registryHints: Record<string, string> = Object.fromEntries(
-    pages.flatMap((page) =>
-      page.methods.map((method) => [
-        toCamelCase('fake', page.camelTitle, method.name),
-        `${page.camelTitle}.${method.name}`,
-      ])
-    )
-  );
-  registryHints['setDefaultRefDate'] = 'setDefaultRefDate';
-  registryHints['getDefaultRefDate'] = 'defaultRefDate';
-  await Promise.all(pages.map((page) => writePage(page, registryHints)));
+  await Promise.all(pages.map((page) => writePage(page)));
 }
 
 /**
  * Writes the api docs page and data for the given module to the correct location.
  *
  * @param page The page to write.
- * @param registryHints Hints for accessing standalone functions via module registry.
  */
-async function writePage(
-  page: RawApiDocsPage,
-  registryHints: Record<string, string> = {}
-): Promise<void> {
+async function writePage(page: RawApiDocsPage): Promise<void> {
   try {
     await writePageMarkdown(page);
-    await writePageData(page, registryHints);
+    await writePageData(page);
   } catch (error) {
     throw new Error(`Error writing page ${page.title}`, { cause: error });
   }
@@ -120,12 +105,8 @@ async function writePageMarkdown(page: RawApiDocsPage): Promise<void> {
  * Writes the api docs data for the given module to correct location.
  *
  * @param page The page to write.
- * @param registryHints Hints for accessing standalone functions via module registry.
  */
-async function writePageData(
-  page: RawApiDocsPage,
-  registryHints: Record<string, string> = {}
-): Promise<void> {
+async function writePageData(page: RawApiDocsPage): Promise<void> {
   const { camelTitle, methods } = page;
   const pageData: Record<string, ApiDocsMethod> = Object.fromEntries(
     await Promise.all(
@@ -137,7 +118,7 @@ async function writePageData(
     await Promise.all(
       methods.map(async (method) => [
         method.name,
-        await toRefreshFunction(method, registryHints),
+        await toRefreshFunction(method),
       ])
     )
   );
@@ -209,15 +190,14 @@ async function toMethodData(method: RawApiDocsMethod): Promise<ApiDocsMethod> {
 }
 
 export async function toRefreshFunction(
-  method: RawApiDocsMethod,
-  registryHints: Record<string, string> = {}
+  method: RawApiDocsMethod
 ): Promise<string> {
   const { name, signatures } = method;
   const signatureData = required(signatures.at(-1), 'method signature');
   const { examples } = signatureData;
 
   const exampleCode = examples.join('\n');
-  return await toRefreshableCode(name, exampleCode, registryHints);
+  return await toRefreshableCode(name, exampleCode);
 }
 
 /**

@@ -117,14 +117,11 @@ describe('toRefreshFunction', () => {
   it('should handle standalone functions calls', async () => {
     // given
     const method = newTestMethod({
-      examples: ['getDefaultRefDate(fakerCore);', 'past(fakerCore)'],
+      examples: ['getDefaultRefDate(fakerCore);', 'fakeDatePast(fakerCore)'],
     });
 
     // when
-    const result = await toRefreshFunction(method, {
-      past: 'date.past',
-      getDefaultRefDate: 'defaultRefDate',
-    });
+    const result = await toRefreshFunction(method);
 
     // then
     expect(result).toMatchSnapshot();
