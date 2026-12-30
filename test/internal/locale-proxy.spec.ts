@@ -36,7 +36,9 @@ describe('LocaleProxy', () => {
       expect(JSON.stringify({ locale: proxy })).toBe(
         JSON.stringify({ locale: raw })
       );
-      expect(JSON.stringify({ locale: proxy })).toMatchInlineSnapshot(`"{"locale":{"airline":{"airline":null,"name":["test"]}}}"`);
+      expect(JSON.stringify({ locale: proxy })).toMatchInlineSnapshot(
+        `"{"locale":{"airline":{"airline":null,"name":["test"]}}}"`
+      );
       expect(JSON.stringify(proxy.airline)).toBe(JSON.stringify(raw.airline));
       expect(JSON.stringify(proxy.missing)).toBe('{}');
     });
@@ -56,7 +58,9 @@ describe('LocaleProxy', () => {
         JSON.stringify({ airline: raw.airline })
       );
       expect(JSON.stringify(proxy)).toBe(JSON.stringify(raw));
-      expect(JSON.stringify(proxy)).toMatchInlineSnapshot(`"{"airline":{"key":"airline","name":["test"]}}"`);
+      expect(JSON.stringify(proxy)).toMatchInlineSnapshot(
+        `"{"airline":{"key":"airline","name":["test"]}}"`
+      );
     });
   });
 
