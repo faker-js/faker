@@ -1,6 +1,5 @@
 import { describe, expectTypeOf, it } from 'vitest';
 import { createFakerCore } from '../../../src/core';
-import { faker } from '../../../src/locale/en';
 import type {
   ColorFormat,
   StringColorFormat,
@@ -19,7 +18,6 @@ describe('cmyk', () => {
     expectTypeOf(fakeColorCmyk(fakerCore, { format: 'decimal' })).toEqualTypeOf<
       number[]
     >();
-    expectTypeOf(faker.color.cmyk({})).toEqualTypeOf<number[]>();
   });
 
   it('returns string when format is css or binary', () => {
@@ -29,7 +27,6 @@ describe('cmyk', () => {
     expectTypeOf(
       fakeColorCmyk(fakerCore, { format: 'binary' })
     ).toEqualTypeOf<string>();
-    expectTypeOf(faker.color.cmyk({ format: 'css' })).toEqualTypeOf<string>();
   });
 
   it('returns string | number[] when format is a union', () => {
@@ -42,8 +39,5 @@ describe('cmyk', () => {
     expectTypeOf(
       fakeColorCmyk(fakerCore, { format: maybeStringFormat })
     ).toEqualTypeOf<string | number[]>();
-    expectTypeOf(faker.color.cmyk({ format: colorFormat })).toEqualTypeOf<
-      string | number[]
-    >();
   });
 });

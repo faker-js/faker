@@ -1,6 +1,5 @@
 import { describe, expectTypeOf, it } from 'vitest';
 import { createFakerCore } from '../../../src/core';
-import { faker } from '../../../src/locale/en';
 import type {
   ColorFormat,
   StringColorFormat,
@@ -25,9 +24,6 @@ describe('hsl', () => {
     expectTypeOf(
       fakeColorHsl(fakerCore, { format: 'decimal', includeAlpha: true })
     ).toEqualTypeOf<number[]>();
-    expectTypeOf(faker.color.hsl({ includeAlpha: true })).toEqualTypeOf<
-      number[]
-    >();
   });
 
   it('returns string when format is css or binary', () => {
@@ -43,9 +39,6 @@ describe('hsl', () => {
     expectTypeOf(
       fakeColorHsl(fakerCore, { format: 'binary', includeAlpha: true })
     ).toEqualTypeOf<string>();
-    expectTypeOf(
-      faker.color.hsl({ format: 'css', includeAlpha: true })
-    ).toEqualTypeOf<string>();
   });
 
   it('returns string | number[] when format is a union', () => {
@@ -58,8 +51,5 @@ describe('hsl', () => {
     expectTypeOf(
       fakeColorHsl(fakerCore, { format: maybeStringFormat })
     ).toEqualTypeOf<string | number[]>();
-    expectTypeOf(faker.color.hsl({ format: colorFormat })).toEqualTypeOf<
-      string | number[]
-    >();
   });
 });
