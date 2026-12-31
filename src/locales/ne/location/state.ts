@@ -1,3 +1,4 @@
+// In Nepal, `state` corresponds to a province.
 export default [
   'कोशी',
   'मधेश',

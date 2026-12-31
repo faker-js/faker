@@ -1,3 +1,4 @@
+// In Nepal, `county` corresponds to a district.
 export default [
   'Achham',
   'Arghakhanchi',
