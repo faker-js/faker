@@ -77,7 +77,8 @@ export function fakeInternetPassword(
       currentPattern = consonant.test(result) ? vowel : consonant;
     }
 
-    const n = fakeNumberInt(fakerCore, 94) + 33;
+    // Printable ASCII characters from `!` to `~`
+    const n = fakeNumberInt(fakerCore, { min: 33, max: 126 });
     let char = String.fromCodePoint(n);
     if (memorable) {
       char = char.toLowerCase();

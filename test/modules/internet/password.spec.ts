@@ -1,6 +1,11 @@
 import { isStrongPassword } from 'validator';
 import { expect, it } from 'vitest';
+import { createFakerCore } from '../../../src/core';
 import { fakeInternetPassword } from '../../../src/modules/internet/password';
+import {
+  RANDOMIZER_MAX_VALUE,
+  RANDOMIZER_MIN_VALUE,
+} from '../../support/randomizers';
 import { testsFor } from '../../support/tests-for';
 import { times } from '../../support/times';
 
@@ -108,5 +113,22 @@ testsFor(fakeInternetPassword, {
 
       expect(() => fakeInternetPassword(fakerCore, { length })).not.toThrow();
     });
+  },
+  manual: () => {
+    it.each([
+      ['minimum', RANDOMIZER_MIN_VALUE, '!!!'],
+      ['maximum', RANDOMIZER_MAX_VALUE, '~~~'],
+    ])(
+      'should return a printable character for the %s randomizer value',
+      (_, randomizer, expected) => {
+        const fakerCore = createFakerCore({ randomizer });
+        const actual = fakeInternetPassword(fakerCore, {
+          length: 3,
+          pattern: /./,
+        });
+
+        expect(actual).toBe(expected);
+      }
+    );
   },
 });
