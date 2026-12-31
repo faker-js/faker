@@ -31,6 +31,14 @@ jobs:
       - name: Install deps
         run: pnpm install
 
+      - name: Fail on pending permission requests
+        # TODO @ST-DDT 2026-12-16: Workaround until a dedicated check command is available: https://github.com/orgs/pnpm/discussions/19144
+        run: |
+          if ! pnpm approve > /dev/null 2>&1; then
+            echo '::error file=package.json,line=1::Pending permission requests in `pnpm approve`.'
+            exit 1
+          fi
+
       - name: Purge snapshots
         run: find test -type d -name '__snapshots__' -prune -exec rm -rf {} +
 
