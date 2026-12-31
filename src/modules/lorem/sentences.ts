@@ -4,7 +4,7 @@ import { fakeHelpersMultiple } from '../helpers/multiple';
 import { fakeLoremSentence } from './sentence';
 
 /**
- * Generates the given number of sentences.
+ * Generates the given number of sentences consisting of Latin lorem words.
  *
  * @param fakerCore The FakerCore to use.
  * @param sentenceCount The number of sentences to generate. Defaults to a random number between `2` and `6`.

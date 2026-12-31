@@ -9,7 +9,6 @@ import color from './color';
 import company from './company';
 import internet from './internet';
 import location from './location';
-import lorem from './lorem';
 import metadata from './metadata';
 import music from './music';
 import person from './person';
@@ -29,7 +28,6 @@ const pl: LocaleDefinition = {
   company,
   internet,
   location,
-  lorem,
   metadata,
   music,
   person,

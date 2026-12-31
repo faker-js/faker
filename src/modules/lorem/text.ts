@@ -7,7 +7,7 @@ import { fakeLoremSentence } from './sentence';
 import { fakeLoremSentences } from './sentences';
 
 /**
- * Generates a random text based on a random lorem method.
+ * Generates a random text based on a random lorem method using Latin lorem words.
  *
  * @param fakerCore The FakerCore to use.
  *

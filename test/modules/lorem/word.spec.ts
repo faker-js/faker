@@ -1,11 +1,10 @@
 import { expect, it } from 'vitest';
-import en from '../../../src/locales/en';
+import lexicon from '../../../src/modules/lorem/_lexicon';
 import { fakeLoremWord } from '../../../src/modules/lorem/word';
 import { testsFor } from '../../support/tests-for';
 import { times } from '../../support/times';
 
 testsFor(fakeLoremWord, {
-  fakerOptions: { locale: en },
   snapshots: (registry) => {
     registry
       .capture('noArgs')
@@ -23,7 +22,7 @@ testsFor(fakeLoremWord, {
 
       expect(actual).toBeTruthy();
       expect(actual).toBeTypeOf('string');
-      expect(fakerCore.locale.lorem.word).toContain(actual);
+      expect(lexicon).toContain(actual);
     });
 
     // INFO @Shinigami92 2022-02-11: Seems there are only words with a max length of 14 characters
@@ -34,7 +33,7 @@ testsFor(fakeLoremWord, {
 
         expect(actual).toBeTruthy();
         expect(actual).toBeTypeOf('string');
-        expect(fakerCore.locale.lorem.word).toContain(actual);
+        expect(lexicon).toContain(actual);
         expect(actual).toHaveLength(length);
       }
     );

@@ -3,7 +3,7 @@ import type { NumberOrRange } from '../../utils/types';
 import { fakeLoremWords } from './words';
 
 /**
- * Generates a space separated list of words beginning with a capital letter and ending with a period.
+ * Generates a space separated list of Latin lorem words beginning with a capital letter and ending with a period.
  *
  * @param fakerCore The FakerCore to use.
  * @param wordCount The number of words, that should be in the sentence. Defaults to a random number between `3` and `10`.

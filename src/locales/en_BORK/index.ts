@@ -3,7 +3,6 @@
  * Run 'pnpm run generate:locales' to update.
  */
 import type { LocaleDefinition } from '../../definitions';
-import lorem from './lorem';
 import metadata from './metadata';
 import person from './person';
 
@@ -14,7 +13,6 @@ import person from './person';
  * - Endonym: English (Bork)
  */
 const en_BORK: LocaleDefinition = {
-  lorem,
   metadata,
   person,
 };

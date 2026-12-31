@@ -11,7 +11,6 @@ import date from './date';
 import finance from './finance';
 import internet from './internet';
 import location from './location';
-import lorem from './lorem';
 import metadata from './metadata';
 import music from './music';
 import person from './person';
@@ -34,7 +33,6 @@ const fr: LocaleDefinition = {
   finance,
   internet,
   location,
-  lorem,
   metadata,
   music,
   person,

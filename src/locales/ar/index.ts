@@ -7,7 +7,6 @@ import color from './color';
 import commerce from './commerce';
 import date from './date';
 import location from './location';
-import lorem from './lorem';
 import metadata from './metadata';
 import person from './person';
 import vehicle from './vehicle';
@@ -23,7 +22,6 @@ const ar: LocaleDefinition = {
   commerce,
   date,
   location,
-  lorem,
   metadata,
   person,
   vehicle,

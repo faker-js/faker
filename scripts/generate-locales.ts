@@ -63,7 +63,6 @@ const definitionsTypes: DefinitionType = {
   hacker: 'HackerDefinition',
   internet: 'InternetDefinition',
   location: 'LocationDefinition',
-  lorem: 'LoremDefinition',
   medical: 'MedicalDefinition',
   metadata: 'MetadataDefinition',
   music: 'MusicDefinition',
@@ -445,7 +444,6 @@ async function normalizeLocaleFile(filePath: string, definitionKey: string) {
   const legacyDefinitions = ['app'];
   const definitionsToSkip = [
     'location',
-    'lorem',
     'metadata',
     'person',
     'word',

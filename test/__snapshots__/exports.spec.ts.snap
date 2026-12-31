@@ -35,7 +35,6 @@ exports[`src/index.ts exports > should match the expected import tree 1`] = `
       "LocaleDefinition",
       "LocaleEntry",
       "LocationDefinition",
-      "LoremDefinition",
       "MedicalDefinition",
       "MetadataDefinition",
       "MusicDefinition",

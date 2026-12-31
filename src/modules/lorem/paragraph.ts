@@ -3,7 +3,7 @@ import type { NumberOrRange } from '../../utils/types';
 import { fakeLoremSentences } from './sentences';
 
 /**
- * Generates a paragraph with the given number of sentences.
+ * Generates a paragraph with the given number of sentences consisting of Latin lorem words.
  *
  * @param fakerCore The FakerCore to use.
  * @param sentenceCount The number of sentences to generate. Defaults to `3`.
