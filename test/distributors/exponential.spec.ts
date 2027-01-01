@@ -45,6 +45,18 @@ describe('exponentialDistributor', () => {
       expect(() => exponentialDistributor({ base: -1 })).toThrow(
         new FakerError('Base should be greater than 0.')
       );
+      expect(() => exponentialDistributor({ base: Number.NaN })).toThrow(
+        new FakerError('Base should be greater than 0.')
+      );
+      expect(() =>
+        exponentialDistributor({ base: Number.POSITIVE_INFINITY })
+      ).toThrow(new FakerError('Base should be greater than 0.'));
+      expect(() => exponentialDistributor({ bias: Number.NaN })).toThrow(
+        new FakerError('Base should be greater than 0.')
+      );
+      expect(() =>
+        exponentialDistributor({ bias: Number.NEGATIVE_INFINITY })
+      ).toThrow(new FakerError('Base should be greater than 0.'));
     });
 
     it('should generate a distribution biased towards the maximum value when base is less than 1', () => {

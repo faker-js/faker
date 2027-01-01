@@ -98,7 +98,7 @@ export function exponentialDistributor(
 
   if (base === 1) {
     return uniformDistributor();
-  } else if (base <= 0) {
+  } else if (!Number.isFinite(base) || base <= 0) {
     throw new FakerError('Base should be greater than 0.');
   }
 
