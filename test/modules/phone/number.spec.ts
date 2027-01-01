@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { createFakerCore } from '../../../src/core';
-import { en, en_GB, pt_BR, zh_CN } from '../../../src/locales';
+import { en, en_GB, it as itLocale, pt_BR, zh_CN } from '../../../src/locales';
 import { fakePhoneNumber } from '../../../src/modules/phone/number';
 import { testsFor } from '../../support/tests-for';
 
@@ -72,6 +72,37 @@ testsFor(fakePhoneNumber, {
       const actualMobile = fakePhoneNumber(fakerCore, { style: 'mobile' });
 
       expect(actualMobile).toMatch(new RegExp(`^${mobilePrefix}\\d{8}$`));
+    });
+
+    it('should return a valid area code or mobile prefix in it locale', () => {
+      const landline =
+        '(0[26][2-9]\\d{7}|0(1[01]|4[159]|5[15]|7[015]|8[015]|9[015])[2-9]\\d{6})';
+      const mobile = '3[2-9]\\d{8}';
+      const fakerCore = createFakerCore({ locale: itLocale });
+
+      const actualHuman = fakePhoneNumber(fakerCore, { style: 'human' });
+
+      expect(actualHuman.replaceAll(' ', '')).toMatch(
+        new RegExp(`^(\\+39)?(${landline}|${mobile})$`)
+      );
+
+      const actualNational = fakePhoneNumber(fakerCore, { style: 'national' });
+
+      expect(actualNational.replaceAll(' ', '')).toMatch(
+        new RegExp(`^(${landline}|${mobile})$`)
+      );
+
+      const actualInternational = fakePhoneNumber(fakerCore, {
+        style: 'international',
+      });
+
+      expect(actualInternational).toMatch(
+        new RegExp(`^\\+39(${landline}|${mobile})$`)
+      );
+
+      const actualMobile = fakePhoneNumber(fakerCore, { style: 'mobile' });
+
+      expect(actualMobile).toMatch(new RegExp(`^${mobile}$`));
     });
   },
 });
