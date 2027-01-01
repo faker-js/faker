@@ -29,7 +29,7 @@ export default [
   'Las Palmas',
   'León',
   'Lugo',
-  'lérida',
+  'Lérida',
   'Madrid',
   'Murcia',
   'Málaga',
