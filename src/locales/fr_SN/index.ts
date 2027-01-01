@@ -7,6 +7,7 @@ import internet from './internet';
 import location from './location';
 import metadata from './metadata';
 import person from './person';
+import phone_number from './phone_number';
 
 /**
  * The locale data for the `fr_SN` locale.
@@ -19,6 +20,7 @@ const fr_SN: LocaleDefinition = {
   location,
   metadata,
   person,
+  phone_number,
 };
 
 export default fr_SN;
