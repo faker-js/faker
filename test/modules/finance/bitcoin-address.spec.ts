@@ -10,8 +10,8 @@ const m_legacy = /^1[A-HJ-NP-Za-km-z1-9]{25,39}$/;
 const t_legacy = /^m[A-HJ-NP-Za-km-z1-9]{25,39}$/;
 const m_segwit = /^3[A-HJ-NP-Za-km-z1-9]{25,39}$/;
 const t_segwit = /^2[A-HJ-NP-Za-km-z1-9]{25,39}$/;
-const m_bech32 = /^bc1[ac-hj-np-z02-9]{39,39}$/;
-const t_bech32 = /^tb1[ac-hj-np-z02-9]{39,39}$/;
+const m_bech32 = /^bc1q[ac-hj-np-z02-9]{38,38}$/;
+const t_bech32 = /^tb1q[ac-hj-np-z02-9]{38,38}$/;
 const m_taproot = /^bc1p[ac-hj-np-z02-9]{58,58}$/;
 const t_taproot = /^tb1p[ac-hj-np-z02-9]{58,58}$/;
 

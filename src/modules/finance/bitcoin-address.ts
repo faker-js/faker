@@ -57,8 +57,8 @@ export const BitcoinAddressSpecs: Record<
   },
   [BitcoinAddressFamily.Bech32]: {
     prefix: {
-      [BitcoinNetwork.Mainnet]: 'bc1',
-      [BitcoinNetwork.Testnet]: 'tb1',
+      [BitcoinNetwork.Mainnet]: 'bc1q',
+      [BitcoinNetwork.Testnet]: 'tb1q',
     },
     length: { min: 42, max: 42 },
     casing: 'lower',
