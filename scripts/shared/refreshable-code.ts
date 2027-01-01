@@ -2,32 +2,15 @@ import { formatTypescript } from '../shared/format';
 
 export async function toRefreshableCode(
   name: string,
-  exampleCode: string,
-  moduleHints: Record<string, string> = {}
+  exampleCode: string
 ): Promise<string> {
   const exampleLines = exampleCode
     .replaceAll(/ ?\/\/.*$/gm, '') // Remove comments
     .replaceAll(/^import .*$/gm, '') // Remove imports
     .replaceAll(
-      // Keep in sync with docs/.vitepress/components/api-docs/refreshable-code.vue
-      /\b(?<!\.)(\w+)\((faker\.)?fakerCore,?/g,
-      (_, methodName) => {
-        // We only have access to the main index imports, so we call the functions on the main faker object instead.
-        // e.g.: firstName(fakerCore) -> faker.person.firstName()
-        const hint = moduleHints[methodName];
-        if (hint != null) {
-          return `faker.${hint}(`;
-        }
-
-        throw new Error(
-          `Unable to find module hint for ${methodName} in example code for ${name}`
-        );
-      }
-    )
-    .replaceAll(
       // Record results of relevant calls
       // Keep in sync with docs/.vitepress/components/api-docs/refreshable-code.vue
-      /^((?<callBase>\w*faker\w*\.|distributor\()(?<consumeToEOL>.+)(?<multiline>(?<consumeIndented>\n +.*)+(?<finalLine>\n[^ \n]+))?\)(?<nestedProperty>\.\w+)?);?$/gim,
+      /^((?<callBase>\w*faker\w*\.|distributor\(|\w+\((?=fakerCore))(?<consumeToEOL>.+)(?<multiline>(?<consumeIndented>\n +.*)+(?<finalLine>\n[^ \n]+))?\)(?<nestedProperty>\.\w+)?);?$/gim,
       `try { result.push($1); } catch (error: unknown) { result.push(error instanceof Error ? error.name : 'Error'); console.log('Error in example for ${name}:', error); }\n`
     );
 

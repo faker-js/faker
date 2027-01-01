@@ -99,14 +99,14 @@ exports[`toRefreshFunction > should handle standalone functions calls 1`] = `
   const { fakerCore } = faker;
 
   try {
-    result.push(faker.defaultRefDate());
+    result.push(getDefaultRefDate(fakerCore));
   } catch (error: unknown) {
     result.push(error instanceof Error ? error.name : 'Error');
     console.log('Error in example for test:', error);
   }
 
   try {
-    result.push(faker.date.past());
+    result.push(fakeDatePast(fakerCore));
   } catch (error: unknown) {
     result.push(error instanceof Error ? error.name : 'Error');
     console.log('Error in example for test:', error);

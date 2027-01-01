@@ -28,7 +28,7 @@ function initRefresh(): Element[] {
     // Keep in sync with ref scripts/shared/refreshable-code.ts
     if (
       domLines[lineIndex]?.children.length === 0 ||
-      !/^\w*faker\w*\.|^\w+\(fakerCore|^distributor\(/i.test(
+      !/^(?:\w*faker\w*\.|distributor\(|\w+\(fakerCore)/i.test(
         domLines[lineIndex]?.textContent ?? ''
       )
     ) {
