@@ -46,7 +46,7 @@ export function fakeHelpersWeightedArrayElement<const T>(
     );
   }
 
-  if (array.some((elt) => elt.weight <= 0)) {
+  if (array.some((elt) => !Number.isFinite(elt.weight) || elt.weight <= 0)) {
     throw new FakerError(
       'weightedArrayElement expects an array of { weight, value } objects where weight is a positive number'
     );

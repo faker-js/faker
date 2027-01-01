@@ -66,24 +66,15 @@ testsFor(fakeHelpersWeightedArrayElement, {
       expect(actual).toBe(false);
     });
 
-    it('should throw if any weight is zero', () => {
+    it.each([
+      0,
+      -1,
+      Number.NaN,
+      Number.POSITIVE_INFINITY,
+      Number.NEGATIVE_INFINITY,
+    ])('should throw if any weight is %s', (weight) => {
       const testArray = [
-        { weight: 0, value: 'hello' },
-        { weight: 5, value: 'to' },
-      ];
-
-      expect(() =>
-        fakeHelpersWeightedArrayElement(fakerCore, testArray)
-      ).toThrow(
-        new FakerError(
-          'weightedArrayElement expects an array of { weight, value } objects where weight is a positive number'
-        )
-      );
-    });
-
-    it('should throw if any weight is negative', () => {
-      const testArray = [
-        { weight: -1, value: 'hello' },
+        { weight, value: 'hello' },
         { weight: 5, value: 'to' },
       ];
 
