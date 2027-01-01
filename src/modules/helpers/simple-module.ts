@@ -100,7 +100,12 @@ export class SimpleHelpersModule extends ModuleBase {
    * Generates a string matching the given regex like expressions.
    *
    * This function doesn't provide full support of actual `RegExp`.
-   * Features such as grouping, anchors and character classes are not supported.
+   * Bracketed character classes (`[x-y]`, `[^...]`, `[-...]`) are supported, while
+   * features such as grouping (`(...)`, `(?:...)`), alternation (`|`), anchors (`^`, `$`,
+   * except leading `^` and trailing `$` on `RegExp` inputs), escape sequences (`\d`, `\w`,
+   * `\.`, etc.), lazy quantifiers, and open-ended `{min,}` quantifiers are not supported.
+   * By default, unsupported tokens are kept as literal characters in the output; pass
+   * `{ failOnUnknown: true }` to throw a `FakerError` instead.
    * If you are looking for a library that randomly generates strings based on
    * `RegExp`s, see [randexp.js](https://github.com/fent/randexp.js)
    *
@@ -119,12 +124,15 @@ export class SimpleHelpersModule extends ModuleBase {
    * - `[x-y]*` => Repeat characters between `x` and `y` (inclusive) 0 or more times.
    * - `x+` => Repeat `x` 1 or more times.
    * - `[x-y]+` => Repeat characters between `x` and `y` (inclusive) 1 or more times.
-   * - `.` => returns a wildcard ASCII character that can be any number, character or symbol. Can be combined with quantifiers as well.
+   * - `.` => returns a wildcard ASCII alphanumeric character. Can be combined with quantifiers as well.
    *
    * @param pattern The template string/RegExp to generate a matching string for.
+   * @param options The optional options to use.
+   * @param options.failOnUnknown Whether to throw a `FakerError` when encountering unsupported regex tokens instead of returning them literally. Defaults to `false`.
    *
    * @throws {FakerError} If min value is more than max value in quantifier, e.g. `#{10,5}`.
-   * @throws {FakerError} If an invalid quantifier symbol is passed in.
+   * @throws {FakerError} If a character range in a character class is out of order, e.g. `[z-a]`.
+   * @throws {FakerError} If `failOnUnknown` is `true` and the pattern contains unsupported regex tokens.
    *
    * @example
    * faker.helpers.fromRegExp('#{5}') // '#####'
@@ -141,11 +149,23 @@ export class SimpleHelpersModule extends ModuleBase {
    * faker.helpers.fromRegExp(/Joh?n/) // 'Jon'
    * faker.helpers.fromRegExp(/ABC*DE/) // 'ABDE'
    * faker.helpers.fromRegExp(/bee+p/) // 'beeeeeeeep'
+   * faker.helpers.fromRegExp(/^[A-Z]{4}-[0-9]{4}$/, { failOnUnknown: true }) // 'BSGH-4851'
    *
    * @since 8.0.0
    */
-  fromRegExp(pattern: string | RegExp): string {
-    return fakeHelpersFromRegExp(this.fakerCore, pattern);
+  fromRegExp(
+    pattern: string | RegExp,
+    options: {
+      /**
+       * Whether to throw a `FakerError` when encountering unsupported regex tokens
+       * instead of returning them literally.
+       *
+       * @default false
+       */
+      failOnUnknown?: boolean;
+    } = {}
+  ): string {
+    return fakeHelpersFromRegExp(this.fakerCore, pattern, options);
   }
 
   /**

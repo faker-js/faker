@@ -7,146 +7,379 @@ import { fakeStringFromCharacters } from '../string/from-characters';
 import { fakeHelpersArrayElement } from './array-element';
 import { fakeHelpersMultiple } from './multiple';
 
+const BRACE_QUANTIFIER_REGEX = /\{(\d+)(?:,(\d*))?\}/y;
+
 /**
- * Replaces regexp tokens that randexp does not randomize unless a quantifier is present.
+ * Reads the Unicode code point and character starting at `index`.
  *
- * @param fakerCore The Faker instance to use.
- * @param pattern The regular expression pattern to transform.
- * @param isCaseInsensitive Whether alpha literals may vary in case.
+ * @param source The string to read from.
+ * @param index A valid index within `source`.
  */
-function replaceUnquantifiedRegExpTokens(
-  fakerCore: FakerCore,
-  pattern: string,
-  isCaseInsensitive: boolean
-): string {
-  let result = '';
-  let inCharacterClass = false;
-
-  for (let i = 0; i < pattern.length; i++) {
-    const char = pattern[i];
-
-    if (char === '\\') {
-      result += char;
-      if (i + 1 < pattern.length) {
-        result += pattern[++i];
-      }
-
-      continue;
-    }
-
-    if (char === '[') {
-      inCharacterClass = true;
-      result += char;
-      continue;
-    }
-
-    if (char === ']') {
-      inCharacterClass = false;
-      result += char;
-      continue;
-    }
-
-    const nextChar = pattern[i + 1];
-    const hasQuantifier = ['?', '*', '+', '{'].includes(nextChar);
-
-    if (!inCharacterClass && !hasQuantifier && char === '.') {
-      result += fakeStringAlphanumeric(fakerCore);
-      continue;
-    }
-
-    if (
-      !inCharacterClass &&
-      !hasQuantifier &&
-      isCaseInsensitive &&
-      /^[a-z]$/i.test(char)
-    ) {
-      result += fakeStringFromCharacters(fakerCore, [
-        char.toLowerCase(),
-        char.toUpperCase(),
-      ]);
-      continue;
-    }
-
-    result += char;
-  }
-
-  return result;
+function readCharAt(
+  source: string,
+  index: number
+): { codePoint: number; char: string } {
+  const codePoint = source.codePointAt(index) ?? 0;
+  return { codePoint, char: String.fromCodePoint(codePoint) };
 }
 
 /**
- * Returns a number based on given RegEx-based quantifier symbol or quantifier values.
+ * Reads an escape sequence starting at a backslash (`\` plus the following code point, if any).
  *
- * @param fakerCore The FakerCore to use.
- * @param quantifierSymbol Quantifier symbols can be either of these: `?`, `*`, `+`.
- * @param quantifierMin Quantifier minimum value. If given without a maximum, this will be used as the quantifier value.
- * @param quantifierMax Quantifier maximum value. Will randomly get a value between the minimum and maximum if both are provided.
- *
- * @returns a random number based on the given quantifier parameters.
- *
- * @throws {FakerError} If the quantifier symbol is not one of `?`, `*` or `+`.
- *
- * @example
- * getRepetitionsBasedOnQuantifierParameters(fakerCore, '*', null, null) // 3
- * getRepetitionsBasedOnQuantifierParameters(fakerCore, null, 10, null) // 10
- * getRepetitionsBasedOnQuantifierParameters(fakerCore, null, 5, 8) // 6
- *
- * @since 8.0.0
+ * @param source The string to read from.
+ * @param index The index of the backslash character.
  */
-function getRepetitionsBasedOnQuantifierParameters(
-  fakerCore: FakerCore,
-  quantifierSymbol: string,
-  quantifierMin: string,
-  quantifierMax: string
-): number {
-  let repetitions = 1;
-  if (quantifierSymbol) {
-    switch (quantifierSymbol) {
-      case '?': {
-        repetitions = fakeDatatypeBoolean(fakerCore) ? 0 : 1;
-        break;
-      }
-
-      case '*': {
-        let limit = 1;
-        while (fakeDatatypeBoolean(fakerCore)) {
-          limit *= 2;
-        }
-
-        repetitions = fakeNumberInt(fakerCore, { min: 0, max: limit });
-        break;
-      }
-
-      case '+': {
-        let limit = 1;
-        while (fakeDatatypeBoolean(fakerCore)) {
-          limit *= 2;
-        }
-
-        repetitions = fakeNumberInt(fakerCore, { min: 1, max: limit });
-        break;
-      }
-
-      default: {
-        throw new FakerError('Unknown quantifier symbol provided.');
-      }
-    }
-  } else if (quantifierMin != null && quantifierMax != null) {
-    repetitions = fakeNumberInt(fakerCore, {
-      min: Number.parseInt(quantifierMin),
-      max: Number.parseInt(quantifierMax),
-    });
-  } else if (quantifierMin != null && quantifierMax == null) {
-    repetitions = Number.parseInt(quantifierMin);
+function readEscapeSequence(
+  source: string,
+  index: number
+): { seq: string; escapedCodePoint?: number } {
+  if (index + 1 >= source.length) {
+    return { seq: '\\' };
   }
 
-  return repetitions;
+  const { codePoint, char } = readCharAt(source, index + 1);
+  return { seq: `\\${char}`, escapedCodePoint: codePoint };
+}
+
+/**
+ * Checks whether the given Unicode code point is an ASCII letter (`A-Z` or `a-z`).
+ *
+ * @param code The code point to check.
+ */
+function isAsciiLetterCode(code: number): boolean {
+  return (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+}
+
+/**
+ * Appends a code point to a character-class code list, expanding ASCII letters
+ * to both uppercase and lowercase when case-insensitive matching is active.
+ *
+ * @param codes The target array of character codes.
+ * @param code The code point to append.
+ * @param isCaseInsensitive Whether ASCII letters should include both cases.
+ */
+function pushCharacterCode(
+  codes: number[],
+  code: number,
+  isCaseInsensitive: boolean
+): void {
+  if (isCaseInsensitive && isAsciiLetterCode(code)) {
+    const upper = code >= 97 ? code - 32 : code;
+    const lower = code <= 90 ? code + 32 : code;
+    codes.push(upper, lower);
+    return;
+  }
+
+  codes.push(code);
+}
+
+/**
+ * Strips leading `^` and trailing unescaped `$` anchors from a `RegExp` source string.
+ *
+ * @param source The raw `RegExp.prototype.source` string.
+ */
+function stripRegExpAnchors(source: string): string {
+  let start = 0;
+  while (start < source.length && source[start] === '^') {
+    start++;
+  }
+
+  let end = source.length;
+  while (end > start && source[end - 1] === '$') {
+    let backslashes = 0;
+    let pos = end - 2;
+    while (pos >= start && source[pos] === '\\') {
+      backslashes++;
+      pos--;
+    }
+
+    if (backslashes % 2 === 1) {
+      break;
+    }
+
+    end--;
+  }
+
+  return source.slice(start, end);
+}
+
+/**
+ * Matches a `{n}`, `{min,max}`, or `{min,}` quantifier token starting at `index`.
+ *
+ * @param source The pattern string.
+ * @param index The index where `{` starts.
+ */
+function matchBraceQuantifier(
+  source: string,
+  index: number
+): RegExpExecArray | null {
+  BRACE_QUANTIFIER_REGEX.lastIndex = index;
+  return BRACE_QUANTIFIER_REGEX.exec(source);
+}
+
+/**
+ * Returns a random repetition count for a `?`, `*`, or `+` quantifier symbol.
+ *
+ * @param fakerCore The FakerCore to use.
+ * @param symbol Quantifier symbol: `?`, `*`, or `+`.
+ */
+function getSymbolRepetitions(
+  fakerCore: FakerCore,
+  symbol: '?' | '*' | '+'
+): number {
+  switch (symbol) {
+    case '?': {
+      return fakeDatatypeBoolean(fakerCore) ? 0 : 1;
+    }
+
+    case '*': {
+      let limit = 1;
+      while (fakeDatatypeBoolean(fakerCore)) {
+        limit *= 2;
+      }
+
+      return fakeNumberInt(fakerCore, { min: 0, max: limit });
+    }
+
+    case '+': {
+      let limit = 1;
+      while (fakeDatatypeBoolean(fakerCore)) {
+        limit *= 2;
+      }
+
+      return fakeNumberInt(fakerCore, { min: 1, max: limit });
+    }
+  }
+}
+
+/**
+ * Reads an optional quantifier immediately following an atom at `index`.
+ *
+ * @param fakerCore The FakerCore to use.
+ * @param source The pattern string.
+ * @param index The index immediately after the atom.
+ * @param failOnUnknown Whether to throw on unsupported quantifiers.
+ *
+ * @throws {FakerError} If min value is greater than max value in `{min,max}`.
+ * @throws {FakerError} If `failOnUnknown` is `true` and an open-ended or lazy quantifier is encountered.
+ */
+function readQuantifier(
+  fakerCore: FakerCore,
+  source: string,
+  index: number,
+  failOnUnknown: boolean
+): { count: number; nextIndex: number } | undefined {
+  if (index >= source.length) {
+    return undefined;
+  }
+
+  const char = source[index];
+  if (char === '?' || char === '*' || char === '+') {
+    const nextIndex = index + 1;
+    if (failOnUnknown && source[nextIndex] === '?') {
+      throw new FakerError(
+        `Unsupported lazy quantifier "${char}?" at position ${index}.`
+      );
+    }
+
+    return {
+      count: getSymbolRepetitions(fakerCore, char),
+      nextIndex,
+    };
+  }
+
+  if (char === '{') {
+    const match = matchBraceQuantifier(source, index);
+    if (match == null) {
+      return undefined;
+    }
+
+    const token = match[0];
+    const minStr = match[1];
+    const maxStr: string | undefined = match[2];
+
+    if (maxStr === '') {
+      if (failOnUnknown) {
+        throw new FakerError(
+          `Unsupported open-ended quantifier "${token}" at position ${index}.`
+        );
+      }
+
+      return undefined;
+    }
+
+    const nextIndex = index + token.length;
+    if (failOnUnknown && source[nextIndex] === '?') {
+      throw new FakerError(
+        `Unsupported lazy quantifier "${token}?" at position ${index}.`
+      );
+    }
+
+    const min = Number.parseInt(minStr, 10);
+    if (maxStr == null) {
+      return { count: min, nextIndex };
+    }
+
+    const max = Number.parseInt(maxStr, 10);
+    if (min > max) {
+      throw new FakerError('Numbers out of order in {} quantifier.');
+    }
+
+    return {
+      count: fakeNumberInt(fakerCore, { min, max }),
+      nextIndex,
+    };
+  }
+
+  return undefined;
+}
+
+/**
+ * Parses a bracketed character class `[...]` starting at `startIndex`.
+ *
+ * @param source The pattern string.
+ * @param startIndex The index of the opening `[`.
+ * @param isCaseInsensitive Whether ASCII letters should include both cases.
+ * @param failOnUnknown Whether to throw on unsupported or malformed character class syntax.
+ *
+ * @throws {FakerError} If a character range is out of order (e.g. `[z-a]`).
+ * @throws {FakerError} If `failOnUnknown` is `true` and the character class is empty, unterminated, or contains an escape sequence.
+ */
+function parseCharacterClass(
+  source: string,
+  startIndex: number,
+  isCaseInsensitive: boolean,
+  failOnUnknown: boolean
+): { codes: number[]; nextIndex: number } | undefined {
+  let i = startIndex + 1;
+  const isNegated = i < source.length && source[i] === '^';
+  if (isNegated) {
+    i++;
+  }
+
+  const bodyStart = i;
+  const rangeCodes: number[] = [];
+  let closed = false;
+
+  while (i < source.length) {
+    const { codePoint, char } = readCharAt(source, i);
+
+    if (char === ']') {
+      if (i === bodyStart) {
+        if (failOnUnknown) {
+          throw new FakerError(
+            `Unsupported empty character class at position ${startIndex}.`
+          );
+        }
+
+        return undefined;
+      }
+
+      closed = true;
+      i++;
+      break;
+    }
+
+    if (char === '\\') {
+      const { seq, escapedCodePoint } = readEscapeSequence(source, i);
+      if (failOnUnknown) {
+        throw new FakerError(
+          `Unsupported escape sequence "${seq}" inside character class at position ${i}.`
+        );
+      }
+
+      if (escapedCodePoint !== undefined) {
+        pushCharacterCode(rangeCodes, escapedCodePoint, isCaseInsensitive);
+      }
+
+      i += seq.length;
+      continue;
+    }
+
+    const afterChar = i + char.length;
+    if (
+      afterChar + 1 < source.length &&
+      source[afterChar] === '-' &&
+      source[afterChar + 1] !== ']'
+    ) {
+      if (source[afterChar + 1] === '\\') {
+        if (failOnUnknown) {
+          const { seq } = readEscapeSequence(source, afterChar + 1);
+          throw new FakerError(
+            `Unsupported escape sequence "${seq}" inside character class at position ${afterChar + 1}.`
+          );
+        }
+
+        pushCharacterCode(rangeCodes, codePoint, isCaseInsensitive);
+        i = afterChar;
+        continue;
+      }
+
+      const { codePoint: endCodePoint, char: endChar } = readCharAt(
+        source,
+        afterChar + 1
+      );
+
+      if (codePoint > endCodePoint) {
+        throw new FakerError('Character range provided is out of order.');
+      }
+
+      for (let code = codePoint; code <= endCodePoint; code++) {
+        pushCharacterCode(rangeCodes, code, isCaseInsensitive);
+      }
+
+      i = afterChar + 1 + endChar.length;
+      continue;
+    }
+
+    pushCharacterCode(rangeCodes, codePoint, isCaseInsensitive);
+    i = afterChar;
+  }
+
+  if (!closed) {
+    if (failOnUnknown) {
+      throw new FakerError(
+        `Unterminated character class at position ${startIndex}.`
+      );
+    }
+
+    return undefined;
+  }
+
+  if (isNegated) {
+    // Keep only the ASCII digits and letters that are not excluded.
+    // Excluded symbols (e.g. a leading dash) and duplicate codes (e.g. from
+    // the case insensitive flag) must not end up in the result.
+    const excludedCodes = new Set(rangeCodes);
+    const allowedCodes: number[] = [];
+    for (const [rangeStart, rangeEnd] of [
+      [48, 57], // 0-9
+      [65, 90], // A-Z
+      [97, 122], // a-z
+    ]) {
+      for (let code = rangeStart; code <= rangeEnd; code++) {
+        if (!excludedCodes.has(code)) {
+          allowedCodes.push(code);
+        }
+      }
+    }
+
+    return { codes: allowedCodes, nextIndex: i };
+  }
+
+  return { codes: rangeCodes, nextIndex: i };
 }
 
 /**
  * Generates a string matching the given regex like expressions.
  *
  * This function doesn't provide full support of actual `RegExp`.
- * Features such as grouping, anchors and character classes are not supported.
+ * Bracketed character classes (`[x-y]`, `[^...]`, `[-...]`) are supported, while
+ * features such as grouping (`(...)`, `(?:...)`), alternation (`|`), anchors (`^`, `$`,
+ * except leading `^` and trailing `$` on `RegExp` inputs), escape sequences (`\d`, `\w`,
+ * `\.`, etc.), lazy quantifiers, and open-ended `{min,}` quantifiers are not supported.
+ * By default, unsupported tokens are kept as literal characters in the output; pass
+ * `{ failOnUnknown: true }` to throw a `FakerError` instead.
  * If you are looking for a library that randomly generates strings based on
  * `RegExp`s, see [randexp.js](https://github.com/fent/randexp.js)
  *
@@ -165,13 +398,16 @@ function getRepetitionsBasedOnQuantifierParameters(
  * - `[x-y]*` => Repeat characters between `x` and `y` (inclusive) 0 or more times.
  * - `x+` => Repeat `x` 1 or more times.
  * - `[x-y]+` => Repeat characters between `x` and `y` (inclusive) 1 or more times.
- * - `.` => returns a wildcard ASCII character that can be any number, character or symbol. Can be combined with quantifiers as well.
+ * - `.` => returns a wildcard ASCII alphanumeric character. Can be combined with quantifiers as well.
  *
  * @param fakerCore The FakerCore to use.
  * @param pattern The template string/RegExp to generate a matching string for.
+ * @param options The optional options to use.
+ * @param options.failOnUnknown Whether to throw a `FakerError` when encountering unsupported regex tokens instead of returning them literally. Defaults to `false`.
  *
  * @throws {FakerError} If min value is more than max value in quantifier, e.g. `#{10,5}`.
- * @throws {FakerError} If an invalid quantifier symbol is passed in.
+ * @throws {FakerError} If a character range in a character class is out of order, e.g. `[z-a]`.
+ * @throws {FakerError} If `failOnUnknown` is `true` and the pattern contains unsupported regex tokens.
  *
  * @example
  * fakeHelpersFromRegExp(fakerCore, '#{5}') // '#####'
@@ -188,6 +424,7 @@ function getRepetitionsBasedOnQuantifierParameters(
  * fakeHelpersFromRegExp(fakerCore, /Joh?n/) // 'Jon'
  * fakeHelpersFromRegExp(fakerCore, /ABC*DE/) // 'ABDE'
  * fakeHelpersFromRegExp(fakerCore, /bee+p/) // 'beeeeeeeep'
+ * fakeHelpersFromRegExp(fakerCore, /^[A-Z]{4}-[0-9]{4}$/, { failOnUnknown: true }) // 'BSGH-4851'
  *
  * @since 11.0.0
  *
@@ -195,207 +432,143 @@ function getRepetitionsBasedOnQuantifierParameters(
  */
 export function fakeHelpersFromRegExp(
   fakerCore: FakerCore,
-  pattern: string | RegExp
+  pattern: string | RegExp,
+  options: {
+    /**
+     * Whether to throw a `FakerError` when encountering unsupported regex tokens
+     * instead of returning them literally.
+     *
+     * @default false
+     */
+    failOnUnknown?: boolean;
+  } = {}
 ): string {
+  const { failOnUnknown = false } = options;
+
   let isCaseInsensitive = false;
+  let source: string;
 
   if (pattern instanceof RegExp) {
     isCaseInsensitive = pattern.flags.includes('i');
-    pattern = pattern.source.replace(/^\^+/, '').replace(/\$+$/, '');
+    source = stripRegExpAnchors(pattern.source);
+  } else {
+    source = pattern;
   }
 
-  if (pattern === '.') {
-    return fakeStringAlphanumeric(fakerCore);
-  }
+  let result = '';
+  let i = 0;
 
-  if (isCaseInsensitive && /^[a-z]$/i.test(pattern)) {
-    return fakeStringFromCharacters(fakerCore, [
-      pattern.toLowerCase(),
-      pattern.toUpperCase(),
-    ]);
-  }
+  while (i < source.length) {
+    const { codePoint, char } = readCharAt(source, i);
 
-  pattern = replaceUnquantifiedRegExpTokens(
-    fakerCore,
-    pattern,
-    isCaseInsensitive
-  );
+    if (char === '\\') {
+      const { seq } = readEscapeSequence(source, i);
+      if (failOnUnknown) {
+        throw new FakerError(
+          `Unsupported escape sequence "${seq}" at position ${i}.`
+        );
+      }
 
-  let min: number;
-  let max: number;
-  let repetitions: number;
+      result += seq;
+      i += seq.length;
+      continue;
+    }
 
-  // Deal with single wildcards
-  const SINGLE_CHAR_REG =
-    /([.A-Za-z0-9])(?:\{(\d+)(?:,(\d+)|)\}|(\?|\*|\+))(?![^[]*]|[^{]*})/;
-  let token = SINGLE_CHAR_REG.exec(pattern);
-  while (token != null) {
-    const quantifierMin: string = token[2];
-    const quantifierMax: string = token[3];
-    const quantifierSymbol: string = token[4];
+    if (
+      char === '(' ||
+      char === ')' ||
+      char === ']' ||
+      char === '|' ||
+      char === '^' ||
+      char === '$'
+    ) {
+      if (failOnUnknown) {
+        throw new FakerError(`Unsupported token "${char}" at position ${i}.`);
+      }
 
-    repetitions = getRepetitionsBasedOnQuantifierParameters(
-      fakerCore,
-      quantifierSymbol,
-      quantifierMin,
-      quantifierMax
-    );
+      result += char;
+      i++;
+      continue;
+    }
 
-    let replacement: string;
-    if (token[1] === '.') {
-      replacement = fakeStringAlphanumeric(fakerCore, repetitions);
-    } else if (isCaseInsensitive) {
-      replacement = fakeStringFromCharacters(
+    if (char === '?' || char === '*' || char === '+') {
+      if (failOnUnknown) {
+        throw new FakerError(
+          `Unsupported standalone quantifier "${char}" at position ${i}.`
+        );
+      }
+
+      result += char;
+      i++;
+      continue;
+    }
+
+    if (char === '{') {
+      const standaloneQuantifier = matchBraceQuantifier(source, i);
+      if (standaloneQuantifier != null) {
+        const token = standaloneQuantifier[0];
+        if (failOnUnknown) {
+          throw new FakerError(
+            `Unsupported standalone quantifier "${token}" at position ${i}.`
+          );
+        }
+
+        result += token;
+        i += token.length;
+        continue;
+      }
+    }
+
+    if (char === '[') {
+      const charClass = parseCharacterClass(
+        source,
+        i,
+        isCaseInsensitive,
+        failOnUnknown
+      );
+      if (charClass == null) {
+        result += char;
+        i++;
+        continue;
+      }
+
+      i = charClass.nextIndex;
+      const quantifier = readQuantifier(fakerCore, source, i, failOnUnknown);
+      const repetitions = quantifier?.count ?? 1;
+      if (quantifier) {
+        i = quantifier.nextIndex;
+      }
+
+      result += fakeHelpersMultiple(
         fakerCore,
-        [token[1].toLowerCase(), token[1].toUpperCase()],
+        () =>
+          String.fromCodePoint(
+            fakeHelpersArrayElement(fakerCore, charClass.codes)
+          ),
+        { count: repetitions }
+      ).join('');
+      continue;
+    }
+
+    i += char.length;
+    const quantifier = readQuantifier(fakerCore, source, i, failOnUnknown);
+    const repetitions = quantifier?.count ?? 1;
+    if (quantifier) {
+      i = quantifier.nextIndex;
+    }
+
+    if (char === '.') {
+      result += fakeStringAlphanumeric(fakerCore, repetitions);
+    } else if (isCaseInsensitive && isAsciiLetterCode(codePoint)) {
+      result += fakeStringFromCharacters(
+        fakerCore,
+        [char.toLowerCase(), char.toUpperCase()],
         repetitions
       );
     } else {
-      replacement = token[1].repeat(repetitions);
+      result += char.repeat(repetitions);
     }
-
-    pattern =
-      pattern.slice(0, token.index) +
-      replacement +
-      pattern.slice(token.index + token[0].length);
-    token = SINGLE_CHAR_REG.exec(pattern);
   }
 
-  const SINGLE_RANGE_REG = /(\d-\d|\w-\w|\d|\w|[-!@#$&()`.+,/"])/;
-  const RANGE_ALPHANUMERIC_REG =
-    /\[(\^|)(-|)(.+?)\](?:\{(\d+)(?:,(\d+)|)\}|(\?|\*|\+)|)/;
-  // Deal with character classes with quantifiers `[a-z0-9]{min[, max]}`
-  token = RANGE_ALPHANUMERIC_REG.exec(pattern);
-  while (token != null) {
-    const isNegated = token[1] === '^';
-    const includesDash: boolean = token[2] === '-';
-    const quantifierMin: string = token[4];
-    const quantifierMax: string = token[5];
-    const quantifierSymbol: string = token[6];
-
-    const rangeCodes: number[] = [];
-
-    let ranges = token[3];
-    let range = SINGLE_RANGE_REG.exec(ranges);
-
-    if (includesDash) {
-      // 45 is the ascii code for '-'
-      rangeCodes.push(45);
-    }
-
-    while (range != null) {
-      if (range[0].includes('-')) {
-        // handle ranges
-        const rangeMinMax = range[0]
-          .split('-')
-          .map((x) => x.codePointAt(0) ?? Number.NaN);
-        min = rangeMinMax[0];
-        max = rangeMinMax[1];
-        // throw error if min larger than max
-        if (min > max) {
-          throw new FakerError('Character range provided is out of order.');
-        }
-
-        for (let i = min; i <= max; i++) {
-          if (
-            isCaseInsensitive &&
-            Number.isNaN(Number(String.fromCodePoint(i)))
-          ) {
-            const ch = String.fromCodePoint(i);
-            rangeCodes.push(
-              ch.toUpperCase().codePointAt(0) ?? Number.NaN,
-              ch.toLowerCase().codePointAt(0) ?? Number.NaN
-            );
-          } else {
-            rangeCodes.push(i);
-          }
-        }
-      } else {
-        // handle non-ranges
-        if (isCaseInsensitive && Number.isNaN(Number(range[0]))) {
-          rangeCodes.push(
-            range[0].toUpperCase().codePointAt(0) ?? Number.NaN,
-            range[0].toLowerCase().codePointAt(0) ?? Number.NaN
-          );
-        } else {
-          rangeCodes.push(range[0].codePointAt(0) ?? Number.NaN);
-        }
-      }
-
-      ranges = ranges.substring(range[0].length);
-      range = SINGLE_RANGE_REG.exec(ranges);
-    }
-
-    repetitions = getRepetitionsBasedOnQuantifierParameters(
-      fakerCore,
-      quantifierSymbol,
-      quantifierMin,
-      quantifierMax
-    );
-
-    if (isNegated) {
-      // Keep only the ASCII digits and letters that are not excluded.
-      // Excluded symbols (e.g. a leading dash) and duplicate codes (e.g. from
-      // the case insensitive flag) must not end up in the result.
-      const excludedCodes = new Set(rangeCodes);
-      rangeCodes.length = 0;
-      for (const [rangeStart, rangeEnd] of [
-        [48, 57], // 0-9
-        [65, 90], // A-Z
-        [97, 122], // a-z
-      ]) {
-        for (let i = rangeStart; i <= rangeEnd; i++) {
-          if (!excludedCodes.has(i)) {
-            rangeCodes.push(i);
-          }
-        }
-      }
-    }
-
-    const generatedString = fakeHelpersMultiple(
-      fakerCore,
-      () =>
-        String.fromCodePoint(fakeHelpersArrayElement(fakerCore, rangeCodes)),
-      { count: repetitions }
-    ).join('');
-
-    pattern =
-      pattern.slice(0, token.index) +
-      generatedString +
-      pattern.slice(token.index + token[0].length);
-    token = RANGE_ALPHANUMERIC_REG.exec(pattern);
-  }
-
-  const RANGE_REP_REG = /(.)\{(\d+),(\d+)\}/;
-  // Deal with quantifier ranges `{min,max}`
-  token = RANGE_REP_REG.exec(pattern);
-  while (token != null) {
-    min = Number.parseInt(token[2]);
-    max = Number.parseInt(token[3]);
-    // throw error if min larger than max
-    if (min > max) {
-      throw new FakerError('Numbers out of order in {} quantifier.');
-    }
-
-    repetitions = fakeNumberInt(fakerCore, { min, max });
-    pattern =
-      pattern.slice(0, token.index) +
-      token[1].repeat(repetitions) +
-      pattern.slice(token.index + token[0].length);
-    token = RANGE_REP_REG.exec(pattern);
-  }
-
-  const REP_REG = /(.)\{(\d+)\}/;
-  // Deal with repeat `{num}`
-  token = REP_REG.exec(pattern);
-  while (token != null) {
-    repetitions = Number.parseInt(token[2]);
-    pattern =
-      pattern.slice(0, token.index) +
-      token[1].repeat(repetitions) +
-      pattern.slice(token.index + token[0].length);
-    token = REP_REG.exec(pattern);
-  }
-
-  return pattern;
+  return result;
 }
