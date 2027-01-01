@@ -8,7 +8,6 @@ import commerce from './commerce';
 import company from './company';
 import date from './date';
 import location from './location';
-import lorem from './lorem';
 import metadata from './metadata';
 import music from './music';
 import person from './person';
@@ -26,7 +25,6 @@ const he: LocaleDefinition = {
   company,
   date,
   location,
-  lorem,
   metadata,
   music,
   person,

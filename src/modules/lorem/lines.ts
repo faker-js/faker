@@ -3,7 +3,7 @@ import type { NumberOrRange } from '../../utils/types';
 import { fakeLoremSentences } from './sentences';
 
 /**
- * Generates the given number lines of lorem separated by `'\n'`.
+ * Generates the given number lines of Latin lorem words separated by `'\n'`.
  *
  * @param fakerCore The FakerCore to use.
  * @param lineCount The number of lines to generate. Defaults to a random number between `1` and `5`.

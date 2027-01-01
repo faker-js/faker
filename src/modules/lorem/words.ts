@@ -4,7 +4,7 @@ import { fakeHelpersMultiple } from '../helpers/multiple';
 import { fakeLoremWord } from './word';
 
 /**
- * Generates a space separated list of words.
+ * Generates a space separated list of Latin lorem words.
  *
  * @param fakerCore The FakerCore to use.
  * @param wordCount The number of words to generate. Defaults to `3`.

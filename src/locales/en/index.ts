@@ -17,7 +17,6 @@ import food from './food';
 import hacker from './hacker';
 import internet from './internet';
 import location from './location';
-import lorem from './lorem';
 import medical from './medical';
 import metadata from './metadata';
 import music from './music';
@@ -48,7 +47,6 @@ const en: LocaleDefinition = {
   hacker,
   internet,
   location,
-  lorem,
   medical,
   metadata,
   music,

@@ -4,7 +4,7 @@ import { fakeHelpersMultiple } from '../helpers/multiple';
 import { fakeLoremParagraph } from './paragraph';
 
 /**
- * Generates the given number of paragraphs.
+ * Generates the given number of paragraphs consisting of Latin lorem words.
  *
  * @param fakerCore The FakerCore to use.
  * @param paragraphCount The number of paragraphs to generate. Defaults to `3`.

@@ -19,7 +19,6 @@ export type {
   LocaleDefinition,
   LocaleEntry,
   LocationDefinition,
-  LoremDefinition,
   MedicalDefinition,
   MetadataDefinition,
   MusicDefinition,

@@ -15,7 +15,7 @@ import { fakeLoremWords } from './words';
  *
  * ### Overview
  *
- * Generate dummy content using traditional faux-Latin [lorem ipsum](https://en.wikipedia.org/wiki/Lorem_ipsum) (in other locales to `en`, alternative words may be used).
+ * Generate dummy content using traditional Latin [lorem ipsum](https://en.wikipedia.org/wiki/Lorem_ipsum) words.
  *
  * In order of increasing size you can generate a single [`word()`](https://fakerjs.dev/api/lorem.html#word), multiple [`words()`](https://fakerjs.dev/api/lorem.html#words), a [`sentence()`](https://fakerjs.dev/api/lorem.html#sentence), multiple [`sentences()`](https://fakerjs.dev/api/lorem.html#sentences), [`lines()`](https://fakerjs.dev/api/lorem.html#lines) separated by newlines, one [`paragraph()`](https://fakerjs.dev/api/lorem.html#paragraph), or multiple [`paragraphs()`](https://fakerjs.dev/api/lorem.html#paragraphs).
  *
@@ -28,7 +28,7 @@ export class LoremModule extends ModuleBase {
    */
 
   /**
-   * Generates a word of a specified length.
+   * Generates a word of a specified length from the Latin lorem words.
    *
    * @param options The expected length of the word or the options to use.
    * @param options.length The expected length of the word.
@@ -64,7 +64,7 @@ export class LoremModule extends ModuleBase {
   }
 
   /**
-   * Generates a space separated list of words.
+   * Generates a space separated list of Latin lorem words.
    *
    * @param wordCount The number of words to generate. Defaults to `3`.
    * @param wordCount.min The minimum number of words to generate.
@@ -82,7 +82,7 @@ export class LoremModule extends ModuleBase {
   }
 
   /**
-   * Generates a space separated list of words beginning with a capital letter and ending with a period.
+   * Generates a space separated list of Latin lorem words beginning with a capital letter and ending with a period.
    *
    * @param wordCount The number of words, that should be in the sentence. Defaults to a random number between `3` and `10`.
    * @param wordCount.min The minimum number of words to generate. Defaults to `3`.
@@ -100,7 +100,7 @@ export class LoremModule extends ModuleBase {
   }
 
   /**
-   * Generates a slugified text consisting of the given number of hyphen separated words.
+   * Generates a slugified text consisting of the given number of hyphen separated Latin lorem words.
    *
    * @param wordCount The number of words to generate. Defaults to `3`.
    * @param wordCount.min The minimum number of words to generate.
@@ -118,7 +118,7 @@ export class LoremModule extends ModuleBase {
   }
 
   /**
-   * Generates the given number of sentences.
+   * Generates the given number of sentences consisting of Latin lorem words.
    *
    * @param sentenceCount The number of sentences to generate. Defaults to a random number between `2` and `6`.
    * @param sentenceCount.min The minimum number of sentences to generate. Defaults to `2`.
@@ -143,7 +143,7 @@ export class LoremModule extends ModuleBase {
   }
 
   /**
-   * Generates a paragraph with the given number of sentences.
+   * Generates a paragraph with the given number of sentences consisting of Latin lorem words.
    *
    * @param sentenceCount The number of sentences to generate. Defaults to `3`.
    * @param sentenceCount.min The minimum number of sentences to generate.
@@ -161,7 +161,7 @@ export class LoremModule extends ModuleBase {
   }
 
   /**
-   * Generates the given number of paragraphs.
+   * Generates the given number of paragraphs consisting of Latin lorem words.
    *
    * @param paragraphCount The number of paragraphs to generate. Defaults to `3`.
    * @param paragraphCount.min The minimum number of paragraphs to generate.
@@ -200,7 +200,7 @@ export class LoremModule extends ModuleBase {
   }
 
   /**
-   * Generates a random text based on a random lorem method.
+   * Generates a random text based on a random lorem method using Latin lorem words.
    *
    * @example
    * faker.lorem.text() // 'Doloribus autem non quis vero quia.'
@@ -218,7 +218,7 @@ export class LoremModule extends ModuleBase {
   }
 
   /**
-   * Generates the given number lines of lorem separated by `'\n'`.
+   * Generates the given number lines of Latin lorem words separated by `'\n'`.
    *
    * @param lineCount The number of lines to generate. Defaults to a random number between `1` and `5`.
    * @param lineCount.min The minimum number of lines to generate. Defaults to `1`.

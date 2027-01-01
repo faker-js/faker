@@ -1,11 +1,10 @@
 import { expect, it } from 'vitest';
-import en from '../../../src/locales/en';
+import lexicon from '../../../src/modules/lorem/_lexicon';
 import { fakeLoremWords } from '../../../src/modules/lorem/words';
 import { testsFor } from '../../support/tests-for';
 import { times } from '../../support/times';
 
 testsFor(fakeLoremWords, {
-  fakerOptions: { locale: en },
   snapshots: (registry) => {
     registry
       .capture('noArgs')
@@ -24,7 +23,7 @@ testsFor(fakeLoremWords, {
       expect(words).toHaveLength(3);
 
       for (const word of words) {
-        expect(fakerCore.locale.lorem.word).toContain(word);
+        expect(lexicon).toContain(word);
       }
     });
 
@@ -41,7 +40,7 @@ testsFor(fakeLoremWords, {
         expect(words).toHaveLength(num);
 
         for (const word of words) {
-          expect(fakerCore.locale.lorem.word).toContain(word);
+          expect(lexicon).toContain(word);
         }
       }
     );
@@ -58,7 +57,7 @@ testsFor(fakeLoremWords, {
       expect(words.length).toBeLessThanOrEqual(20);
 
       for (const word of words) {
-        expect(fakerCore.locale.lorem.word).toContain(word);
+        expect(lexicon).toContain(word);
       }
     });
   },

@@ -2,9 +2,10 @@ import type { FakerCore } from '../../core';
 import type { LengthStrategyType, NumberOrRange } from '../../utils/types';
 import { fakeHelpersArrayElement } from '../helpers/array-element';
 import { filterWordListByLength } from '../word/_filter-word-list-by-length';
+import lexicon from './_lexicon';
 
 /**
- * Generates a word of a specified length.
+ * Generates a word of a specified length from the Latin lorem words.
  *
  * @param fakerCore The FakerCore to use.
  * @param options The expected length of the word or the options to use.
@@ -48,7 +49,7 @@ export function fakeLoremWord(
     fakerCore,
     filterWordListByLength({
       ...options,
-      wordList: fakerCore.locale.lorem.word,
+      wordList: lexicon,
     })
   );
 }

@@ -11,7 +11,6 @@ import type { FoodDefinition } from './food';
 import type { HackerDefinition } from './hacker';
 import type { InternetDefinition } from './internet';
 import type { LocationDefinition } from './location';
-import type { LoremDefinition } from './lorem';
 import type { MedicalDefinition } from './medical';
 import type { MetadataDefinition } from './metadata';
 import type { MusicDefinition } from './music';
@@ -47,7 +46,6 @@ export type LocaleDefinition = {
   hacker?: HackerDefinition;
   internet?: InternetDefinition;
   location?: LocationDefinition;
-  lorem?: LoremDefinition;
   medical?: MedicalDefinition;
   music?: MusicDefinition;
   person?: PersonDefinition;

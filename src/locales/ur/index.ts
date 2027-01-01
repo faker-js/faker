@@ -10,7 +10,6 @@ import commerce from './commerce';
 import date from './date';
 import finance from './finance';
 import location from './location';
-import lorem from './lorem';
 import metadata from './metadata';
 import music from './music';
 import person from './person';
@@ -30,7 +29,6 @@ const ur: LocaleDefinition = {
   date,
   finance,
   location,
-  lorem,
   metadata,
   music,
   person,

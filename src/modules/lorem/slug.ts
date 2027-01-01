@@ -4,7 +4,7 @@ import { fakeHelpersSlugify } from '../helpers/slugify';
 import { fakeLoremWords } from './words';
 
 /**
- * Generates a slugified text consisting of the given number of hyphen separated words.
+ * Generates a slugified text consisting of the given number of hyphen separated Latin lorem words.
  *
  * @param fakerCore The FakerCore to use.
  * @param wordCount The number of words to generate. Defaults to `3`.
