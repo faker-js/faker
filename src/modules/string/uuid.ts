@@ -50,7 +50,7 @@ export function fakeStringUuid(
  * Defaults to `getDefaultRefDate(fakerCore)`.
  *
  * @example
- * fakeStringUuid(fakerCore) // '019be2c5-58de-70fe-a693-2ccbff1f0780'
+ * fakeStringUuid(fakerCore, { version: 7 }) // '019be2c5-58de-70fe-a693-2ccbff1f0780'
  *
  * @since 11.0.0
  *
@@ -69,7 +69,7 @@ export function fakeStringUuid(
      *
      * @default getDefaultRefDate(fakerCore)
      */
-    refDate: string | Date | number;
+    refDate?: string | Date | number;
   }
 ): string;
 /**
@@ -115,9 +115,10 @@ export function fakeStringUuid(
     refDate?: string | Date | number;
   } = {}
 ): string {
-  const { version = 4, refDate = getDefaultRefDate(fakerCore) } = options;
+  const { version = 4 } = options;
   switch (version) {
     case 7: {
+      const { refDate = getDefaultRefDate(fakerCore) } = options;
       return uuidV7(fakerCore, toDate(refDate));
     }
 

@@ -1,5 +1,6 @@
 import isUUID from 'validator/lib/isUUID';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { createFakerCore } from '../../../src/core';
 import { fakeStringUuid } from '../../../src/modules/string/uuid';
 import { testsFor } from '../../support/tests-for';
 
@@ -73,6 +74,48 @@ testsFor(fakeStringUuid, {
         expect(actual).toSatisfy(isUuidV7);
         expect(actual).toStartWith('ffffffff-ffff');
       });
+    });
+  },
+  manual: () => {
+    it('does not read the default reference date when no options are given', () => {
+      const defaultRefDate = vi.fn<() => Date>(() => new Date(0));
+      const fakerCore = createFakerCore({ config: { defaultRefDate } });
+
+      fakeStringUuid(fakerCore);
+
+      expect(defaultRefDate).not.toHaveBeenCalled();
+    });
+
+    it('does not read the default reference date for version 4', () => {
+      const defaultRefDate = vi.fn<() => Date>(() => new Date(0));
+      const fakerCore = createFakerCore({ config: { defaultRefDate } });
+
+      fakeStringUuid(fakerCore, { version: 4 });
+
+      expect(defaultRefDate).not.toHaveBeenCalled();
+    });
+
+    it('reads the default reference date for version 7 when refDate is omitted', () => {
+      const defaultRefDate = vi.fn<() => Date>(() => new Date(0));
+      const fakerCore = createFakerCore({ config: { defaultRefDate } });
+
+      const actual = fakeStringUuid(fakerCore, { version: 7 });
+
+      expect(defaultRefDate).toHaveBeenCalledTimes(1);
+      expect(actual).toStartWith('00000000-0000-7');
+    });
+
+    it('does not read the default reference date for version 7 when refDate is provided', () => {
+      const defaultRefDate = vi.fn<() => Date>(() => new Date(0));
+      const fakerCore = createFakerCore({ config: { defaultRefDate } });
+
+      const actual = fakeStringUuid(fakerCore, {
+        version: 7,
+        refDate: '2025-01-22T00:05:32.664Z',
+      });
+
+      expect(defaultRefDate).not.toHaveBeenCalled();
+      expect(actual).toStartWith('01948b54-1b78-7');
     });
   },
 });
