@@ -70,11 +70,13 @@ export * from './modules/vehicle';
 export * from './modules/word';
 export type { Randomizer } from './randomizer';
 export { SimpleFaker, simpleFaker } from './simple-faker';
+export { getDefaultRefDate } from './utils/get-default-ref-date';
 export { mergeLocales } from './utils/merge-locales';
 export {
   generateMersenne32Randomizer,
   generateMersenne53Randomizer,
 } from './utils/mersenne';
+export { setDefaultRefDate } from './utils/set-default-ref-date';
 export { LengthStrategy } from './utils/types';
 export type {
   Casing,
