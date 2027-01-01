@@ -95,7 +95,7 @@ jobs:
   e2e-test:
     runs-on: ubuntu-latest
     container:
-      image: cypress/browsers:26.14.0@sha256:14124fa58c1777c5b85f4494c77a019976b08ffadf85f87731dd3c64fdc415d5
+      image: cypress/browsers:26.15.1@sha256:755676cad49b777abbfd67b5ae094d955ca6e7f04e1ef7dbee1ad57b11fd60e3
       options: --user 1001
     timeout-minutes: 10
     name: 'E2E Doc Test: node-24, ubuntu-latest'
@@ -135,7 +135,7 @@ jobs:
       - name: Setup node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.14.0
+          node-version: 26.15.1
           cache: 'pnpm'
 
       - name: Install deps
@@ -163,7 +163,7 @@ jobs:
       - name: Setup node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.14.0
+          node-version: 26.15.1
           cache: 'pnpm'
 
       - name: Install deps
@@ -191,7 +191,7 @@ jobs:
       - name: Setup node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.14.0
+          node-version: 26.15.1
           cache: 'pnpm'
 
       - name: Install deps
@@ -204,7 +204,7 @@ jobs:
         run: pnpm vitest run --coverage
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           fail_ci_if_error: true
