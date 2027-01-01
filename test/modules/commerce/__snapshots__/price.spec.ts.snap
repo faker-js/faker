@@ -1,43 +1,37 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`fakeCommercePrice > snapshots > seed 42 > noArgs 1`] = `"375.15"`;
+exports[`fakeCommercePrice > snapshots > seed 42 > noArgs 1`] = `375.16`;
 
-exports[`fakeCommercePrice > snapshots > seed 42 > with float min and float max option 1`] = `"1.05"`;
+exports[`fakeCommercePrice > snapshots > seed 42 > with float min and float max option 1`] = `1.0374`;
 
-exports[`fakeCommercePrice > snapshots > seed 42 > with max option 1`] = `"501.35"`;
+exports[`fakeCommercePrice > snapshots > seed 42 > with max option 1`] = `501.38`;
 
-exports[`fakeCommercePrice > snapshots > seed 42 > with min and max and decimals and symbol option 1`] = `"$68.7275"`;
+exports[`fakeCommercePrice > snapshots > seed 42 > with min and max and significant digits option 1`] = `68.72`;
 
-exports[`fakeCommercePrice > snapshots > seed 42 > with min and max and decimals option 1`] = `"68.7275"`;
+exports[`fakeCommercePrice > snapshots > seed 42 > with min and max option 1`] = `68.727`;
 
-exports[`fakeCommercePrice > snapshots > seed 42 > with min and max option 1`] = `"68.75"`;
+exports[`fakeCommercePrice > snapshots > seed 42 > with min option 1`] = `400.8`;
 
-exports[`fakeCommercePrice > snapshots > seed 42 > with min option 1`] = `"400.85"`;
+exports[`fakeCommercePrice > snapshots > seed 1211 > noArgs 1`] = `928.59`;
 
-exports[`fakeCommercePrice > snapshots > seed 1211 > noArgs 1`] = `"928.69"`;
+exports[`fakeCommercePrice > snapshots > seed 1211 > with float min and float max option 1`] = `1.0928`;
 
-exports[`fakeCommercePrice > snapshots > seed 1211 > with float min and float max option 1`] = `"1.10"`;
+exports[`fakeCommercePrice > snapshots > seed 1211 > with max option 1`] = `1241.5`;
 
-exports[`fakeCommercePrice > snapshots > seed 1211 > with max option 1`] = `"1241.59"`;
+exports[`fakeCommercePrice > snapshots > seed 1211 > with min and max and significant digits option 1`] = `96.42`;
 
-exports[`fakeCommercePrice > snapshots > seed 1211 > with min and max and decimals and symbol option 1`] = `"$96.4269"`;
+exports[`fakeCommercePrice > snapshots > seed 1211 > with min and max option 1`] = `96.426`;
 
-exports[`fakeCommercePrice > snapshots > seed 1211 > with min and max and decimals option 1`] = `"96.4269"`;
+exports[`fakeCommercePrice > snapshots > seed 1211 > with min option 1`] = `931.52`;
 
-exports[`fakeCommercePrice > snapshots > seed 1211 > with min and max option 1`] = `"96.49"`;
+exports[`fakeCommercePrice > snapshots > seed 1337 > noArgs 1`] = `262.99`;
 
-exports[`fakeCommercePrice > snapshots > seed 1211 > with min option 1`] = `"931.59"`;
+exports[`fakeCommercePrice > snapshots > seed 1337 > with float min and float max option 1`] = `1.0299`;
 
-exports[`fakeCommercePrice > snapshots > seed 1337 > noArgs 1`] = `"262.79"`;
+exports[`fakeCommercePrice > snapshots > seed 1337 > with max option 1`] = `351.99`;
 
-exports[`fakeCommercePrice > snapshots > seed 1337 > with float min and float max option 1`] = `"1.09"`;
+exports[`fakeCommercePrice > snapshots > seed 1337 > with min and max and significant digits option 1`] = `63.19`;
 
-exports[`fakeCommercePrice > snapshots > seed 1337 > with max option 1`] = `"351.09"`;
+exports[`fakeCommercePrice > snapshots > seed 1337 > with min and max option 1`] = `63.199`;
 
-exports[`fakeCommercePrice > snapshots > seed 1337 > with min and max and decimals and symbol option 1`] = `"$63.1019"`;
-
-exports[`fakeCommercePrice > snapshots > seed 1337 > with min and max and decimals option 1`] = `"63.1019"`;
-
-exports[`fakeCommercePrice > snapshots > seed 1337 > with min and max option 1`] = `"63.19"`;
-
-exports[`fakeCommercePrice > snapshots > seed 1337 > with min option 1`] = `"293.09"`;
+exports[`fakeCommercePrice > snapshots > seed 1337 > with min option 1`] = `293.99`;
