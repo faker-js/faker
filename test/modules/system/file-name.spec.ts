@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { createFakerCore } from '../../../src/core';
 import base from '../../../src/locales/base';
 import en from '../../../src/locales/en';
 import { fakeSystemFileName } from '../../../src/modules/system/file-name';
@@ -80,6 +81,23 @@ testsFor(fakeSystemFileName, {
 
       expect(parts.length, actual).toBeGreaterThanOrEqual(3);
       expect(parts.length, actual).toBeLessThanOrEqual(6);
+    });
+  },
+  manual: () => {
+    it.each([
+      ['tantôt de façon à ce que', 'tantot_de_facon_a_ce_que'],
+      ['食物 在', 'u73mll_h7s'],
+      ["L'été-Привет", 'l_ete_privet'],
+      ['d’autant que', 'd_autant_que'],
+    ])('should convert %j to ASCII', (word, expected) => {
+      const fakerCore = createFakerCore({
+        locale: { word: { noun: [word] } },
+      });
+
+      const actual = fakeSystemFileName(fakerCore, { extensionCount: 0 });
+
+      expect(actual).toMatch(/^\w+$/);
+      expect(actual).toContain(expected);
     });
   },
 });
