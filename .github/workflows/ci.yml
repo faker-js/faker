@@ -95,7 +95,7 @@ jobs:
   e2e-test:
     runs-on: ubuntu-latest
     container:
-      image: cypress/browsers:26.14.0@sha256:14124fa58c1777c5b85f4494c77a019976b08ffadf85f87731dd3c64fdc415d5
+      image: cypress/browsers:26.14.0@sha256:e909c6e1f1a1fff52f9b6d273b96f154b05a4c30524379600cb93ab9cd3de2ae
       options: --user 1001
     timeout-minutes: 10
     name: 'E2E Doc Test: node-24, ubuntu-latest'
