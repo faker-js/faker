@@ -113,7 +113,7 @@
     "publint": "0.3.25",
     "sanitize-html": "2.18.2",
     "semver": "7.8.6",
-    "ts-morph": "28.0.0",
+    "ts-morph": "29.1.1",
     "tsdown": "0.23.7",
     "tsx": "4.23.15",
     "typescript": "6.0.3",
