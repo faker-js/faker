@@ -31,42 +31,6 @@ export function fakeColorHsl(fakerCore: FakerCore): number[];
  *
  * @example
  * fakeColorHsl(fakerCore) // [201, 0.23, 0.32]
- * fakeColorHsl(fakerCore, { format: 'css' }) // hsl(0deg, 100%, 80%)
- * fakeColorHsl(fakerCore, { format: 'css', includeAlpha: true }) // hsl(0deg 100% 50% / 0.5)
- * fakeColorHsl(fakerCore, { format: 'binary' }) // (8-32 bits) x 3
- * fakeColorHsl(fakerCore, { format: 'binary', includeAlpha: true }) // (8-32 bits) x 4
- *
- * @since 11.0.0
- *
- * @experimental
- */
-export function fakeColorHsl(
-  fakerCore: FakerCore,
-  options?: {
-    /**
-     * Format of generated HSL color.
-     *
-     * @default 'decimal'
-     */
-    format?: StringColorFormat;
-    /**
-     * Adds an alpha value to the color (RGBA).
-     *
-     * @default false
-     */
-    includeAlpha?: boolean;
-  }
-): string;
-/**
- * Returns an HSL color.
- *
- * @param fakerCore The FakerCore to use.
- * @param options Options object.
- * @param options.format Format of generated HSL color. Defaults to `'decimal'`.
- * @param options.includeAlpha Adds an alpha value to the color (RGBA). Defaults to `false`.
- *
- * @example
- * fakeColorHsl(fakerCore) // [201, 0.23, 0.32]
  * fakeColorHsl(fakerCore, { format: 'decimal' }) // [300, 0.21, 0.52]
  * fakeColorHsl(fakerCore, { format: 'decimal', includeAlpha: true }) // [300, 0.21, 0.52, 0.28]
  *
@@ -91,6 +55,39 @@ export function fakeColorHsl(
     includeAlpha?: boolean;
   }
 ): number[];
+/**
+ * Returns an HSL color.
+ *
+ * @param fakerCore The FakerCore to use.
+ * @param options Options object.
+ * @param options.format Format of generated HSL color.
+ * @param options.includeAlpha Adds an alpha value to the color (RGBA). Defaults to `false`.
+ *
+ * @example
+ * fakeColorHsl(fakerCore, { format: 'css' }) // hsl(0deg, 100%, 80%)
+ * fakeColorHsl(fakerCore, { format: 'css', includeAlpha: true }) // hsl(0deg 100% 50% / 0.5)
+ * fakeColorHsl(fakerCore, { format: 'binary' }) // (8-32 bits) x 3
+ * fakeColorHsl(fakerCore, { format: 'binary', includeAlpha: true }) // (8-32 bits) x 4
+ *
+ * @since 11.0.0
+ *
+ * @experimental
+ */
+export function fakeColorHsl(
+  fakerCore: FakerCore,
+  options: {
+    /**
+     * Format of generated HSL color.
+     */
+    format: StringColorFormat;
+    /**
+     * Adds an alpha value to the color (RGBA).
+     *
+     * @default false
+     */
+    includeAlpha?: boolean;
+  }
+): string;
 /**
  * Returns an HSL color.
  *

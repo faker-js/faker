@@ -29,33 +29,6 @@ export function fakeColorCmyk(fakerCore: FakerCore): number[];
  *
  * @example
  * fakeColorCmyk(fakerCore) // [0.31, 0.52, 0.32, 0.43]
- * fakeColorCmyk(fakerCore, { format: 'css' }) // 'cmyk(35%, 39%, 68%, 60%)'
- * fakeColorCmyk(fakerCore, { format: 'binary' }) // (8-32 bits) x 4
- *
- * @since 11.0.0
- *
- * @experimental
- */
-export function fakeColorCmyk(
-  fakerCore: FakerCore,
-  options?: {
-    /**
-     * Format of generated CMYK color.
-     *
-     * @default 'decimal'
-     */
-    format?: StringColorFormat;
-  }
-): string;
-/**
- * Returns a CMYK color.
- *
- * @param fakerCore The FakerCore to use.
- * @param options Options object.
- * @param options.format Format of generated CMYK color. Defaults to `'decimal'`.
- *
- * @example
- * fakeColorCmyk(fakerCore) // [0.31, 0.52, 0.32, 0.43]
  * fakeColorCmyk(fakerCore, { format: 'decimal' }) // [0.31, 0.52, 0.32, 0.43]
  *
  * @since 11.0.0
@@ -73,6 +46,30 @@ export function fakeColorCmyk(
     format?: NumberColorFormat;
   }
 ): number[];
+/**
+ * Returns a CMYK color.
+ *
+ * @param fakerCore The FakerCore to use.
+ * @param options Options object.
+ * @param options.format Format of generated CMYK color.
+ *
+ * @example
+ * fakeColorCmyk(fakerCore, { format: 'css' }) // 'cmyk(35%, 39%, 68%, 60%)'
+ * fakeColorCmyk(fakerCore, { format: 'binary' }) // (8-32 bits) x 4
+ *
+ * @since 11.0.0
+ *
+ * @experimental
+ */
+export function fakeColorCmyk(
+  fakerCore: FakerCore,
+  options: {
+    /**
+     * Format of generated CMYK color.
+     */
+    format: StringColorFormat;
+  }
+): string;
 /**
  * Returns a CMYK color.
  *

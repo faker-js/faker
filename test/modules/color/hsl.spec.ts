@@ -1,4 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, expectTypeOf, it } from 'vitest';
+import { createFakerCore } from '../../../src/core';
+import type {
+  ColorFormat,
+  StringColorFormat,
+} from '../../../src/modules/color/_types';
 import { fakeColorHsl } from '../../../src/modules/color/hsl';
 import { testsFor } from '../../support/tests-for';
 
@@ -10,6 +15,7 @@ testsFor(fakeColorHsl, {
     it('should return a random hsl color in decimal format', () => {
       const actual = fakeColorHsl(fakerCore);
 
+      expectTypeOf(actual).toEqualTypeOf<number[]>();
       expect(actual).toHaveLength(3);
       expect(actual[0]).toBeGreaterThanOrEqual(0);
       expect(actual[0]).toBeLessThanOrEqual(360);
@@ -23,6 +29,7 @@ testsFor(fakeColorHsl, {
       it('should return a random hsl color in css format', () => {
         const actual = fakeColorHsl(fakerCore, { format: 'css' });
 
+        expectTypeOf(actual).toEqualTypeOf<string>();
         expect(actual).toMatch(
           /^hsl\([0-9]{1,3}deg [0-9]{1,3}% [0-9]{1,3}%\)$/
         );
@@ -36,6 +43,7 @@ testsFor(fakeColorHsl, {
           includeAlpha: true,
         });
 
+        expectTypeOf(actual).toEqualTypeOf<string>();
         expect(actual).toMatch(
           /^hsl\([0-9]{1,3}deg [0-9]{1,3}% [0-9]{1,3}% \/ \d*\.?\d*\)$/
         );
@@ -59,6 +67,7 @@ testsFor(fakeColorHsl, {
       it('should return a random hsl color in binary format', () => {
         const actual = fakeColorHsl(fakerCore, { format: 'binary' });
 
+        expectTypeOf(actual).toEqualTypeOf<string>();
         expect(actual).toMatch(/^[01]{8,32} [01]{8,32} [01]{8,32}$/);
       });
     });
@@ -70,8 +79,40 @@ testsFor(fakeColorHsl, {
           includeAlpha: true,
         });
 
+        expectTypeOf(actual).toEqualTypeOf<string>();
         expect(actual).toMatch(/^[01]{8,32} [01]{8,32} [01]{8,32} [01]{8,32}$/);
       });
+    });
+  },
+  manual: () => {
+    it('should return number[] when options is empty or format is decimal', () => {
+      const fakerCore = createFakerCore();
+
+      const actualEmpty = fakeColorHsl(fakerCore, {});
+      expect(actualEmpty).toSatisfy(Array.isArray);
+      expectTypeOf(actualEmpty).toEqualTypeOf<number[]>();
+
+      const actualDecimal = fakeColorHsl(fakerCore, { format: 'decimal' });
+      expect(actualDecimal).toSatisfy(Array.isArray);
+      expectTypeOf(actualDecimal).toEqualTypeOf<number[]>();
+    });
+
+    it('should return string | number[] when format is a union', () => {
+      const fakerCore = createFakerCore();
+      const colorFormat = 'decimal' as ColorFormat;
+      const maybeStringFormat = 'css' as StringColorFormat | undefined;
+
+      const actualColorFormat = fakeColorHsl(fakerCore, {
+        format: colorFormat,
+      });
+      expect(actualColorFormat).toSatisfy(Array.isArray);
+      expectTypeOf(actualColorFormat).toEqualTypeOf<string | number[]>();
+
+      const actualMaybeStringFormat = fakeColorHsl(fakerCore, {
+        format: maybeStringFormat,
+      });
+      expect(actualMaybeStringFormat).toBeTypeOf('string');
+      expectTypeOf(actualMaybeStringFormat).toEqualTypeOf<string | number[]>();
     });
   },
 });
