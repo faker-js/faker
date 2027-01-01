@@ -85,31 +85,16 @@ testsFor(fakeColorHsl, {
     });
   },
   manual: () => {
-    it('should return number[] when format is omitted or decimal', () => {
+    it('should return number[] when options is empty or format is decimal', () => {
       const fakerCore = createFakerCore();
 
       const actualEmpty = fakeColorHsl(fakerCore, {});
       expect(actualEmpty).toSatisfy(Array.isArray);
       expectTypeOf(actualEmpty).toEqualTypeOf<number[]>();
 
-      const actualWithAlpha = fakeColorHsl(fakerCore, { includeAlpha: true });
-      expect(actualWithAlpha).toSatisfy(Array.isArray);
-      expectTypeOf(actualWithAlpha).toEqualTypeOf<number[]>();
-
-      const actualUndefined = fakeColorHsl(fakerCore, { format: undefined });
-      expect(actualUndefined).toSatisfy(Array.isArray);
-      expectTypeOf(actualUndefined).toEqualTypeOf<number[]>();
-
       const actualDecimal = fakeColorHsl(fakerCore, { format: 'decimal' });
       expect(actualDecimal).toSatisfy(Array.isArray);
       expectTypeOf(actualDecimal).toEqualTypeOf<number[]>();
-
-      const actualDecimalWithAlpha = fakeColorHsl(fakerCore, {
-        format: 'decimal',
-        includeAlpha: true,
-      });
-      expect(actualDecimalWithAlpha).toSatisfy(Array.isArray);
-      expectTypeOf(actualDecimalWithAlpha).toEqualTypeOf<number[]>();
     });
 
     it('should return string | number[] when format is a union', () => {

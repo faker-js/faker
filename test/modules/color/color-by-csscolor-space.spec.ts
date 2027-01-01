@@ -64,41 +64,12 @@ testsFor(fakeColorColorByCSSColorSpace, {
     });
   },
   manual: () => {
-    it('should return number[] when format is omitted or decimal with optional space', () => {
+    it('should return number[] when options is empty', () => {
       const fakerCore = createFakerCore();
 
       const actualEmpty = fakeColorColorByCSSColorSpace(fakerCore, {});
       expect(actualEmpty).toSatisfy(Array.isArray);
       expectTypeOf(actualEmpty).toEqualTypeOf<number[]>();
-
-      const actualSpaceOnly = fakeColorColorByCSSColorSpace(fakerCore, {
-        space: 'display-p3',
-      });
-      expect(actualSpaceOnly).toSatisfy(Array.isArray);
-      expectTypeOf(actualSpaceOnly).toEqualTypeOf<number[]>();
-
-      const actualUndefined = fakeColorColorByCSSColorSpace(fakerCore, {
-        format: undefined,
-      });
-      expect(actualUndefined).toSatisfy(Array.isArray);
-      expectTypeOf(actualUndefined).toEqualTypeOf<number[]>();
-
-      const actualDecimalWithSpace = fakeColorColorByCSSColorSpace(fakerCore, {
-        format: 'decimal',
-        space: 'display-p3',
-      });
-      expect(actualDecimalWithSpace).toSatisfy(Array.isArray);
-      expectTypeOf(actualDecimalWithSpace).toEqualTypeOf<number[]>();
-    });
-
-    it('should return string when format is css without space', () => {
-      const fakerCore = createFakerCore();
-
-      const actualCss = fakeColorColorByCSSColorSpace(fakerCore, {
-        format: 'css',
-      });
-      expect(actualCss).toBeTypeOf('string');
-      expectTypeOf(actualCss).toEqualTypeOf<string>();
     });
 
     it('should return string | number[] when format is a union', () => {

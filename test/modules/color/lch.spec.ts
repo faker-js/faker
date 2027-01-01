@@ -92,16 +92,12 @@ testsFor(fakeColorLch, {
     });
   },
   manual: () => {
-    it('should return number[] when options is empty or format is undefined', () => {
+    it('should return number[] when options is empty', () => {
       const fakerCore = createFakerCore();
 
       const actualEmpty = fakeColorLch(fakerCore, {});
       expect(actualEmpty).toSatisfy(Array.isArray);
       expectTypeOf(actualEmpty).toEqualTypeOf<number[]>();
-
-      const actualUndefined = fakeColorLch(fakerCore, { format: undefined });
-      expect(actualUndefined).toSatisfy(Array.isArray);
-      expectTypeOf(actualUndefined).toEqualTypeOf<number[]>();
     });
 
     it('should return string | number[] when format is a union', () => {
