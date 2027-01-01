@@ -6,6 +6,8 @@ exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with dynamic RegExp 1`] =
 
 exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with dynamic string 1`] = `"1-9-A"`;
 
+exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with failOnUnknown enabled 1`] = `"JYTP-1108"`;
+
 exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with negation 1`] = `"zzzzzzzzzz"`;
 
 exports[`fakeHelpersFromRegExp > snapshots > seed 42 > with negation and case insensitive flag 1`] = `"XzwuUU8yuv"`;
@@ -36,6 +38,8 @@ exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with dynamic RegExp 1`]
 
 exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with dynamic string 1`] = `"8-8-A"`;
 
+exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with failOnUnknown enabled 1`] = `"YXFZ-6673"`;
+
 exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with negation 1`] = `"zzzzzzzzzz"`;
 
 exports[`fakeHelpersFromRegExp > snapshots > seed 1211 > with negation and case insensitive flag 1`] = `"yyVzvvwWvx"`;
@@ -65,6 +69,8 @@ exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with case insensitive f
 exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with dynamic RegExp 1`] = `"D-C-A"`;
 
 exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with dynamic string 1`] = `"D-C-A"`;
+
+exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with failOnUnknown enabled 1`] = `"GEHL-3529"`;
 
 exports[`fakeHelpersFromRegExp > snapshots > seed 1337 > with negation 1`] = `"zzzzzzzzzz"`;
 
