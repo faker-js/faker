@@ -83,7 +83,7 @@ export default [
   'Broskyňová',
   'Břeclavská',
   'Budatínska',
-  'Búdkova  cesta',
+  'Búdkova cesta',
   'Budovateľská',
   'Budyšínska',
   'Buková',

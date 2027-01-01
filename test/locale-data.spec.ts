@@ -46,7 +46,6 @@ const ignoredCharacterData = new Set([
 const ignoredWhitespaceData = new Set([
   '.location.building_number',
   '.location.city_suffix',
-  '.location.street_suffix',
 ]);
 
 function untrimmedEntries(data: unknown, path: string = ''): string[] {
