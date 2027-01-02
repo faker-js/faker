@@ -186,6 +186,28 @@ testsFor(fakeNumberFloat, {
       }
     );
 
+    it.each([
+      [{ min: Number.NaN, max: 10 }, 'Min NaN should be a finite number.'],
+      [
+        { min: Number.NEGATIVE_INFINITY, max: 10 },
+        'Min -Infinity should be a finite number.',
+      ],
+      [{ min: 0, max: Number.NaN }, 'Max NaN should be a finite number.'],
+      [
+        { min: 0, max: Number.POSITIVE_INFINITY },
+        'Max Infinity should be a finite number.',
+      ],
+      [{ multipleOf: Number.NaN }, 'multipleOf should be a finite number.'],
+      [
+        { multipleOf: Number.POSITIVE_INFINITY },
+        'multipleOf should be a finite number.',
+      ],
+    ])('throws for non-finite bounds %o', (input, message) => {
+      expect(() => fakeNumberFloat(fakerCore, input)).toThrow(
+        new FakerError(message)
+      );
+    });
+
     it('throws an error if fractionDigits and multipleOf is provided at the same time', () => {
       expect(() =>
         fakeNumberFloat(fakerCore, {

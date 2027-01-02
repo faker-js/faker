@@ -69,6 +69,23 @@ testsFor(fakeNumberInt, {
       expect(results).toEqual([10, 20, 30, 40, 50]);
     });
 
+    it.each([
+      [{ min: Number.NaN, max: 10 }, 'Min NaN should be a finite number.'],
+      [
+        { min: Number.NEGATIVE_INFINITY, max: 10 },
+        'Min -Infinity should be a finite number.',
+      ],
+      [{ min: 0, max: Number.NaN }, 'Max NaN should be a finite number.'],
+      [
+        { min: 0, max: Number.POSITIVE_INFINITY },
+        'Max Infinity should be a finite number.',
+      ],
+    ])('throws for non-finite bounds %o', (input, message) => {
+      expect(() => fakeNumberInt(fakerCore, input)).toThrow(
+        new FakerError(message)
+      );
+    });
+
     it('throws for float multipleOf', () => {
       const input = {
         min: 0,

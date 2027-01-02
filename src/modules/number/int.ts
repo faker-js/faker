@@ -15,6 +15,7 @@ import { FakerError } from '../../errors/faker-error';
  * @param options.distributor A function to determine the distribution of generated values. Defaults to `uniformDistributor()`.
  *
  * @throws {FakerError} When `min` is greater than `max`.
+ * @throws {FakerError} When `min` or `max` is not a finite number.
  * @throws {FakerError} When there are no suitable integers between `min` and `max`.
  * @throws {FakerError} When `multipleOf` is not a positive integer.
  *
@@ -73,6 +74,14 @@ export function fakeNumberInt(
     multipleOf = 1,
     distributor = uniformDistributor(),
   } = options;
+
+  if (!Number.isFinite(min)) {
+    throw new FakerError(`Min ${min} should be a finite number.`);
+  }
+
+  if (!Number.isFinite(max)) {
+    throw new FakerError(`Max ${max} should be a finite number.`);
+  }
 
   if (!Number.isSafeInteger(multipleOf)) {
     throw new FakerError(`multipleOf should be an integer.`);
