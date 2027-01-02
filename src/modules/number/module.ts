@@ -39,6 +39,7 @@ export class NumberModule extends ModuleBase {
    * @param options.distributor A function to determine the distribution of generated values. Defaults to `uniformDistributor()`.
    *
    * @throws {FakerError} When `min` is greater than `max`.
+   * @throws {FakerError} When `min` or `max` is not a finite number.
    * @throws {FakerError} When there are no suitable integers between `min` and `max`.
    * @throws {FakerError} When `multipleOf` is not a positive integer.
    *
@@ -98,6 +99,7 @@ export class NumberModule extends ModuleBase {
    * @param options.distributor A function to determine the distribution of generated values. Defaults to `uniformDistributor()`.
    *
    * @throws {FakerError} When `min` is greater than `max`.
+   * @throws {FakerError} When `min`, `max`, or `multipleOf` is not a finite number.
    * @throws {FakerError} When `multipleOf` is not a positive number.
    * @throws {FakerError} When there is no multiple of `multipleOf` between `min` and `max`.
    * @throws {FakerError} When `fractionDigits` is negative.
