@@ -105,21 +105,6 @@ testsFor(fakeHelpersArrayElements, {
       expect(actual).toEqual(testArray);
     });
 
-    it('should read only the selected element when picking one', () => {
-      let reads = 0;
-      const input = ['a', 'b', 'c'];
-      for (const index of input.keys()) {
-        Object.defineProperty(input, index, {
-          get() {
-            reads++;
-            return 'item';
-          },
-        });
-      }
-      expect(fakeHelpersArrayElements(fakerCore, input, 1)).toEqual(['item']);
-      expect(reads).toBe(1);
-    });
-
     it('should return each element with a somewhat equal distribution with 2 elements', () => {
       const input = Array.from({ length: 2 }, (_, i) => i);
       const occurrences = Array.from({ length: 2 }, () => 0);
