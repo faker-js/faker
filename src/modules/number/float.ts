@@ -16,6 +16,7 @@ import { fakeNumberInt } from './int';
  * @param options.distributor A function to determine the distribution of generated values. Defaults to `uniformDistributor()`.
  *
  * @throws {FakerError} When `min` is greater than `max`.
+ * @throws {FakerError} When `min`, `max`, or `multipleOf` is not a finite number.
  * @throws {FakerError} When `multipleOf` is not a positive number.
  * @throws {FakerError} When there is no multiple of `multipleOf` between `min` and `max`.
  * @throws {FakerError} When `fractionDigits` is negative.
@@ -84,6 +85,14 @@ export function fakeNumberFloat(
     distributor = uniformDistributor(),
   } = options;
 
+  if (!Number.isFinite(min)) {
+    throw new FakerError(`Min ${min} should be a finite number.`);
+  }
+
+  if (!Number.isFinite(max)) {
+    throw new FakerError(`Max ${max} should be a finite number.`);
+  }
+
   if (max < min) {
     throw new FakerError(`Max ${max} should be greater than min ${min}.`);
   }
@@ -107,6 +116,10 @@ export function fakeNumberFloat(
   }
 
   if (multipleOf != null) {
+    if (!Number.isFinite(multipleOf)) {
+      throw new FakerError(`multipleOf should be a finite number.`);
+    }
+
     if (multipleOf <= 0) {
       throw new FakerError(`multipleOf should be greater than 0.`);
     }
