@@ -98,5 +98,36 @@ testsFor(fakeHelpersWeightedArrayElement, {
         fakeHelpersWeightedArrayElement(fakerCore, frozenArray)
       ).not.toThrow();
     });
+
+    it('should handle large finite weights whose sum overflows Infinity', () => {
+      const testArray = [
+        { weight: 1e308, value: 'first' },
+        { weight: 1e308, value: 'second' },
+      ];
+
+      const picked = new Set<string>();
+      for (let i = 0; i < 50; i++) {
+        picked.add(fakeHelpersWeightedArrayElement(fakerCore, testArray));
+      }
+
+      expect(picked).toEqual(new Set(['first', 'second']));
+    });
+
+    it('should not throw when overflowing weights are mixed with tiny positive weights', () => {
+      const testArray = [
+        { weight: 1e308, value: 'huge1' },
+        { weight: 1e308, value: 'huge2' },
+        { weight: 1e-300, value: 'tiny' },
+      ];
+
+      const picked = new Set<string>();
+      for (let i = 0; i < 50; i++) {
+        picked.add(fakeHelpersWeightedArrayElement(fakerCore, testArray));
+      }
+
+      expect(picked.has('huge1')).toBe(true);
+      expect(picked.has('huge2')).toBe(true);
+      expect(picked.has('tiny')).toBe(false);
+    });
   },
 });

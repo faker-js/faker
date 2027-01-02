@@ -52,14 +52,22 @@ export function fakeHelpersWeightedArrayElement<const T>(
     );
   }
 
-  const total = array.reduce((sum, { weight }) => sum + weight, 0);
+  let total = array.reduce((sum, { weight }) => sum + weight, 0);
+  let scale = 1;
+  if (!Number.isFinite(total)) {
+    scale = array.reduce(
+      (max, { weight }) => (weight > max ? weight : max),
+      0
+    );
+    total = array.reduce((sum, { weight }) => sum + weight / scale, 0);
+  }
   const random = fakeNumberFloat(fakerCore, {
     min: 0,
     max: total,
   });
   let current = 0;
   for (const { weight, value } of array) {
-    current += weight;
+    current += weight / scale;
     if (random < current) {
       return value;
     }
