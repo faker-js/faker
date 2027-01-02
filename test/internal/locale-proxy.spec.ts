@@ -28,6 +28,40 @@ describe('LocaleProxy', () => {
     it('should expose the original locale definition via raw', () => {
       expect(locale.raw).toBe(en);
     });
+
+    it('should serialize like the raw locale, including unavailable entries', () => {
+      const raw = { airline: { airline: null, name: ['test'] } };
+      const proxy = createLocaleProxy(raw);
+
+      expect(JSON.stringify({ locale: proxy })).toBe(
+        JSON.stringify({ locale: raw })
+      );
+      expect(JSON.stringify({ locale: proxy })).toMatchInlineSnapshot(
+        `"{"locale":{"airline":{"airline":null,"name":["test"]}}}"`
+      );
+      expect(JSON.stringify(proxy.airline)).toBe(JSON.stringify(raw.airline));
+      expect(JSON.stringify(proxy.missing)).toBe('{}');
+    });
+
+    it('should forward custom toJSON methods to the raw data', () => {
+      const raw = {
+        airline: {
+          name: ['test'],
+          toJSON(key: string) {
+            return { key, name: this.name };
+          },
+        },
+      };
+      const proxy = createLocaleProxy(raw);
+
+      expect(JSON.stringify({ airline: proxy.airline })).toBe(
+        JSON.stringify({ airline: raw.airline })
+      );
+      expect(JSON.stringify(proxy)).toBe(JSON.stringify(raw));
+      expect(JSON.stringify(proxy)).toMatchInlineSnapshot(
+        `"{"airline":{"key":"airline","name":["test"]}}"`
+      );
+    });
   });
 
   describe('category', () => {

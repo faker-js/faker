@@ -30,6 +30,8 @@ type LocaleProxyCategory<T> = Readonly<{
 
 type LocaleProxyEntry<T> = unknown extends T ? T : Readonly<NonNullable<T>>;
 
+type ToJSON = (key?: string) => unknown;
+
 const throwReadOnlyError: () => never = () => {
   throw new FakerError('You cannot edit the locale data on the faker instance');
 };
@@ -61,7 +63,11 @@ export function createLocaleProxy(
     return locale;
   }
 
-  const proxies = { raw: locale } as LocaleDefinition;
+  const proxies = {
+    raw: locale,
+    toJSON: toJSON(locale) as unknown,
+  } as LocaleDefinition;
+
   return new Proxy(locale, {
     has(): true {
       // Categories are always present (proxied), that's why we return true.
@@ -143,10 +149,14 @@ function createCategoryProxy<
     get(
       target: TCategoryData,
       entryName: keyof TCategoryData
-    ): TCategoryData[keyof TCategoryData] {
+    ): TCategoryData[keyof TCategoryData] | ToJSON {
       const value = target[entryName];
       if (typeof entryName === 'symbol' || entryName === 'nodeType') {
         return value;
+      }
+
+      if (entryName === 'toJSON') {
+        return toJSON(target);
       }
 
       assertLocaleData(value, categoryName, entryName.toString());
@@ -156,4 +166,19 @@ function createCategoryProxy<
     set: throwReadOnlyError,
     deleteProperty: throwReadOnlyError,
   }) as Required<TCategoryData>;
+}
+
+/**
+ * Returns a function that serializes the target object to JSON.
+ *
+ * @param target The object to serialize.
+ *
+ * @returns A function that returns the JSON representation of the target.
+ */
+function toJSON(target: Record<string, unknown>): ToJSON {
+  const { toJSON } = target;
+
+  return typeof toJSON === 'function'
+    ? (toJSON as ToJSON).bind(target)
+    : () => target;
 }
