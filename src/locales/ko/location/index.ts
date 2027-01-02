@@ -6,7 +6,6 @@ import type { LocationDefinition } from '../../../definitions';
 import building_number from './building_number';
 import city_name from './city_name';
 import city_pattern from './city_pattern';
-import city_suffix from './city_suffix';
 import postcode from './postcode';
 import secondary_address from './secondary_address';
 import state from './state';
@@ -20,7 +19,6 @@ const location: LocationDefinition = {
   building_number,
   city_name,
   city_pattern,
-  city_suffix,
   postcode,
   secondary_address,
   state,
