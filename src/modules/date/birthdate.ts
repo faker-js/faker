@@ -171,18 +171,14 @@ export function fakeDateBirthdate(
     refDate?: string | Date | number;
   } = {}
 ): Date {
-  const {
-    mode = 'age',
-    min = 18,
-    max = 80,
-    refDate: rawRefDate = getDefaultRefDate(fakerCore),
-  } = options;
-
-  const refDate = toDate(rawRefDate);
-  const refYear = refDate.getUTCFullYear();
+  const { mode = 'age', min = 18, max = 80 } = options;
 
   switch (mode) {
     case 'age': {
+      const { refDate: rawRefDate = getDefaultRefDate(fakerCore) } = options;
+      const refDate = toDate(rawRefDate);
+      const refYear = refDate.getUTCFullYear();
+
       // Add one day to the `from` date to avoid generating the same date as the reference date.
       const oneDay = 24 * 60 * 60 * 1000;
       const from = sameDayInYear(refDate, refYear - max - 1) + oneDay;
