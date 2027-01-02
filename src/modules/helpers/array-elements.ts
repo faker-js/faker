@@ -1,6 +1,7 @@
 import type { FakerCore } from '../../core';
 import type { NumberOrRange } from '../../utils/types';
 import { fakeNumberInt } from '../number/int';
+import { fakeHelpersArrayElement } from './array-element';
 import { fakeHelpersRangeToNumber } from './range-to-number';
 import { fakeHelpersShuffle } from './shuffle';
 
@@ -42,6 +43,8 @@ export function fakeHelpersArrayElements<const T>(
 
   if (numElements >= array.length) {
     return fakeHelpersShuffle(fakerCore, array);
+  } else if (numElements === 1) {
+    return [fakeHelpersArrayElement(fakerCore, array)];
   } else if (numElements <= 0) {
     return [];
   }
